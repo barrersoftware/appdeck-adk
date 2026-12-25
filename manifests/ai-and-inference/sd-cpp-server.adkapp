@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.sd-cpp-server",
+  "metadata": {
+    "id": "sd-cpp-server",
+    "name": "stable-diffusion.cpp Server",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "AI & Inference",
+    "icon": "\uD83D\uDDBC️",
+    "description": "Pure C++ local diffusion HTTP server (OpenAI images API + Web UI) with zero Python bloat and native CPU/GPU acceleration.",
+    "tags": [
+      "ai",
+      "diffusion",
+      "image",
+      "cpp",
+      "gpu"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": true,
+    "minRamMb": 4096,
+    "recommendedRamMb": 16384,
+    "minDiskGb": 12,
+    "requiredRuntimes": []
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "sd-server.exe",
+    "executableLinux": "./sd-server",
+    "arguments": "-m \"{{var.MODEL_PATH}}\" --listen-ip 0.0.0.0 --listen-port {{port}} -t {{var.THREADS}} {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "http",
+        "hostPort": 8095,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "SD.cpp Web UI & API"
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "MODEL_PATH",
+      "label": "GGUF / Safetensors Model Path",
+      "description": "",
+      "kind": "Path",
+      "defaultValue": "models/model.gguf",
+      "required": true,
+      "options": [],
+      "group": "Model"
+    },
+    {
+      "key": "THREADS",
+      "label": "Threads",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "8",
+      "required": false,
+      "options": [],
+      "group": "Performance"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Advanced"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

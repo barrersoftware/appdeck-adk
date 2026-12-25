@@ -1,0 +1,87 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.generic-application",
+  "metadata": {
+    "id": "generic-application",
+    "name": "Custom Binary / Script",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Application",
+    "icon": "\uD83D\uDEE0️",
+    "description": "Supervise literally any Windows .exe, Linux ELF binary, PowerShell, or Bash script with full live console, schedules, and backups.",
+    "tags": [
+      "custom",
+      "binary",
+      "shell",
+      "native"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": []
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "pwsh",
+    "executableLinux": "/bin/bash",
+    "arguments": "{{var.ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "ARGS",
+      "label": "Command Arguments",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Runtime"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

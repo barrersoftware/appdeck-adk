@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.mariadb-container",
+  "metadata": {
+    "id": "mariadb-container",
+    "name": "MariaDB / MySQL Database",
+    "version": "11",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Database",
+    "icon": "\uD83D\uDC2C",
+    "description": "Fast MariaDB / MySQL-compatible database ideal for Minecraft plugins, FiveM, WordPress, and web backends.",
+    "tags": [
+      "database",
+      "mysql",
+      "mariadb",
+      "sql",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:3306 -e MARIADB_ROOT_PASSWORD={{var.ROOT_PASS}} -e MARIADB_DATABASE={{var.DB_NAME}} -v \"{{data_dir}}/mysql:/var/lib/mysql\" mariadb:11",
+    "workingDirectory": "",
+    "dockerImage": "mariadb:11",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "mysql",
+        "hostPort": 3306,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "MySQL/MariaDB Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "TcpPort",
+      "endpoint": "127.0.0.1:{{port}}",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "DB_NAME",
+      "label": "Database Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "gameserver",
+      "required": false,
+      "options": [],
+      "group": "Database"
+    },
+    {
+      "key": "ROOT_PASS",
+      "label": "Root Password",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "change-me-mysql",
+      "required": true,
+      "options": [],
+      "group": "Secrets"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

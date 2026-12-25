@@ -1,0 +1,153 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.valheim-dedicated",
+  "metadata": {
+    "id": "valheim-dedicated",
+    "name": "Valheim Dedicated Server",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "⚔️",
+    "description": "Turnkey Valheim server with built-in SteamCMD (AppID 896660), world naming, password protection, and crossplay toggle.",
+    "tags": [
+      "popular",
+      "game",
+      "steamcmd",
+      "valheim"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 4096,
+    "recommendedRamMb": 8192,
+    "minDiskGb": 10,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "896660\\valheim_server.exe",
+    "executableLinux": "896660/valheim_server.x86_64",
+    "arguments": "-nographics -batchmode -name \"{{var.SERVER_NAME}}\" -port {{port}} -world \"{{var.WORLD_NAME}}\" -password \"{{var.SERVER_PASSWORD}}\" -savedir \"{{data_dir}}/saves\" -public {{var.IS_PUBLIC}} {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 2456,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Valheim Game Port (uses port & port+1)"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "steamAppId": "896660",
+    "queryProtocol": "valve-a2s",
+    "readyRegex": "Game server connected",
+    "maxPlayers": 10
+  },
+  "variables": [
+    {
+      "key": "SERVER_NAME",
+      "label": "Server Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeck Valheim",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "WORLD_NAME",
+      "label": "World Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "Midgard",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "SERVER_PASSWORD",
+      "label": "Server Password (min 5 chars)",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "valheim123",
+      "required": true,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "IS_PUBLIC",
+      "label": "Public Listing",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "1",
+      "required": false,
+      "options": [
+        "1",
+        "0"
+      ],
+      "group": "Server"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "-crossplay",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "valheim-steam",
+      "name": "Install / Update Valheim via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "896660",
+      "targetPath": "896660",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

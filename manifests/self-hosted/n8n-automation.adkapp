@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.n8n-automation",
+  "metadata": {
+    "id": "n8n-automation",
+    "name": "n8n Workflow Automation",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Self-Hosted",
+    "icon": "\uD83D\uDD17",
+    "description": "Visual node-based workflow automation engine for connecting APIs, AI models, Discord, webhooks, and cron jobs.",
+    "tags": [
+      "automation",
+      "workflows",
+      "n8n",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:5678 -v \"{{data_dir}}:/home/node/.n8n\" n8nio/n8n:latest",
+    "workingDirectory": "",
+    "dockerImage": "n8nio/n8n:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 5678,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "n8n Editor UI"
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "endpoint": "http://127.0.0.1:{{port}}/",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

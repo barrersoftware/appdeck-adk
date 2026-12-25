@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.python-service",
+  "metadata": {
+    "id": "python-service",
+    "name": "Python App / FastAPI Worker",
+    "version": "3.12",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Application",
+    "icon": "\uD83D\uDC0D",
+    "description": "Run Python scripts, FastAPI/Uvicorn web APIs, or ML workers with unbuffered live console, Git deploy, and pip requirements.",
+    "tags": [
+      "python",
+      "fastapi",
+      "uvicorn",
+      "worker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "python3"
+    ]
+  },
+  "runtime": {
+    "kind": "Python",
+    "executableWindows": "python",
+    "executableLinux": "python3",
+    "arguments": "{{var.SCRIPT_OR_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {
+      "PYTHONUNBUFFERED": "1"
+    },
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "http",
+        "hostPort": 8001,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "Service HTTP Port"
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "SCRIPT_OR_ARGS",
+      "label": "Script & Arguments",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "main.py",
+      "required": true,
+      "options": [],
+      "group": "Runtime"
+    },
+    {
+      "key": "GIT_REPO",
+      "label": "Git Repository URL (Optional)",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Source"
+    },
+    {
+      "key": "INSTALL_REQUIREMENTS",
+      "label": "Run pip install -r requirements.txt",
+      "description": "",
+      "kind": "Boolean",
+      "defaultValue": "false",
+      "required": false,
+      "options": [],
+      "group": "Source"
+    }
+  ],
+  "install": [
+    {
+      "id": "py-git",
+      "name": "Sync Git Repository",
+      "sourceKind": "GitRepository",
+      "source": "{{var.GIT_REPO}}",
+      "targetPath": ".",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "conditionVariable": "GIT_REPO"
+    },
+    {
+      "id": "py-pip",
+      "name": "Install Python Requirements",
+      "sourceKind": "ShellCommand",
+      "source": "pip install -r requirements.txt",
+      "targetPath": ".",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "conditionVariable": "INSTALL_REQUIREMENTS"
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

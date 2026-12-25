@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.jellyfin-media",
+  "metadata": {
+    "id": "jellyfin-media",
+    "name": "Jellyfin Media Server",
+    "version": "10.10",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Self-Hosted",
+    "icon": "\uD83C\uDFAC",
+    "description": "100% free, open-source Netflix-style media server for movies, TV shows, and music with web, TV, and mobile clients.",
+    "tags": [
+      "popular",
+      "media",
+      "jellyfin",
+      "streaming",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:8096 -v \"{{data_dir}}/config:/config\" -v \"{{data_dir}}/cache:/cache\" -v \"{{var.MEDIA_PATH}}:/media:ro\" jellyfin/jellyfin:latest",
+    "workingDirectory": "",
+    "dockerImage": "jellyfin/jellyfin:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 8096,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "Jellyfin Web Player"
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "endpoint": "http://127.0.0.1:{{port}}/health",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "MEDIA_PATH",
+      "label": "Host Media Library Folder",
+      "description": "",
+      "kind": "Path",
+      "defaultValue": "{{data_dir}}/media",
+      "required": false,
+      "options": [],
+      "group": "Storage"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

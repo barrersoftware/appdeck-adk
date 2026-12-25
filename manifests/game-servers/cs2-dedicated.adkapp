@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.cs2-dedicated",
+  "metadata": {
+    "id": "cs2-dedicated",
+    "name": "Counter-Strike 2 (CS2)",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "\uD83C\uDFAF",
+    "description": "Counter-Strike 2 dedicated competitive/casual server via SteamCMD (AppID 730) with map selection, GSLT token, and RCON.",
+    "tags": [
+      "game",
+      "steamcmd",
+      "cs2",
+      "fps",
+      "rcon"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 4096,
+    "recommendedRamMb": 8192,
+    "minDiskGb": 10,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "730\\game\\bin\\win64\\cs2.exe",
+    "executableLinux": "730/game/bin/linuxsteamrt64/cs2",
+    "arguments": "-dedicated -port {{port}} +map {{var.MAP}} +maxplayers {{var.MAX_PLAYERS}} +sv_setsteamaccount {{var.GSLT_TOKEN}} +rcon_password \"{{var.RCON_PASS}}\"",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "gracefulStopCommand": "quit",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 27015,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "CS2 Game & RCON Port"
+      }
+    ],
+    "connectUriTemplate": "steam://connect/{ip}:{{port}}",
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "steamAppId": "730",
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 16
+  },
+  "variables": [
+    {
+      "key": "MAP",
+      "label": "Starting Map",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "de_dust2",
+      "required": false,
+      "options": [
+        "de_dust2",
+        "de_mirage",
+        "de_inferno",
+        "de_nuke",
+        "de_ancient",
+        "de_anubis"
+      ],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "16",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "GSLT_TOKEN",
+      "label": "Steam GSLT Token",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "RCON_PASS",
+      "label": "RCON Password",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "cs2rcon123",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    }
+  ],
+  "install": [
+    {
+      "id": "cs2-steam",
+      "name": "Install / Update CS2 via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "730",
+      "targetPath": "730",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

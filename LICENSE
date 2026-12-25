@@ -1,0 +1,25 @@
+BARRER SOFTWARE OFFICIAL MANIFEST CATALOG LICENSE
+appdeck-adk — All Rights Reserved
+
+Copyright (c) 2026 Barrer Software. All rights reserved.
+
+This repository contains official AppDeck Application Manifests (.adkapp / ADK_APP_V1),
+JSON schemas, and catalog index metadata owned by Barrer Software for use exclusively
+with licensed installations of AppDeck by Barrer Software.
+
+1. PERMITTED USE
+Licensed users of AppDeck may sync, download, and use these .adkapp manifests within
+AppDeck to deploy and manage applications and game servers on their own infrastructure.
+
+2. RESTRICTIONS
+Except as expressly authorized in writing by Barrer Software, you may not redistribute,
+resell, or repackage this catalog for use with competing control panels or commercial
+products.
+
+3. THIRD-PARTY SOFTWARE
+Each .adkapp manifest references third-party game servers, runtimes, or applications
+governed by their respective upstream licenses and Terms of Service (including Mojang's
+Minecraft EULA). Barrer Software does not distribute third-party game server binaries
+in this repository.
+
+Barrer Software — https://barrersoftware.com — support@barrersoftware.com

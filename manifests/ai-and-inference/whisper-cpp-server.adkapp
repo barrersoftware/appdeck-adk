@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.whisper-cpp-server",
+  "metadata": {
+    "id": "whisper-cpp-server",
+    "name": "whisper.cpp STT Server",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "AI & Inference",
+    "icon": "\uD83C\uDF99️",
+    "description": "Ultra-fast local speech-to-text transcription HTTP server powered by whisper.cpp with HuggingFace GGML model download.",
+    "tags": [
+      "ai",
+      "stt",
+      "whisper",
+      "audio"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": true,
+    "minRamMb": 4096,
+    "recommendedRamMb": 16384,
+    "minDiskGb": 12,
+    "requiredRuntimes": []
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "bin\\whisper-server.exe",
+    "executableLinux": "bin/whisper-server",
+    "arguments": "-m \"{{var.MODEL_PATH}}\" --host 0.0.0.0 --port {{port}} -t {{var.THREADS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "http",
+        "hostPort": 8089,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "Whisper HTTP API"
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "TcpPort",
+      "endpoint": "127.0.0.1:{{port}}",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "MODEL_PATH",
+      "label": "GGML Model Path",
+      "description": "",
+      "kind": "Path",
+      "defaultValue": "models/ggml-base.en.bin",
+      "required": true,
+      "options": [],
+      "group": "Model"
+    },
+    {
+      "key": "THREADS",
+      "label": "CPU Threads",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "6",
+      "required": false,
+      "options": [],
+      "group": "Performance"
+    }
+  ],
+  "install": [
+    {
+      "id": "whisper-model",
+      "name": "Download ggml-base.en Model",
+      "sourceKind": "HuggingFaceFile",
+      "source": "ggerganov/whisper.cpp",
+      "filePattern": "ggml-base.en.bin",
+      "targetPath": "models",
+      "extractArchive": false,
+      "overwriteExisting": false
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

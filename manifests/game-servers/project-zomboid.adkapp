@@ -1,0 +1,128 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.project-zomboid",
+  "metadata": {
+    "id": "project-zomboid",
+    "name": "Project Zomboid Dedicated",
+    "version": "41",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "\uD83E\uDDDF",
+    "description": "Project Zomboid zombie survival server via SteamCMD (AppID 380870) with persistent saves, graceful 'quit', and RCON.",
+    "tags": [
+      "game",
+      "steamcmd",
+      "zomboid",
+      "survival"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 4096,
+    "recommendedRamMb": 8192,
+    "minDiskGb": 10,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "380870\\StartServer64.bat",
+    "executableLinux": "380870/start-server.sh",
+    "arguments": "-servername {{var.SERVER_NAME}} -adminpassword {{var.ADMIN_PASS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "gracefulStopCommand": "quit",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 16261,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Zomboid Main UDP Port"
+      },
+      {
+        "name": "direct",
+        "hostPort": 16262,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Zomboid Direct UDP Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "steamAppId": "380870",
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 16
+  },
+  "variables": [
+    {
+      "key": "SERVER_NAME",
+      "label": "Server Config Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "appdeck",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "ADMIN_PASS",
+      "label": "Admin Password",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "zomboidadmin",
+      "required": true,
+      "options": [],
+      "group": "Secrets"
+    }
+  ],
+  "install": [
+    {
+      "id": "pz-steam",
+      "name": "Install / Update Project Zomboid via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "380870",
+      "targetPath": "380870",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

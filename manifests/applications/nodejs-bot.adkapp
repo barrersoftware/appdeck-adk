@@ -1,0 +1,144 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.nodejs-bot",
+  "metadata": {
+    "id": "nodejs-bot",
+    "name": "Node.js App / Discord Bot",
+    "version": "22",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Bot & Agent",
+    "icon": "\uD83E\uDD16",
+    "description": "Run Discord bots, Telegram agents, or Node.js servers with secret-masked tokens, Git pull, npm install, and crash protection.",
+    "tags": [
+      "popular",
+      "nodejs",
+      "discord",
+      "bot",
+      "javascript"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "node"
+    ]
+  },
+  "runtime": {
+    "kind": "NodeJs",
+    "executableWindows": "node",
+    "executableLinux": "node",
+    "arguments": "{{var.ENTRY_FILE}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {
+      "NODE_ENV": "production",
+      "BOT_TOKEN": "{{var.BOT_TOKEN}}"
+    },
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "ENTRY_FILE",
+      "label": "Entry Script",
+      "description": "",
+      "kind": "Path",
+      "defaultValue": "index.js",
+      "required": true,
+      "options": [],
+      "group": "Runtime"
+    },
+    {
+      "key": "BOT_TOKEN",
+      "label": "Bot / API Token",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "GIT_REPO",
+      "label": "Git Repository URL (Optional)",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Source"
+    },
+    {
+      "key": "RUN_NPM_INSTALL",
+      "label": "Run npm install on Update",
+      "description": "",
+      "kind": "Boolean",
+      "defaultValue": "false",
+      "required": false,
+      "options": [],
+      "group": "Source"
+    }
+  ],
+  "install": [
+    {
+      "id": "node-git",
+      "name": "Sync Git Repository",
+      "sourceKind": "GitRepository",
+      "source": "{{var.GIT_REPO}}",
+      "targetPath": ".",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "conditionVariable": "GIT_REPO"
+    },
+    {
+      "id": "node-npm",
+      "name": "Install Node Packages",
+      "sourceKind": "ShellCommand",
+      "source": "npm install --omit=dev",
+      "targetPath": ".",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "conditionVariable": "RUN_NPM_INSTALL"
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

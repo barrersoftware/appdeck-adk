@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.redis-container",
+  "metadata": {
+    "id": "redis-container",
+    "name": "Redis 7 Cache & Broker",
+    "version": "7",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Database",
+    "icon": "\uD83D\uDFE5",
+    "description": "High-throughput Redis 7 in-memory store with AOF persistence inside the instance directory.",
+    "tags": [
+      "database",
+      "redis",
+      "cache",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:6379 -v \"{{data_dir}}/redis:/data\" redis:7-alpine redis-server --appendonly yes",
+    "workingDirectory": "",
+    "dockerImage": "redis:7-alpine",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "redis",
+        "hostPort": 6379,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Redis TCP Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "TcpPort",
+      "endpoint": "127.0.0.1:{{port}}",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.dotnet-service",
+  "metadata": {
+    "id": "dotnet-service",
+    "name": ".NET / ASP.NET Core App",
+    "version": "10.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Application",
+    "icon": "\uD83D\uDFE3",
+    "description": "Supervise any compiled .NET DLL, native AOT binary, or ASP.NET Core Web API with live logs, health checks, and reverse proxy subdomain.",
+    "tags": [
+      "popular",
+      "dotnet",
+      "csharp",
+      "aspnet",
+      "api"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "dotnet10"
+    ]
+  },
+  "runtime": {
+    "kind": "DotNet",
+    "executableWindows": "dotnet",
+    "executableLinux": "dotnet",
+    "arguments": "{{var.ENTRY_DLL}} --urls http://0.0.0.0:{{port}} {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {
+      "ASPNETCORE_ENVIRONMENT": "{{var.ENVIRONMENT}}"
+    },
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "http",
+        "hostPort": 5100,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "HTTP Service Endpoint"
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "endpoint": "http://127.0.0.1:{{port}}{{var.HEALTH_PATH}}",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "ENTRY_DLL",
+      "label": "Entry DLL / Binary",
+      "description": "",
+      "kind": "Path",
+      "defaultValue": "app/MyApp.dll",
+      "required": true,
+      "options": [],
+      "group": "Runtime"
+    },
+    {
+      "key": "ENVIRONMENT",
+      "label": "ASPNETCORE_ENVIRONMENT",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "Production",
+      "required": false,
+      "options": [
+        "Production",
+        "Staging",
+        "Development"
+      ],
+      "group": "Runtime"
+    },
+    {
+      "key": "HEALTH_PATH",
+      "label": "Health Check Path",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "/health",
+      "required": false,
+      "options": [],
+      "group": "Health"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Arguments",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Runtime"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

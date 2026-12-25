@@ -1,0 +1,128 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.docker-container",
+  "metadata": {
+    "id": "docker-container",
+    "name": "Custom Docker Container",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Container",
+    "icon": "\uD83D\uDC33",
+    "description": "Run any Docker Hub or GHCR image with attached live logs, port mapping, persistent /data volume, and optional GPU flags.",
+    "tags": [
+      "docker",
+      "container",
+      "oci"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:{{var.CONTAINER_PORT}} -v \"{{data_dir}}:/data\" {{var.EXTRA_DOCKER_ARGS}} {{var.IMAGE}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "http",
+        "hostPort": 8086,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "Container Port"
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "TcpPort",
+      "endpoint": "127.0.0.1:{{port}}",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "IMAGE",
+      "label": "Container Image",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "nginx:alpine",
+      "required": true,
+      "options": [],
+      "group": "Container"
+    },
+    {
+      "key": "CONTAINER_PORT",
+      "label": "Internal Container Port",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "80",
+      "required": false,
+      "options": [],
+      "group": "Networking"
+    },
+    {
+      "key": "EXTRA_DOCKER_ARGS",
+      "label": "Extra docker run Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Container"
+    }
+  ],
+  "install": [
+    {
+      "id": "docker-pull",
+      "name": "Pull Latest Container Image",
+      "sourceKind": "ShellCommand",
+      "source": "docker pull {{var.IMAGE}}",
+      "targetPath": ".",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

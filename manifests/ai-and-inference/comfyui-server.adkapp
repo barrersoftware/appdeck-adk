@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.comfyui-server",
+  "metadata": {
+    "id": "comfyui-server",
+    "name": "ComfyUI Diffusion Studio",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "AI & Inference",
+    "icon": "\uD83C\uDFA8",
+    "description": "Node-graph AI image & video studio with GPU pinning, Git auto-update, pip sync, and 1-click Web UI launch.",
+    "tags": [
+      "ai",
+      "diffusion",
+      "comfyui",
+      "image",
+      "gpu"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": true,
+    "minRamMb": 4096,
+    "recommendedRamMb": 16384,
+    "minDiskGb": 12,
+    "requiredRuntimes": [
+      "python3"
+    ]
+  },
+  "runtime": {
+    "kind": "Python",
+    "executableWindows": "python",
+    "executableLinux": "python3",
+    "arguments": "main.py --listen {{var.BIND_HOST}} --port {{port}} {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 8188,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "ComfyUI Web Interface"
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "endpoint": "http://127.0.0.1:{{port}}/system_stats",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 12
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "BIND_HOST",
+      "label": "Listen Address",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "0.0.0.0",
+      "required": false,
+      "options": [],
+      "group": "Networking"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Launch Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "--highvram",
+      "required": false,
+      "options": [],
+      "group": "Performance"
+    }
+  ],
+  "install": [
+    {
+      "id": "comfy-git",
+      "name": "Clone / Update ComfyUI",
+      "sourceKind": "GitRepository",
+      "source": "https://github.com/comfyanonymous/ComfyUI.git",
+      "targetPath": ".",
+      "extractArchive": false,
+      "overwriteExisting": true
+    },
+    {
+      "id": "comfy-pip",
+      "name": "Install ComfyUI Requirements",
+      "sourceKind": "ShellCommand",
+      "source": "pip install -r requirements.txt",
+      "targetPath": ".",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.llama-cpp-server",
+  "metadata": {
+    "id": "llama-cpp-server",
+    "name": "llama.cpp Inference Server",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "AI & Inference",
+    "icon": "\uD83E\uDD99",
+    "description": "Local GGUF LLM inference engine with OpenAI-compatible API, built-in Web Chat UI, auto GitHub binary fetch, HuggingFace model pull, and GPU pinning.",
+    "tags": [
+      "popular",
+      "ai",
+      "llm",
+      "gguf",
+      "openai",
+      "gpu"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": true,
+    "minRamMb": 4096,
+    "recommendedRamMb": 16384,
+    "minDiskGb": 12,
+    "requiredRuntimes": []
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "bin\\llama-server.exe",
+    "executableLinux": "bin/llama-server",
+    "arguments": "-m \"{{var.MODEL_PATH}}\" --host {{var.BIND_HOST}} --port {{port}} -c {{var.CTX_SIZE}} -ngl {{var.GPU_LAYERS}} -t {{var.THREADS}} --parallel {{var.PARALLEL_SLOTS}} {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "http",
+        "hostPort": 11436,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "OpenAI API & Web Chat UI"
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "endpoint": "http://127.0.0.1:{{port}}/health",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 8
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "MODEL_PATH",
+      "label": "GGUF Model Path",
+      "description": "Absolute or relative path (e.g. models/model.gguf)",
+      "kind": "Path",
+      "defaultValue": "models/model.gguf",
+      "required": true,
+      "options": [],
+      "group": "Model"
+    },
+    {
+      "key": "HF_REPO",
+      "label": "HuggingFace Repo (Optional Auto-Pull)",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Model"
+    },
+    {
+      "key": "HF_FILE",
+      "label": "HuggingFace GGUF Filename",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Model"
+    },
+    {
+      "key": "HF_TOKEN",
+      "label": "HuggingFace Token (Optional)",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Model"
+    },
+    {
+      "key": "BIND_HOST",
+      "label": "Bind Address",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "0.0.0.0",
+      "required": false,
+      "options": [],
+      "group": "Networking"
+    },
+    {
+      "key": "CTX_SIZE",
+      "label": "Context Length",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "8192",
+      "required": false,
+      "options": [],
+      "group": "Performance"
+    },
+    {
+      "key": "GPU_LAYERS",
+      "label": "GPU Offload Layers (-ngl)",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "99",
+      "required": false,
+      "options": [],
+      "group": "Performance"
+    },
+    {
+      "key": "THREADS",
+      "label": "CPU Threads",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "8",
+      "required": false,
+      "options": [],
+      "group": "Performance"
+    },
+    {
+      "key": "PARALLEL_SLOTS",
+      "label": "Parallel Slots",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "2",
+      "required": false,
+      "options": [],
+      "group": "Performance"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra CLI Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "--jinja",
+      "required": false,
+      "options": [],
+      "group": "Advanced"
+    }
+  ],
+  "install": [
+    {
+      "id": "llama-bin",
+      "name": "llama.cpp Latest Release Binary",
+      "sourceKind": "GitHubRelease",
+      "source": "ggml-org/llama.cpp",
+      "windowsPattern": "llama-.*-bin-win-vulkan-x64\\.zip",
+      "linuxPattern": "llama-.*-bin-ubuntu-x64\\.zip",
+      "targetPath": "bin",
+      "extractArchive": true,
+      "overwriteExisting": true
+    },
+    {
+      "id": "hf-gguf",
+      "name": "HuggingFace GGUF Model Download",
+      "sourceKind": "HuggingFaceFile",
+      "source": "{{var.HF_REPO}}",
+      "filePattern": "{{var.HF_FILE}}",
+      "targetPath": "models",
+      "extractArchive": false,
+      "overwriteExisting": false,
+      "conditionVariable": "HF_FILE"
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

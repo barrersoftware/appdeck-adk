@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.filebrowser-web",
+  "metadata": {
+    "id": "filebrowser-web",
+    "name": "FileBrowser Cloud Drive",
+    "version": "2.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Self-Hosted",
+    "icon": "\uD83D\uDCC1",
+    "description": "Sleek web-based file explorer & shareable link cloud drive for any folder on your server.",
+    "tags": [
+      "files",
+      "cloud",
+      "storage",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:80 -v \"{{var.ROOT_DIR}}:/srv\" -v \"{{data_dir}}/db:/database\" filebrowser/filebrowser:latest",
+    "workingDirectory": "",
+    "dockerImage": "filebrowser/filebrowser:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 8082,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "FileBrowser Web UI"
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "ROOT_DIR",
+      "label": "Shared Host Folder",
+      "description": "",
+      "kind": "Path",
+      "defaultValue": "{{data_dir}}/files",
+      "required": false,
+      "options": [],
+      "group": "Storage"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+name: Validate .adkapp Manifest Catalog
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate all .adkapp manifests against ADK_APP_V1 rules
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, re, sys
+
+          root = os.getcwd()
+          files = sorted(glob.glob(os.path.join(root, "manifests", "**", "*.adkapp"), recursive=True))
+          if not files:
+              print("ERROR: No .adkapp manifests found!")
+              sys.exit(1)
+
+          seen_ids = set()
+          errors = []
+
+          for f in files:
+              rel = os.path.relpath(f, root).replace("\\", "/")
+              try:
+                  with open(f, "r", encoding="utf-8") as fh:
+                      data = json.load(fh)
+              except Exception as ex:
+                  errors.append(f"{rel}: Invalid JSON ({ex})")
+                  continue
+
+              if data.get("schemaVersion") != "ADK_APP_V1":
+                  errors.append(f"{rel}: schemaVersion must be ADK_APP_V1")
+
+              meta = data.get("metadata") or {}
+              mid = meta.get("id", "")
+              if not re.match(r"^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$", mid):
+                  errors.append(f"{rel}: invalid metadata.id '{mid}'")
+              elif mid.lower() in seen_ids:
+                  errors.append(f"{rel}: duplicate metadata.id '{mid}'")
+              else:
+                  seen_ids.add(mid.lower())
+
+              if not meta.get("name"):
+                  errors.append(f"{rel}: missing metadata.name")
+
+              # Policy: Minecraft server definitions are compiled exclusively inside AppDeck's
+              # tamper-resistant Minecraft module and are forbidden in external .adkapp catalogs.
+              tags = [str(t).lower() for t in (meta.get("tags") or [])]
+              if mid.lower().startswith("minecraft") or "minecraft" in tags or data.get("minecraft"):
+                  errors.append(f"{rel}: Minecraft manifests are disallowed in appdeck-adk (managed exclusively inside AppDeck's tamper-resistant Minecraft module)")
+
+              rt = data.get("runtime") or {}
+              kind = rt.get("kind")
+              if kind not in ("NativeProcess", "DotNet", "Python", "NodeJs", "DockerContainer", "ShellScript"):
+                  errors.append(f"{rel}: invalid runtime.kind '{kind}'")
+              if not (rt.get("executableWindows") or rt.get("executableLinux") or rt.get("dockerImage")):
+                  errors.append(f"{rel}: must define executableWindows, executableLinux, or dockerImage")
+
+              for p in (data.get("network") or {}).get("ports") or []:
+                  hp = p.get("hostPort", 0)
+                  if not isinstance(hp, int) or hp < 1 or hp > 65535:
+                      errors.append(f"{rel}: invalid hostPort '{hp}'")
+
+              for patch in data.get("configPatches") or []:
+                  fp = (patch.get("filePath") or "").replace("\\", "/")
+                  if fp.startswith("/") or ".." in fp.split("/"):
+                      errors.append(f"{rel}: unsafe configPatch path '{fp}'")
+
+              for step in data.get("install") or []:
+                  tp = (step.get("targetPath") or "").replace("\\", "/")
+                  if tp.startswith("/") or ".." in tp.split("/"):
+                      errors.append(f"{rel}: unsafe install targetPath '{tp}'")
+
+          # Verify catalog-index.json matches manifest count
+          with open(os.path.join(root, "catalog-index.json"), "r", encoding="utf-8") as fh:
+              idx = json.load(fh)
+          if idx.get("count") != len(files):
+              errors.append(f"catalog-index.json count ({idx.get('count')}) != actual files ({len(files)})")
+
+          if errors:
+              print("VALIDATION FAILED:")
+              for e in errors:
+                  print("  -", e)
+              sys.exit(1)
+
+          print(f"SUCCESS: Validated {len(files)} official .adkapp manifests with 0 errors!")
+          PY

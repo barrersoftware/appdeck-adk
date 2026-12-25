@@ -1,0 +1,96 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.factorio-server",
+  "metadata": {
+    "id": "factorio-server",
+    "name": "Factorio Headless Server",
+    "version": "2.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "⚙️",
+    "description": "High-UPS Factorio 2.0 dedicated headless server via Docker with automatic save persistence and RCON console.",
+    "tags": [
+      "game",
+      "factorio",
+      "docker",
+      "rcon"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run -i --rm --name appdeck-{{instance_id}} -p {{port}}:34197/udp -p {{port.rcon}}:27015/tcp -v \"{{data_dir}}:/factorio\" factoriotools/factorio:stable",
+    "workingDirectory": "",
+    "dockerImage": "factoriotools/factorio:stable",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 34197,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Factorio Game Port"
+      },
+      {
+        "name": "rcon",
+        "hostPort": 27015,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Factorio RCON Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

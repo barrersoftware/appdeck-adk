@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.seven-days-to-die",
+  "metadata": {
+    "id": "seven-days-to-die",
+    "name": "7 Days to Die Dedicated",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "\uD83C\uDFDA️",
+    "description": "7 Days to Die voxel zombie horde server powered by SteamCMD (AppID 294420).",
+    "tags": [
+      "game",
+      "steamcmd",
+      "7dtd",
+      "survival"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 4096,
+    "recommendedRamMb": 8192,
+    "minDiskGb": 10,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "294420\\7DaysToDieServer.exe",
+    "executableLinux": "294420/7DaysToDieServer.x86_64",
+    "arguments": "-logfile output_log.txt -quit -batchmode -nographics -dedicated -configfile=serverconfig.xml",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 26900,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "7DTD Game Port (26900-26902)"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "steamAppId": "294420",
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 12
+  },
+  "variables": [],
+  "install": [
+    {
+      "id": "7dtd-steam",
+      "name": "Install / Update 7 Days to Die via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "294420",
+      "targetPath": "294420",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

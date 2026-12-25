@@ -1,0 +1,577 @@
+{
+  "schemaVersion": "ADK_APP_V1",
+  "publisher": "Barrer Software",
+  "repository": "https://github.com/barrersoftware/appdeck-adk",
+  "generatedUtc": "2026-12-25T22:03:17.7221772Z",
+  "count": 32,
+  "manifests": [
+    {
+      "id": "comfyui-server",
+      "manifestId": "barrersoftware.appdeck.comfyui-server",
+      "name": "ComfyUI Diffusion Studio",
+      "version": "1.0",
+      "category": "AI & Inference",
+      "icon": "🎨",
+      "description": "Node-graph AI image & video studio with GPU pinning, Git auto-update, pip sync, and 1-click Web UI launch.",
+      "runtime": "Python",
+      "path": "manifests/ai-and-inference/comfyui-server.adkapp",
+      "ports": [
+        "8188/tcp"
+      ],
+      "requiredRuntimes": [
+        "python3"
+      ],
+      "sha256": "799948566fc1b6c8420fe0884d3d7c2878edaec3541a1ba2cada28458ae12308"
+    },
+    {
+      "id": "llama-cpp-server",
+      "manifestId": "barrersoftware.appdeck.llama-cpp-server",
+      "name": "llama.cpp Inference Server",
+      "version": "1.0",
+      "category": "AI & Inference",
+      "icon": "🦙",
+      "description": "Local GGUF LLM inference engine with OpenAI-compatible API, built-in Web Chat UI, auto GitHub binary fetch, HuggingFace model pull, and GPU pinning.",
+      "runtime": "NativeProcess",
+      "path": "manifests/ai-and-inference/llama-cpp-server.adkapp",
+      "ports": [
+        "11436/tcp"
+      ],
+      "requiredRuntimes": [],
+      "sha256": "931f3d5829d53aec2ecd132480f75db7131b6cf5ec0e3419a3a79d65f99669bd"
+    },
+    {
+      "id": "ollama-server",
+      "manifestId": "barrersoftware.appdeck.ollama-server",
+      "name": "Ollama Inference Server",
+      "version": "1.0",
+      "category": "AI & Inference",
+      "icon": "🧠",
+      "description": "Dedicated Ollama local LLM host with isolated model storage directory, custom port, and GPU device pinning.",
+      "runtime": "NativeProcess",
+      "path": "manifests/ai-and-inference/ollama-server.adkapp",
+      "ports": [
+        "11434/tcp"
+      ],
+      "requiredRuntimes": [],
+      "sha256": "b380be72451c358469ca870237ea443c24cdc702afd6842a4576fa583d874e46"
+    },
+    {
+      "id": "open-webui",
+      "manifestId": "barrersoftware.appdeck.open-webui",
+      "name": "Open WebUI (Local AI Chat)",
+      "version": "1.0",
+      "category": "AI & Inference",
+      "icon": "💬",
+      "description": "Polished ChatGPT-style self-hosted Web UI connecting straight to your local Ollama or llama.cpp OpenAI endpoint.",
+      "runtime": "DockerContainer",
+      "path": "manifests/ai-and-inference/open-webui.adkapp",
+      "ports": [
+        "3000/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "7bee11268fb103c008fcce4b7808f2b0f159834400f26dc45ed71deffb536873"
+    },
+    {
+      "id": "sd-cpp-server",
+      "manifestId": "barrersoftware.appdeck.sd-cpp-server",
+      "name": "stable-diffusion.cpp Server",
+      "version": "1.0",
+      "category": "AI & Inference",
+      "icon": "🖼️",
+      "description": "Pure C++ local diffusion HTTP server (OpenAI images API + Web UI) with zero Python bloat and native CPU/GPU acceleration.",
+      "runtime": "NativeProcess",
+      "path": "manifests/ai-and-inference/sd-cpp-server.adkapp",
+      "ports": [
+        "8095/tcp"
+      ],
+      "requiredRuntimes": [],
+      "sha256": "f045f552c8d0043b0af64d83765d1a6b34c40a98fa556ae3e14139dbe6b1477a"
+    },
+    {
+      "id": "whisper-cpp-server",
+      "manifestId": "barrersoftware.appdeck.whisper-cpp-server",
+      "name": "whisper.cpp STT Server",
+      "version": "1.0",
+      "category": "AI & Inference",
+      "icon": "🎙️",
+      "description": "Ultra-fast local speech-to-text transcription HTTP server powered by whisper.cpp with HuggingFace GGML model download.",
+      "runtime": "NativeProcess",
+      "path": "manifests/ai-and-inference/whisper-cpp-server.adkapp",
+      "ports": [
+        "8089/tcp"
+      ],
+      "requiredRuntimes": [],
+      "sha256": "ef60d88f25aa8f3ca8b803e62e82b3847e624b35450714414f10cc01cfc56a10"
+    },
+    {
+      "id": "dotnet-service",
+      "manifestId": "barrersoftware.appdeck.dotnet-service",
+      "name": ".NET / ASP.NET Core App",
+      "version": "10.0",
+      "category": "Application",
+      "icon": "🟣",
+      "description": "Supervise any compiled .NET DLL, native AOT binary, or ASP.NET Core Web API with live logs, health checks, and reverse proxy subdomain.",
+      "runtime": "DotNet",
+      "path": "manifests/applications/dotnet-service.adkapp",
+      "ports": [
+        "5100/tcp"
+      ],
+      "requiredRuntimes": [
+        "dotnet10"
+      ],
+      "sha256": "0e3920f3cbbee00d45caf804c51baf0d7801248d38615df26fdca50deb601621"
+    },
+    {
+      "id": "generic-application",
+      "manifestId": "barrersoftware.appdeck.generic-application",
+      "name": "Custom Binary / Script",
+      "version": "1.0",
+      "category": "Application",
+      "icon": "🛠️",
+      "description": "Supervise literally any Windows .exe, Linux ELF binary, PowerShell, or Bash script with full live console, schedules, and backups.",
+      "runtime": "NativeProcess",
+      "path": "manifests/applications/generic-application.adkapp",
+      "ports": [],
+      "requiredRuntimes": [],
+      "sha256": "7f820cedec423096ad324de649e90d677448c3a01ba1b74c51e2ab9fba7b1d9f"
+    },
+    {
+      "id": "nodejs-bot",
+      "manifestId": "barrersoftware.appdeck.nodejs-bot",
+      "name": "Node.js App / Discord Bot",
+      "version": "22",
+      "category": "Bot & Agent",
+      "icon": "🤖",
+      "description": "Run Discord bots, Telegram agents, or Node.js servers with secret-masked tokens, Git pull, npm install, and crash protection.",
+      "runtime": "NodeJs",
+      "path": "manifests/applications/nodejs-bot.adkapp",
+      "ports": [],
+      "requiredRuntimes": [
+        "node"
+      ],
+      "sha256": "12712a56f2322ac4e64e68cd7b71fcdfe4d9a1a84202ce5a8c5bf703a38707c8"
+    },
+    {
+      "id": "python-service",
+      "manifestId": "barrersoftware.appdeck.python-service",
+      "name": "Python App / FastAPI Worker",
+      "version": "3.12",
+      "category": "Application",
+      "icon": "🐍",
+      "description": "Run Python scripts, FastAPI/Uvicorn web APIs, or ML workers with unbuffered live console, Git deploy, and pip requirements.",
+      "runtime": "Python",
+      "path": "manifests/applications/python-service.adkapp",
+      "ports": [
+        "8001/tcp"
+      ],
+      "requiredRuntimes": [
+        "python3"
+      ],
+      "sha256": "d8d431dc389da453befe6fc2e6fee2174d2ec08bfeb312530e49fa13a308c5bc"
+    },
+    {
+      "id": "mariadb-container",
+      "manifestId": "barrersoftware.appdeck.mariadb-container",
+      "name": "MariaDB / MySQL Database",
+      "version": "11",
+      "category": "Database",
+      "icon": "🐬",
+      "description": "Fast MariaDB / MySQL-compatible database ideal for Minecraft plugins, FiveM, WordPress, and web backends.",
+      "runtime": "DockerContainer",
+      "path": "manifests/databases/mariadb-container.adkapp",
+      "ports": [
+        "3306/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "0f7a2ca5075290a9bef96fa169a291d1f0f38ba86e36d6b1c912bc11c61ac521"
+    },
+    {
+      "id": "postgres-container",
+      "manifestId": "barrersoftware.appdeck.postgres-container",
+      "name": "PostgreSQL 16 Database",
+      "version": "16",
+      "category": "Database",
+      "icon": "🐘",
+      "description": "Production PostgreSQL 16 database with persistent data directory, masked password, TCP health check, and ZIP snapshots.",
+      "runtime": "DockerContainer",
+      "path": "manifests/databases/postgres-container.adkapp",
+      "ports": [
+        "5432/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "18c9f48efc6c2d1ec9fe485cccadab05bfd3d0c3282c5897b3edcfd55456db77"
+    },
+    {
+      "id": "redis-container",
+      "manifestId": "barrersoftware.appdeck.redis-container",
+      "name": "Redis 7 Cache & Broker",
+      "version": "7",
+      "category": "Database",
+      "icon": "🟥",
+      "description": "High-throughput Redis 7 in-memory store with AOF persistence inside the instance directory.",
+      "runtime": "DockerContainer",
+      "path": "manifests/databases/redis-container.adkapp",
+      "ports": [
+        "6379/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "679f174413a11c21f8b2e462b82323c7c64a98730e37829fdf69d0c0f985a463"
+    },
+    {
+      "id": "ark-sa-dedicated",
+      "manifestId": "barrersoftware.appdeck.ark-sa-dedicated",
+      "name": "ARK: Survival Ascended",
+      "version": "1.0",
+      "category": "Game Server",
+      "icon": "🦖",
+      "description": "ARK: Survival Ascended Unreal Engine 5 dedicated server powered by SteamCMD (AppID 2430930).",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/ark-sa-dedicated.adkapp",
+      "ports": [
+        "7777/udp",
+        "27020/tcp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "bcc7864db62af9d0e9ec1a14b1cf2194c3d0bcd44a1ad4f28269ca2725c3c547"
+    },
+    {
+      "id": "cs2-dedicated",
+      "manifestId": "barrersoftware.appdeck.cs2-dedicated",
+      "name": "Counter-Strike 2 (CS2)",
+      "version": "1.0",
+      "category": "Game Server",
+      "icon": "🎯",
+      "description": "Counter-Strike 2 dedicated competitive/casual server via SteamCMD (AppID 730) with map selection, GSLT token, and RCON.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/cs2-dedicated.adkapp",
+      "ports": [
+        "27015/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "ecc8b6fee804dc17d23beb32c1726012740040ca11b31d69b7c97e0dc3e8c98c"
+    },
+    {
+      "id": "enshrouded-dedicated",
+      "manifestId": "barrersoftware.appdeck.enshrouded-dedicated",
+      "name": "Enshrouded Dedicated Server",
+      "version": "1.0",
+      "category": "Game Server",
+      "icon": "🔥",
+      "description": "Enshrouded co-op action RPG server via SteamCMD (AppID 2278520) with auto-patched enshrouded_server.json config.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/enshrouded-dedicated.adkapp",
+      "ports": [
+        "15636/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "015ee2436996b21220c34ca88dbe8d448cad18e61190732e9db861147fcb04e8"
+    },
+    {
+      "id": "factorio-server",
+      "manifestId": "barrersoftware.appdeck.factorio-server",
+      "name": "Factorio Headless Server",
+      "version": "2.0",
+      "category": "Game Server",
+      "icon": "⚙️",
+      "description": "High-UPS Factorio 2.0 dedicated headless server via Docker with automatic save persistence and RCON console.",
+      "runtime": "DockerContainer",
+      "path": "manifests/game-servers/factorio-server.adkapp",
+      "ports": [
+        "34197/udp",
+        "27015/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "d87ac58038ee2d55a382b61d652c6158ba6599acbe40447fd89a13b77f1d5993"
+    },
+    {
+      "id": "palworld-dedicated",
+      "manifestId": "barrersoftware.appdeck.palworld-dedicated",
+      "name": "Palworld Dedicated Server",
+      "version": "1.0",
+      "category": "Game Server",
+      "icon": "🐾",
+      "description": "1-click Palworld server powered by AppDeck's auto-bootstrapped SteamCMD (AppID 2394010) with UDP game port, RCON admin, and automated backups.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/palworld-dedicated.adkapp",
+      "ports": [
+        "8211/udp",
+        "25575/tcp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "31121981384814b82c9eb5f57acb6fc3bfc280e4151649a8ff12a933f5f222cb"
+    },
+    {
+      "id": "project-zomboid",
+      "manifestId": "barrersoftware.appdeck.project-zomboid",
+      "name": "Project Zomboid Dedicated",
+      "version": "41",
+      "category": "Game Server",
+      "icon": "🧟",
+      "description": "Project Zomboid zombie survival server via SteamCMD (AppID 380870) with persistent saves, graceful 'quit', and RCON.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/project-zomboid.adkapp",
+      "ports": [
+        "16261/udp",
+        "16262/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "d50eb0ce24935ac02dc9c424ebc2e90c48c8ad97d91480d655030c7e54ebfae3"
+    },
+    {
+      "id": "rust-dedicated",
+      "manifestId": "barrersoftware.appdeck.rust-dedicated",
+      "name": "Rust Dedicated Server",
+      "version": "1.0",
+      "category": "Game Server",
+      "icon": "☢️",
+      "description": "Rust dedicated survival server via SteamCMD (AppID 258550) with customizable world seed, map size, wipe settings, and RCON.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/rust-dedicated.adkapp",
+      "ports": [
+        "28015/udp",
+        "28016/tcp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "c92a18ced49538567a75da39f5681fdc593ae811a4aed9a22ff59d3330ecf9c3"
+    },
+    {
+      "id": "satisfactory-dedicated",
+      "manifestId": "barrersoftware.appdeck.satisfactory-dedicated",
+      "name": "Satisfactory Dedicated Server",
+      "version": "1.0",
+      "category": "Game Server",
+      "icon": "🏭",
+      "description": "1-click Satisfactory 1.0 factory server via SteamCMD (AppID 1690800) supporting multiplayer co-op on port 7777.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/satisfactory-dedicated.adkapp",
+      "ports": [
+        "7777/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "3a3cb273676ef697e15fa56fb6c04e71d86295ee9f2e125cbae5f21fd5a5408e"
+    },
+    {
+      "id": "seven-days-to-die",
+      "manifestId": "barrersoftware.appdeck.seven-days-to-die",
+      "name": "7 Days to Die Dedicated",
+      "version": "1.0",
+      "category": "Game Server",
+      "icon": "🏚️",
+      "description": "7 Days to Die voxel zombie horde server powered by SteamCMD (AppID 294420).",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/seven-days-to-die.adkapp",
+      "ports": [
+        "26900/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "5b9929cad800054c3bc667c4d4954b0ce62a4c1ee83f11d95395ca8b84520a40"
+    },
+    {
+      "id": "terraria-server",
+      "manifestId": "barrersoftware.appdeck.terraria-server",
+      "name": "Terraria (TShock)",
+      "version": "1.4",
+      "category": "Game Server",
+      "icon": "🌳",
+      "description": "Terraria multiplayer server with TShock plugin support via Docker — persistent worlds, easy admin console, and instant start.",
+      "runtime": "DockerContainer",
+      "path": "manifests/game-servers/terraria-server.adkapp",
+      "ports": [
+        "7777/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "c15159703a57960a8ee23cc94d77def32b814530fad16f211b933b6095f32457"
+    },
+    {
+      "id": "valheim-dedicated",
+      "manifestId": "barrersoftware.appdeck.valheim-dedicated",
+      "name": "Valheim Dedicated Server",
+      "version": "1.0",
+      "category": "Game Server",
+      "icon": "⚔️",
+      "description": "Turnkey Valheim server with built-in SteamCMD (AppID 896660), world naming, password protection, and crossplay toggle.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/valheim-dedicated.adkapp",
+      "ports": [
+        "2456/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "f19dc920234fabcece21f5163cc21e337606055620236d2f893f7b2000e362e1"
+    },
+    {
+      "id": "docker-container",
+      "manifestId": "barrersoftware.appdeck.docker-container",
+      "name": "Custom Docker Container",
+      "version": "1.0",
+      "category": "Container",
+      "icon": "🐳",
+      "description": "Run any Docker Hub or GHCR image with attached live logs, port mapping, persistent /data volume, and optional GPU flags.",
+      "runtime": "DockerContainer",
+      "path": "manifests/infrastructure/docker-container.adkapp",
+      "ports": [
+        "8086/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "9f049bb1091fc3a5c007b7f757cf02dcc20c292bd90fb4c875bdc2ddacb44930"
+    },
+    {
+      "id": "kvm-qemu-vm",
+      "manifestId": "barrersoftware.appdeck.kvm-qemu-vm",
+      "name": "KVM / QEMU Virtual Machine",
+      "version": "1.0",
+      "category": "Virtual Machine",
+      "icon": "🖥️",
+      "description": "Supervise Linux KVM or QEMU virtual machines with configurable vCPUs, RAM, QCOW2 disks, VNC display, and QEMU monitor console.",
+      "runtime": "NativeProcess",
+      "path": "manifests/infrastructure/kvm-qemu-vm.adkapp",
+      "ports": [
+        "5901/tcp"
+      ],
+      "requiredRuntimes": [
+        "qemu-kvm"
+      ],
+      "sha256": "d21d76eb67b254cd3e76c1a89cb64610c1a1308de12938601327365392b623f4"
+    },
+    {
+      "id": "filebrowser-web",
+      "manifestId": "barrersoftware.appdeck.filebrowser-web",
+      "name": "FileBrowser Cloud Drive",
+      "version": "2.0",
+      "category": "Self-Hosted",
+      "icon": "📁",
+      "description": "Sleek web-based file explorer & shareable link cloud drive for any folder on your server.",
+      "runtime": "DockerContainer",
+      "path": "manifests/self-hosted/filebrowser-web.adkapp",
+      "ports": [
+        "8082/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "b86dc411594a6f30cd2547c48a9989d61132090cc8a4e6b649ae46ada473d09e"
+    },
+    {
+      "id": "gitea-server",
+      "manifestId": "barrersoftware.appdeck.gitea-server",
+      "name": "Gitea Private Git Server",
+      "version": "1.22",
+      "category": "Self-Hosted",
+      "icon": "🍵",
+      "description": "Fast, lightweight self-hosted GitHub alternative with repositories, pull requests, Actions CI, and container registry.",
+      "runtime": "DockerContainer",
+      "path": "manifests/self-hosted/gitea-server.adkapp",
+      "ports": [
+        "3002/tcp",
+        "2222/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "f4dac00bcbdcfdacc5ad251efe1278df1e3d57c3e10dd1318ba385af5561de03"
+    },
+    {
+      "id": "jellyfin-media",
+      "manifestId": "barrersoftware.appdeck.jellyfin-media",
+      "name": "Jellyfin Media Server",
+      "version": "10.10",
+      "category": "Self-Hosted",
+      "icon": "🎬",
+      "description": "100% free, open-source Netflix-style media server for movies, TV shows, and music with web, TV, and mobile clients.",
+      "runtime": "DockerContainer",
+      "path": "manifests/self-hosted/jellyfin-media.adkapp",
+      "ports": [
+        "8096/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "be9c98230e6c991d7575dbafc42c8cee34540df15a6799870a306ea3a3f51015"
+    },
+    {
+      "id": "n8n-automation",
+      "manifestId": "barrersoftware.appdeck.n8n-automation",
+      "name": "n8n Workflow Automation",
+      "version": "1.0",
+      "category": "Self-Hosted",
+      "icon": "🔗",
+      "description": "Visual node-based workflow automation engine for connecting APIs, AI models, Discord, webhooks, and cron jobs.",
+      "runtime": "DockerContainer",
+      "path": "manifests/self-hosted/n8n-automation.adkapp",
+      "ports": [
+        "5678/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "43a4441bebb86833d2dfe96cb7b405016a98a05eae941899ea5d44614400e6f9"
+    },
+    {
+      "id": "nginx-static-site",
+      "manifestId": "barrersoftware.appdeck.nginx-static-site",
+      "name": "Nginx Static Website",
+      "version": "1.27",
+      "category": "Self-Hosted",
+      "icon": "🌐",
+      "description": "Host any HTML/CSS/JS website straight out of this instance's html/ folder — edit files directly in AppDeck's File Manager.",
+      "runtime": "DockerContainer",
+      "path": "manifests/self-hosted/nginx-static-site.adkapp",
+      "ports": [
+        "8085/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "19ff471777c17d1c9b0db513308a3bc57d2945fc554b3501a46ccc1e10b16b49"
+    },
+    {
+      "id": "uptime-kuma",
+      "manifestId": "barrersoftware.appdeck.uptime-kuma",
+      "name": "Uptime Kuma Monitor",
+      "version": "1.23",
+      "category": "Self-Hosted",
+      "icon": "📈",
+      "description": "Clean self-hosted status page & uptime monitor for HTTP, TCP, DNS, Ping, and game servers with Discord/Webhook alerts.",
+      "runtime": "DockerContainer",
+      "path": "manifests/self-hosted/uptime-kuma.adkapp",
+      "ports": [
+        "3001/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "83aae6389b48b7062778875dbd4314a94b797a8f4567be11feb0dd3782228b10"
+    }
+  ]
+}

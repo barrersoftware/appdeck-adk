@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.open-webui",
+  "metadata": {
+    "id": "open-webui",
+    "name": "Open WebUI (Local AI Chat)",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "AI & Inference",
+    "icon": "\uD83D\uDCAC",
+    "description": "Polished ChatGPT-style self-hosted Web UI connecting straight to your local Ollama or llama.cpp OpenAI endpoint.",
+    "tags": [
+      "popular",
+      "ai",
+      "chat",
+      "webui",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": true,
+    "minRamMb": 4096,
+    "recommendedRamMb": 16384,
+    "minDiskGb": 12,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:8080 -e OPENAI_API_BASE_URL=\"{{var.OPENAI_BASE_URL}}\" -e OLLAMA_BASE_URL=\"{{var.OLLAMA_URL}}\" -v \"{{data_dir}}:/app/backend/data\" --add-host=host.docker.internal:host-gateway ghcr.io/open-webui/open-webui:main",
+    "workingDirectory": "",
+    "dockerImage": "ghcr.io/open-webui/open-webui:main",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 3000,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "Open WebUI Chat Portal"
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "endpoint": "http://127.0.0.1:{{port}}/",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "OPENAI_BASE_URL",
+      "label": "llama.cpp / OpenAI API URL",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "http://host.docker.internal:11436/v1",
+      "required": false,
+      "options": [],
+      "group": "Backends"
+    },
+    {
+      "key": "OLLAMA_URL",
+      "label": "Ollama Base URL",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "http://host.docker.internal:11434",
+      "required": false,
+      "options": [],
+      "group": "Backends"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

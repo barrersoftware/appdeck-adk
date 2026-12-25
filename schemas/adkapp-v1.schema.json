@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://barrersoftware.com/schemas/adkapp-v1.schema.json",
+  "title": "AppDeck Application Manifest v1 (.adkapp / ADK_APP_V1)",
+  "description": "Barrer Software's single-file cross-platform application & game server manifest format for AppDeck.",
+  "type": "object",
+  "required": ["schemaVersion", "metadata", "runtime"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "type": "string", "const": "ADK_APP_V1" },
+    "manifestId": { "type": "string", "description": "Globally unique reverse-DNS manifest ID (e.g. barrersoftware.appdeck.minecraft-paper)." },
+    "metadata": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$" },
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "default": "1.0.0" },
+        "publisher": { "type": "string" },
+        "author": { "type": "string" },
+        "category": { "type": "string" },
+        "icon": { "type": "string" },
+        "description": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "homepage": { "type": "string" },
+        "minAppDeckVersion": { "type": "string" },
+        "official": { "type": "boolean" },
+        "importedFrom": { "type": "string", "enum": ["AppDeckNative", "AmpKvp"] }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "properties": {
+        "supportedOs": { "type": "array", "items": { "type": "string", "enum": ["windows", "linux", "macos"] } },
+        "javaMinVersion": { "type": ["integer", "null"] },
+        "requiresDocker": { "type": "boolean" },
+        "requiresSteamCmd": { "type": "boolean" },
+        "requiresGpu": { "type": "boolean" },
+        "minRamMb": { "type": "integer", "minimum": 64 },
+        "recommendedRamMb": { "type": "integer", "minimum": 64 },
+        "minDiskGb": { "type": "integer", "minimum": 1 },
+        "requiredRuntimes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["NativeProcess", "DotNet", "Python", "NodeJs", "DockerContainer", "ShellScript"] },
+        "executableWindows": { "type": "string" },
+        "executableLinux": { "type": "string" },
+        "arguments": { "type": "string" },
+        "workingDirectory": { "type": "string" },
+        "dockerImage": { "type": ["string", "null"] },
+        "dockerImageOptions": { "type": "array", "items": { "type": "string" } },
+        "composeTemplate": { "type": ["string", "null"] },
+        "environment": { "type": "object", "additionalProperties": { "type": "string" } },
+        "restartPolicy": { "type": "string", "enum": ["Never", "OnFailure", "Always"] },
+        "gracefulStopCommand": { "type": ["string", "null"] },
+        "stopTimeoutSeconds": { "type": "integer", "minimum": 1, "maximum": 300 }
+      }
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "ports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "hostPort"],
+            "properties": {
+              "name": { "type": "string" },
+              "hostPort": { "type": "integer", "minimum": 1, "maximum": 65535 },
+              "internalPort": { "type": "integer", "minimum": 0, "maximum": 65535 },
+              "protocol": { "type": "string", "enum": ["tcp", "udp", "both"] },
+              "isWebUi": { "type": "boolean" },
+              "webPath": { "type": ["string", "null"] },
+              "description": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "connectUriTemplate": { "type": ["string", "null"] },
+        "reverseProxyRecommended": { "type": "boolean" },
+        "reverseProxyWebSocket": { "type": "boolean" },
+        "healthCheck": { "type": "object" }
+      }
+    },
+    "telemetry": {
+      "type": "object",
+      "properties": {
+        "steamAppId": { "type": ["string", "null"] },
+        "queryProtocol": { "type": "string", "enum": ["none", "minecraft-slp", "valve-a2s", "http-health"] },
+        "readyRegex": { "type": ["string", "null"] },
+        "playerJoinRegex": { "type": ["string", "null"] },
+        "playerLeaveRegex": { "type": ["string", "null"] },
+        "maxPlayers": { "type": "integer", "minimum": 0 },
+        "rcon": { "type": ["object", "null"] }
+      }
+    },
+    "variables": { "type": "array", "items": { "type": "object" } },
+    "install": { "type": "array", "items": { "type": "object" } },
+    "configPatches": { "type": "array", "items": { "type": "object" } },
+    "backup": {
+      "type": "object",
+      "properties": {
+        "stopBeforeBackup": { "type": "boolean" },
+        "excludePatterns": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "minecraft": { "type": ["object", "null"] },
+    "signature": {
+      "type": ["object", "null"],
+      "description": "Optional offline ECDSA P-256 + SHA-256 publisher signature.",
+      "properties": {
+        "algorithm": { "type": "string", "const": "ECDSA-P256-SHA256" },
+        "signer": { "type": "string" },
+        "keyId": { "type": "string" },
+        "signedAt": { "type": "string", "format": "date-time" },
+        "payloadSha256": { "type": "string" },
+        "value": { "type": "string" }
+      }
+    }
+  }
+}

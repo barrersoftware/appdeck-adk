@@ -1,0 +1,112 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.ollama-server",
+  "metadata": {
+    "id": "ollama-server",
+    "name": "Ollama Inference Server",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "AI & Inference",
+    "icon": "\uD83E\uDDE0",
+    "description": "Dedicated Ollama local LLM host with isolated model storage directory, custom port, and GPU device pinning.",
+    "tags": [
+      "popular",
+      "ai",
+      "llm",
+      "ollama",
+      "gpu"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": true,
+    "minRamMb": 4096,
+    "recommendedRamMb": 16384,
+    "minDiskGb": 12,
+    "requiredRuntimes": []
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "ollama",
+    "executableLinux": "ollama",
+    "arguments": "serve",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {
+      "OLLAMA_HOST": "{{var.BIND_HOST}}:{{port}}",
+      "OLLAMA_MODELS": "{{data_dir}}/models",
+      "OLLAMA_KEEP_ALIVE": "{{var.KEEP_ALIVE}}"
+    },
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "api",
+        "hostPort": 11434,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "Ollama HTTP API"
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "endpoint": "http://127.0.0.1:{{port}}/api/tags",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "BIND_HOST",
+      "label": "Bind Address",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "0.0.0.0",
+      "required": false,
+      "options": [],
+      "group": "Networking"
+    },
+    {
+      "key": "KEEP_ALIVE",
+      "label": "Model Keep Alive",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "10m",
+      "required": false,
+      "options": [],
+      "group": "Performance"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

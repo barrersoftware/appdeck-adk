@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.kvm-qemu-vm",
+  "metadata": {
+    "id": "kvm-qemu-vm",
+    "name": "KVM / QEMU Virtual Machine",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Virtual Machine",
+    "icon": "\uD83D\uDDA5️",
+    "description": "Supervise Linux KVM or QEMU virtual machines with configurable vCPUs, RAM, QCOW2 disks, VNC display, and QEMU monitor console.",
+    "tags": [
+      "kvm",
+      "qemu",
+      "vm",
+      "virtualization"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "qemu-kvm"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "qemu-system-x86_64.exe",
+    "executableLinux": "qemu-system-x86_64",
+    "arguments": "-m {{var.RAM_MB}} -smp {{var.VCPUS}} {{var.ACCEL_FLAG}} -drive file=\"{{var.DISK_IMAGE}}\",format=qcow2 -vnc 0.0.0.0:{{var.VNC_DISPLAY}} -monitor stdio {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "gracefulStopCommand": "system_powerdown",
+    "stopTimeoutSeconds": 45
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "vnc",
+        "hostPort": 5901,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "VNC Display Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "TcpPort",
+      "endpoint": "127.0.0.1:{{port}}",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "DISK_IMAGE",
+      "label": "QCOW2 Disk Image Path",
+      "description": "",
+      "kind": "Path",
+      "defaultValue": "disk.qcow2",
+      "required": true,
+      "options": [],
+      "group": "Storage"
+    },
+    {
+      "key": "RAM_MB",
+      "label": "VM Memory (MB)",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "4096",
+      "required": false,
+      "options": [],
+      "group": "Hardware"
+    },
+    {
+      "key": "VCPUS",
+      "label": "Virtual CPUs",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "4",
+      "required": false,
+      "options": [],
+      "group": "Hardware"
+    },
+    {
+      "key": "ACCEL_FLAG",
+      "label": "Accelerator Flag",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "-enable-kvm",
+      "required": false,
+      "options": [
+        "-enable-kvm",
+        "-accel whpx",
+        "-accel tcg"
+      ],
+      "group": "Hardware"
+    },
+    {
+      "key": "VNC_DISPLAY",
+      "label": "VNC Display Number",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "1",
+      "required": false,
+      "options": [],
+      "group": "Display"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra QEMU Args",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Advanced"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.postgres-container",
+  "metadata": {
+    "id": "postgres-container",
+    "name": "PostgreSQL 16 Database",
+    "version": "16",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Database",
+    "icon": "\uD83D\uDC18",
+    "description": "Production PostgreSQL 16 database with persistent data directory, masked password, TCP health check, and ZIP snapshots.",
+    "tags": [
+      "popular",
+      "database",
+      "postgres",
+      "sql",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:5432 -e POSTGRES_USER={{var.PG_USER}} -e POSTGRES_PASSWORD={{var.PG_PASSWORD}} -e POSTGRES_DB={{var.PG_DB}} -v \"{{data_dir}}/pgdata:/var/lib/postgresql/data\" postgres:16-alpine",
+    "workingDirectory": "",
+    "dockerImage": "postgres:16-alpine",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "postgres",
+        "hostPort": 5432,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "PostgreSQL TCP Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "TcpPort",
+      "endpoint": "127.0.0.1:{{port}}",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "PG_USER",
+      "label": "Superuser Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "postgres",
+      "required": false,
+      "options": [],
+      "group": "Database"
+    },
+    {
+      "key": "PG_PASSWORD",
+      "label": "Superuser Password",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "change-me-now",
+      "required": true,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "PG_DB",
+      "label": "Default Database",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "appdb",
+      "required": false,
+      "options": [],
+      "group": "Database"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

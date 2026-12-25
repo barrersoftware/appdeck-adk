@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.terraria-server",
+  "metadata": {
+    "id": "terraria-server",
+    "name": "Terraria (TShock)",
+    "version": "1.4",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "\uD83C\uDF33",
+    "description": "Terraria multiplayer server with TShock plugin support via Docker — persistent worlds, easy admin console, and instant start.",
+    "tags": [
+      "game",
+      "terraria",
+      "tshock",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run -i --rm --name appdeck-{{instance_id}} -p {{port}}:7777 -v \"{{data_dir}}:/root/.local/share/Terraria/Worlds\" ryshe/terraria:latest -world /root/.local/share/Terraria/Worlds/{{var.WORLD_NAME}}.wld -autocreate {{var.WORLD_SIZE}} -maxplayers {{var.MAX_PLAYERS}}",
+    "workingDirectory": "",
+    "dockerImage": "ryshe/terraria:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "gracefulStopCommand": "exit",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 7777,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Terraria Server Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 8
+  },
+  "variables": [
+    {
+      "key": "WORLD_NAME",
+      "label": "World Filename",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "appdeck",
+      "required": false,
+      "options": [],
+      "group": "World"
+    },
+    {
+      "key": "WORLD_SIZE",
+      "label": "World Size (1=Small, 2=Med, 3=Large)",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "2",
+      "required": false,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "group": "World"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "8",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}
