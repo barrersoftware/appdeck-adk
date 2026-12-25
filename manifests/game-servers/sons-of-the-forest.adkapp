@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.sons-of-the-forest",
+  "metadata": {
+    "id": "sons-of-the-forest",
+    "name": "Sons of the Forest Dedicated",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🌲",
+    "description": "Co-op horror survival server for Sons of the Forest via SteamCMD (AppID 2465200) with dedicated user-data folder and UDP game/query/blob ports.",
+    "tags": [
+      "popular",
+      "game",
+      "steamcmd",
+      "sotf",
+      "survival",
+      "coop"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 4096,
+    "recommendedRamMb": 8192,
+    "minDiskGb": 10,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "2465200\\SonsOfTheForestDS.exe",
+    "executableLinux": "2465200/SonsOfTheForestDS.exe",
+    "arguments": "-userdatapath \"{{data_dir}}/userdata\" {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 25
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 8766,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Sons of the Forest Game Port"
+      },
+      {
+        "name": "query",
+        "hostPort": 27016,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam Query Port"
+      },
+      {
+        "name": "blob",
+        "hostPort": 9700,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Blob Sync Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 8,
+    "steamAppId": "2465200"
+  },
+  "variables": [
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "-nographics -batchmode",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "sotf-steam",
+      "name": "Install / Update Sons of the Forest via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "2465200",
+      "targetPath": "2465200",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "steamPlatformOverride": "windows"
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

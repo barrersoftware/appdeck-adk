@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.tf2-dedicated",
+  "metadata": {
+    "id": "tf2-dedicated",
+    "name": "Team Fortress 2 (TF2)",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🎩",
+    "description": "64-bit Team Fortress 2 Source dedicated server via SteamCMD (AppID 232250) with map rotation, GSLT auth, Source RCON, and Valve A2S query.",
+    "tags": [
+      "popular",
+      "game",
+      "steamcmd",
+      "tf2",
+      "fps",
+      "source",
+      "rcon"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 2048,
+    "recommendedRamMb": 4096,
+    "minDiskGb": 12,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "232250\\srcds_win64.exe",
+    "executableLinux": "232250/srcds_run_64",
+    "arguments": "-console -game tf -port {{port}} +maxplayers {{var.MAX_PLAYERS}} +map {{var.MAP}} +sv_setsteamaccount {{var.GSLT}} +rcon_password \"{{var.RCON_PASSWORD}}\" {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15,
+    "gracefulStopCommand": "quit"
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 27015,
+        "protocol": "both",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "TF2 Game & RCON Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 24,
+    "steamAppId": "232250",
+    "readyRegex": "VAC secure mode"
+  },
+  "variables": [
+    {
+      "key": "MAP",
+      "label": "Starting Map",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "cp_dustbowl",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "24",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "GSLT",
+      "label": "Steam GSLT Token",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "RCON_PASSWORD",
+      "label": "Source RCON Password",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "+sv_pure 1",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "tf2-steam",
+      "name": "Install / Update Team Fortress 2 via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "232250",
+      "targetPath": "232250",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

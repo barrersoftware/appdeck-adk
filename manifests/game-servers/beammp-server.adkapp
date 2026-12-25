@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.beammp-server",
+  "metadata": {
+    "id": "beammp-server",
+    "name": "BeamMP (BeamNG.drive Multiplayer)",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🚗",
+    "description": "Official BeamMP multiplayer server for BeamNG.drive fetched directly from GitHub Releases with AuthKey config, custom maps/mods folder, and native Windows + Linux binaries.",
+    "tags": [
+      "popular",
+      "game",
+      "beammp",
+      "beamng",
+      "racing",
+      "mods"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": []
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "BeamMP-Server.exe",
+    "executableLinux": "./BeamMP-Server.ubuntu.22.04.x86_64",
+    "arguments": "{{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 30814,
+        "protocol": "both",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "BeamMP Game Port (TCP + UDP)"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 10
+  },
+  "variables": [
+    {
+      "key": "AUTH_KEY",
+      "label": "BeamMP Keymaster AuthKey",
+      "description": "Create a free key at https://keymaster.beammp.com",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": true,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "SERVER_NAME",
+      "label": "Server Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeck BeamMP Server",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "10",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_CARS",
+      "label": "Max Cars Per Player",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "2",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAP",
+      "label": "Default Map",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "/levels/gridmap_v2/info.json",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "beammp-release",
+      "name": "Download Latest BeamMP Server from GitHub",
+      "sourceKind": "GitHubRelease",
+      "source": "BeamMP/BeamMP-Server",
+      "windowsPattern": "BeamMP-Server.exe",
+      "linuxPattern": "BeamMP-Server.ubuntu.22.04.x86_64",
+      "targetPath": ".",
+      "extractArchive": false,
+      "overwriteExisting": true
+    },
+    {
+      "id": "beammp-resources",
+      "name": "Create Resources/Client Mods Folder",
+      "sourceKind": "CreateDirectory",
+      "source": "",
+      "targetPath": "Resources/Client",
+      "extractArchive": false,
+      "overwriteExisting": false
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

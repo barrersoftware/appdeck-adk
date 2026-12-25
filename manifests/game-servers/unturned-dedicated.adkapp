@@ -1,0 +1,128 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.unturned-dedicated",
+  "metadata": {
+    "id": "unturned-dedicated",
+    "name": "Unturned Dedicated Server",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🟩",
+    "description": "Free-to-play survival sandbox Unturned dedicated server via SteamCMD (AppID 1110390) with map, RocketMod/OpenMod readiness, and automatic updates.",
+    "tags": [
+      "game",
+      "steamcmd",
+      "unturned",
+      "survival"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 2048,
+    "recommendedRamMb": 4096,
+    "minDiskGb": 4,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "1110390\\Unturned.exe",
+    "executableLinux": "1110390/ServerHelper.sh",
+    "arguments": "-batchmode -nographics +InternetServer/{{var.SERVER_ID}} {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 20,
+    "gracefulStopCommand": "shutdown"
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 27015,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Unturned Game Port"
+      },
+      {
+        "name": "query",
+        "hostPort": 27016,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam A2S Query Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 24,
+    "steamAppId": "1110390"
+  },
+  "variables": [
+    {
+      "key": "SERVER_ID",
+      "label": "Server Instance Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeckUnturned",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "unturned-steam",
+      "name": "Install / Update Unturned via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "1110390",
+      "targetPath": "1110390",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

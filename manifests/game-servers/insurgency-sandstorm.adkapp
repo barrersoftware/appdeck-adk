@@ -1,0 +1,177 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.insurgency-sandstorm",
+  "metadata": {
+    "id": "insurgency-sandstorm",
+    "name": "Insurgency: Sandstorm",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🎖️",
+    "description": "Tactical co-op & PvP Insurgency: Sandstorm dedicated server via SteamCMD (AppID 581330) with Scenario selector, GSLT, mod.io support, and RCON.",
+    "tags": [
+      "game",
+      "steamcmd",
+      "insurgency",
+      "tactical",
+      "fps",
+      "rcon"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 4096,
+    "recommendedRamMb": 8192,
+    "minDiskGb": 12,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "581330\\Insurgency\\Binaries\\Win64\\InsurgencyServer-Win64-Shipping.exe",
+    "executableLinux": "581330/Insurgency/Binaries/Linux/InsurgencyServer-Linux-Shipping",
+    "arguments": "{{var.MAP}}?Scenario={{var.SCENARIO}}?MaxPlayers={{var.MAX_PLAYERS}} -Port={{port}} -QueryPort={{port.query}} -log -hostname=\"{{var.SERVER_NAME}}\" -GSLTToken={{var.GSLT}} {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 20
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 27102,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Insurgency Game Port"
+      },
+      {
+        "name": "query",
+        "hostPort": 27131,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam A2S Query Port"
+      },
+      {
+        "name": "rcon",
+        "hostPort": 27015,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Insurgency RCON Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 28,
+    "steamAppId": "581330"
+  },
+  "variables": [
+    {
+      "key": "SERVER_NAME",
+      "label": "Server Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeck Sandstorm",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAP",
+      "label": "Starting Map",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "Oilfield",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "SCENARIO",
+      "label": "Scenario",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "Scenario_Refinery_Checkpoint_Security",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "16",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "GSLT",
+      "label": "Steam GSLT Token (Optional)",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "insurgency-steam",
+      "name": "Install / Update Insurgency: Sandstorm via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "581330",
+      "targetPath": "581330",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

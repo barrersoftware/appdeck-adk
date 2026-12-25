@@ -1,0 +1,175 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.killing-floor-2",
+  "metadata": {
+    "id": "killing-floor-2",
+    "name": "Killing Floor 2 Dedicated",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🩸",
+    "description": "Co-op wave survival Killing Floor 2 server via SteamCMD (AppID 232130) with difficulty/length selectors, built-in WebAdmin panel, and A2S query.",
+    "tags": [
+      "game",
+      "steamcmd",
+      "kf2",
+      "coop",
+      "fps"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 4096,
+    "recommendedRamMb": 8192,
+    "minDiskGb": 35,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "232130\\Binaries\\Win64\\KFServer.exe",
+    "executableLinux": "232130/Binaries/Win64/KFGameSteamServer.bin.x86_64",
+    "arguments": "{{var.MAP}}?Difficulty={{var.DIFFICULTY}}?GameLength={{var.GAME_LENGTH}}?AdminPassword={{var.ADMIN_PASSWORD}}?Port={{port}}?QueryPort={{port.query}}?WebAdminPort={{port.webadmin}} {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 20
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 7777,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Killing Floor 2 Game Port"
+      },
+      {
+        "name": "query",
+        "hostPort": 27015,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam A2S Query Port"
+      },
+      {
+        "name": "webadmin",
+        "hostPort": 8080,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "KF2 WebAdmin Panel"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 6,
+    "steamAppId": "232130"
+  },
+  "variables": [
+    {
+      "key": "MAP",
+      "label": "Starting Map",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "KF-BurningParis",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "DIFFICULTY",
+      "label": "Difficulty (0=Normal, 1=Hard, 2=Suicidal, 3=HoE)",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "1",
+      "required": false,
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "group": "Server"
+    },
+    {
+      "key": "GAME_LENGTH",
+      "label": "Wave Length (0=4, 1=7, 2=10)",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "1",
+      "required": false,
+      "options": [
+        "0",
+        "1",
+        "2"
+      ],
+      "group": "Server"
+    },
+    {
+      "key": "ADMIN_PASSWORD",
+      "label": "WebAdmin Password",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "kf2-steam",
+      "name": "Install / Update Killing Floor 2 via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "232130",
+      "targetPath": "232130",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.vintage-story-server",
+  "metadata": {
+    "id": "vintage-story-server",
+    "name": "Vintage Story Dedicated",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🏺",
+    "description": "Wilderness survival voxel sandbox dedicated server for Vintage Story via Docker with persistent world/mods data volume and custom TCP/UDP port.",
+    "tags": [
+      "popular",
+      "game",
+      "vintage-story",
+      "survival",
+      "sandbox",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 2048,
+    "recommendedRamMb": 6144,
+    "minDiskGb": 6,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run -i --rm --name appdeck-{{instance_id}} -p {{port}}:42420/tcp -p {{port}}:42420/udp -v \"{{data_dir}}:/var/vintagestory/data\" anegostudios/vintagestory-server:latest",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 25,
+    "dockerImage": "anegostudios/vintagestory-server:latest",
+    "gracefulStopCommand": "/stop"
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 42420,
+        "protocol": "both",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Vintage Story Server Port (TCP + UDP)"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 24
+  },
+  "variables": [],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

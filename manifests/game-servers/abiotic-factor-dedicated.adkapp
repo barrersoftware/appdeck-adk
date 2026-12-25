@@ -1,0 +1,160 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.abiotic-factor-dedicated",
+  "metadata": {
+    "id": "abiotic-factor-dedicated",
+    "name": "Abiotic Factor Dedicated Server",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🧪",
+    "description": "Co-op sci-fi survival crafting server for Abiotic Factor via SteamCMD (AppID 2857200) with custom world saves, password protection, and sandbox settings.",
+    "tags": [
+      "popular",
+      "game",
+      "steamcmd",
+      "abiotic-factor",
+      "coop",
+      "survival"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 4096,
+    "recommendedRamMb": 8192,
+    "minDiskGb": 8,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "2857200\\AbioticFactor\\Binaries\\Win64\\AbioticFactorServer-Win64-Shipping.exe",
+    "executableLinux": "2857200/AbioticFactor/Binaries/Win64/AbioticFactorServer-Win64-Shipping.exe",
+    "arguments": "-log -newconsole -useperfthreads -NoAsyncLoadingThread -MaxServerPlayers={{var.MAX_PLAYERS}} -PORT={{port}} -QueryPort={{port.query}} -ServerPassword=\"{{var.SERVER_PASSWORD}}\" -SteamServerName=\"{{var.SERVER_NAME}}\" -WorldSaveName=\"{{var.WORLD_NAME}}\" {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 25
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 7777,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Abiotic Factor Game Port"
+      },
+      {
+        "name": "query",
+        "hostPort": 27015,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam A2S Query Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 6,
+    "steamAppId": "2857200",
+    "readyRegex": "Session creation completed"
+  },
+  "variables": [
+    {
+      "key": "SERVER_NAME",
+      "label": "Server Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeck GATE Facility",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "WORLD_NAME",
+      "label": "World Save Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "Cascade",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "6",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "SERVER_PASSWORD",
+      "label": "Join Password",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "abiotic-steam",
+      "name": "Install / Update Abiotic Factor via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "2857200",
+      "targetPath": "2857200",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "steamPlatformOverride": "windows"
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

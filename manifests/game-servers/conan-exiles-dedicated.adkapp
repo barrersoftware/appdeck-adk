@@ -1,0 +1,160 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.conan-exiles-dedicated",
+  "metadata": {
+    "id": "conan-exiles-dedicated",
+    "name": "Conan Exiles Dedicated Server",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🗡️",
+    "description": "Conan Exiles open-world survival server powered by SteamCMD (AppID 443030) with Exiled Lands / Isle of Siptah map support and RCON.",
+    "tags": [
+      "popular",
+      "game",
+      "steamcmd",
+      "conan",
+      "survival",
+      "rcon"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 6144,
+    "recommendedRamMb": 12288,
+    "minDiskGb": 18,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "443030\\ConanSandbox\\Binaries\\Win64\\ConanSandboxServer-Win64-Shipping.exe",
+    "executableLinux": "443030/ConanSandbox/Binaries/Win64/ConanSandboxServer-Win64-Shipping.exe",
+    "arguments": "{{var.MAP}}?listen -Port={{port}} -QueryPort={{port.query}} -MaxPlayers={{var.MAX_PLAYERS}} -ServerName=\"{{var.SERVER_NAME}}\" -log {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 30
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 7777,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Conan Exiles Game Port"
+      },
+      {
+        "name": "query",
+        "hostPort": 27015,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam A2S Query Port"
+      },
+      {
+        "name": "rcon",
+        "hostPort": 25575,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Conan RCON Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 40,
+    "steamAppId": "443030"
+  },
+  "variables": [
+    {
+      "key": "SERVER_NAME",
+      "label": "Server Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeck Conan Exiles",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAP",
+      "label": "Map",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "/Game/Maps/ConanSandbox/ConanSandbox",
+      "required": false,
+      "options": [
+        "/Game/Maps/ConanSandbox/ConanSandbox",
+        "/Game/DLC_EXT/DLC_Siptah/Maps/DLC_Isle_of_Siptah"
+      ],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "40",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "conan-steam",
+      "name": "Install / Update Conan Exiles via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "443030",
+      "targetPath": "443030",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "steamPlatformOverride": "windows"
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

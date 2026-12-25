@@ -1,0 +1,190 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.the-forest-dedicated",
+  "metadata": {
+    "id": "the-forest-dedicated",
+    "name": "The Forest Dedicated Server",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🪓",
+    "description": "Classic co-op survival horror server for The Forest via SteamCMD (AppID 556450) with difficulty, slot persistence, and Steam A2S ports.",
+    "tags": [
+      "game",
+      "steamcmd",
+      "the-forest",
+      "survival",
+      "coop"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 2048,
+    "recommendedRamMb": 4096,
+    "minDiskGb": 6,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "556450\\TheForestDedicatedServer.exe",
+    "executableLinux": "556450/TheForestDedicatedServer.exe",
+    "arguments": "-batchmode -nographics -nosteamclient -serverip 0.0.0.0 -servergameport {{port}} -serverqueryport {{port.query}} -serversteamport {{port.steam}} -servername \"{{var.SERVER_NAME}}\" -serverplayers {{var.MAX_PLAYERS}} -difficulty {{var.DIFFICULTY}} -inittype {{var.INIT_TYPE}} -slot {{var.SAVE_SLOT}} -savefolderpath \"{{data_dir}}/saves\" {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 20
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 27015,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "The Forest Game Port"
+      },
+      {
+        "name": "query",
+        "hostPort": 27016,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam Query Port"
+      },
+      {
+        "name": "steam",
+        "hostPort": 8766,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam Auth Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 8,
+    "steamAppId": "556450"
+  },
+  "variables": [
+    {
+      "key": "SERVER_NAME",
+      "label": "Server Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeck Forest",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "DIFFICULTY",
+      "label": "Difficulty",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "Normal",
+      "required": false,
+      "options": [
+        "Peaceful",
+        "Normal",
+        "Hard",
+        "HardSurvival"
+      ],
+      "group": "Server"
+    },
+    {
+      "key": "INIT_TYPE",
+      "label": "Init Mode",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "Continue",
+      "required": false,
+      "options": [
+        "Continue",
+        "New"
+      ],
+      "group": "Server"
+    },
+    {
+      "key": "SAVE_SLOT",
+      "label": "Save Slot (1–5)",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "1",
+      "required": false,
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "8",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "forest-steam",
+      "name": "Install / Update The Forest via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "556450",
+      "targetPath": "556450",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "steamPlatformOverride": "windows"
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

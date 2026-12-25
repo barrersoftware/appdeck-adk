@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.avorion-dedicated",
+  "metadata": {
+    "id": "avorion-dedicated",
+    "name": "Avorion Dedicated Server",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🌌",
+    "description": "Procedural co-op space sandbox & ship-building server for Avorion via SteamCMD (AppID 565060) with multi-threaded galaxy simulation.",
+    "tags": [
+      "game",
+      "steamcmd",
+      "avorion",
+      "space",
+      "sandbox"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 4096,
+    "recommendedRamMb": 8192,
+    "minDiskGb": 5,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "565060\\bin\\AvorionServer.exe",
+    "executableLinux": "565060/bin/AvorionServer",
+    "arguments": "--galaxy-name \"{{var.GALAXY_NAME}}\" --datapath \"{{data_dir}}/galaxies\" --port {{port}} --query-port {{port.query}} --max-players {{var.MAX_PLAYERS}} --server-name \"{{var.SERVER_NAME}}\" {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 25,
+    "gracefulStopCommand": "/stop"
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 27000,
+        "protocol": "both",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Avorion Game Port"
+      },
+      {
+        "name": "query",
+        "hostPort": 27020,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam A2S Query Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 20,
+    "steamAppId": "565060"
+  },
+  "variables": [
+    {
+      "key": "SERVER_NAME",
+      "label": "Server Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeck Galaxy",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "GALAXY_NAME",
+      "label": "Galaxy Folder",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "avorion_galaxy",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "20",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "--public true --listed true",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "avorion-steam",
+      "name": "Install / Update Avorion via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "565060",
+      "targetPath": "565060",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

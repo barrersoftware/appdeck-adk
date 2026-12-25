@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.core-keeper-dedicated",
+  "metadata": {
+    "id": "core-keeper-dedicated",
+    "name": "Core Keeper Dedicated Server",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "💎",
+    "description": "Cross-platform Core Keeper underground sandbox dedicated server via SteamCMD (AppID 1963720) with world slot, seed, and Game ID support.",
+    "tags": [
+      "popular",
+      "game",
+      "steamcmd",
+      "core-keeper",
+      "coop",
+      "sandbox"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 2048,
+    "recommendedRamMb": 4096,
+    "minDiskGb": 4,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "1963720\\CoreKeeperServer.exe",
+    "executableLinux": "1963720/_launch.sh",
+    "arguments": "-batchmode -logfile \"{{data_dir}}/logs/CoreKeeperServerLog.txt\" -world {{var.WORLD_INDEX}} -worldname \"{{var.WORLD_NAME}}\" -worldmode {{var.WORLD_MODE}} -maxplayers {{var.MAX_PLAYERS}} -port {{port}} -datapath \"{{data_dir}}/saves\" {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 20
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 27015,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Core Keeper Direct Connect Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 8,
+    "steamAppId": "1963720"
+  },
+  "variables": [
+    {
+      "key": "WORLD_NAME",
+      "label": "World Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeck Core",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "WORLD_INDEX",
+      "label": "World Slot Index",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "0",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "WORLD_MODE",
+      "label": "Difficulty Mode (0=Normal, 1=Hard, 2=Creative)",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "0",
+      "required": false,
+      "options": [
+        "0",
+        "1",
+        "2"
+      ],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "8",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "ck-steam",
+      "name": "Install / Update Core Keeper via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "1963720",
+      "targetPath": "1963720",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

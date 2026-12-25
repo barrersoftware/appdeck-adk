@@ -1,0 +1,128 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.icarus-dedicated",
+  "metadata": {
+    "id": "icarus-dedicated",
+    "name": "Icarus Dedicated Server",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "☄️",
+    "description": "Session & Open-World PvE survival dedicated server for Icarus via SteamCMD (AppID 2089300) with UDP game/query ports and persistent prospects.",
+    "tags": [
+      "game",
+      "steamcmd",
+      "icarus",
+      "survival",
+      "coop"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 8192,
+    "recommendedRamMb": 16384,
+    "minDiskGb": 20,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "2089300\\Icarus\\Binaries\\Win64\\IcarusServer-Win64-Shipping.exe",
+    "executableLinux": "2089300/Icarus/Binaries/Win64/IcarusServer-Win64-Shipping.exe",
+    "arguments": "-Log -PORT={{port}} -QueryPort={{port.query}} -SteamServerName=\"{{var.SERVER_NAME}}\" {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 25
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 17777,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Icarus Game Port"
+      },
+      {
+        "name": "query",
+        "hostPort": 27015,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam A2S Query Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 8,
+    "steamAppId": "2089300"
+  },
+  "variables": [
+    {
+      "key": "SERVER_NAME",
+      "label": "Server Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeck Icarus",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "icarus-steam",
+      "name": "Install / Update Icarus Dedicated Server via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "2089300",
+      "targetPath": "2089300",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "steamPlatformOverride": "windows"
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

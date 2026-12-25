@@ -1,0 +1,191 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.soulmask-dedicated",
+  "metadata": {
+    "id": "soulmask-dedicated",
+    "name": "Soulmask Dedicated Server",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🎭",
+    "description": "Tribal open-world survival dedicated server for Soulmask via official SteamCMD (AppID 3017310 Win / 3017300 Linux) with PvE/PvP modes and RCON.",
+    "tags": [
+      "popular",
+      "game",
+      "steamcmd",
+      "soulmask",
+      "survival",
+      "rcon"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 8192,
+    "recommendedRamMb": 16384,
+    "minDiskGb": 12,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "soulmask\\WS\\Binaries\\Win64\\WSServer-Win64-Shipping.exe",
+    "executableLinux": "soulmask/StartServer.sh",
+    "arguments": "Level01_Main -server -SteamServerName=\"{{var.SERVER_NAME}}\" -MaxPlayers={{var.MAX_PLAYERS}} -Port={{port}} -QueryPort={{port.query}} -EchoPort={{port.rcon}} -PSW=\"{{var.SERVER_PASSWORD}}\" -adminpsw=\"{{var.ADMIN_PASSWORD}}\" -{{var.MODE}} -log {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 30
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 8777,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Soulmask Game Port"
+      },
+      {
+        "name": "query",
+        "hostPort": 27015,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam A2S Query Port"
+      },
+      {
+        "name": "rcon",
+        "hostPort": 18888,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Soulmask Telnet / RCON Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 50,
+    "steamAppId": "3017300"
+  },
+  "variables": [
+    {
+      "key": "SERVER_NAME",
+      "label": "Server Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeck Soulmask",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MODE",
+      "label": "Gameplay Mode",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "pve",
+      "required": false,
+      "options": [
+        "pve",
+        "pvp"
+      ],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "50",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "SERVER_PASSWORD",
+      "label": "Join Password (Optional)",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "ADMIN_PASSWORD",
+      "label": "Admin / GM Password",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "-backup=900 -saving=600",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "soulmask-win",
+      "name": "Install / Update Soulmask (Windows) via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "3017310",
+      "targetPath": "soulmask",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "osFilter": "windows"
+    },
+    {
+      "id": "soulmask-linux",
+      "name": "Install / Update Soulmask (Linux) via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "3017300",
+      "targetPath": "soulmask",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "osFilter": "linux"
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.l4d2-dedicated",
+  "metadata": {
+    "id": "l4d2-dedicated",
+    "name": "Left 4 Dead 2 (L4D2)",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🧟‍♂️",
+    "description": "Co-op & Versus Left 4 Dead 2 Source dedicated server via SteamCMD (AppID 222860) with campaign map selection, Source RCON, and A2S live query.",
+    "tags": [
+      "game",
+      "steamcmd",
+      "l4d2",
+      "coop",
+      "fps",
+      "source",
+      "rcon"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 2048,
+    "recommendedRamMb": 4096,
+    "minDiskGb": 14,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "222860\\srcds.exe",
+    "executableLinux": "222860/srcds_run",
+    "arguments": "-console -game left4dead2 -port {{port}} +map {{var.MAP}} +maxplayers {{var.MAX_PLAYERS}} +rcon_password \"{{var.RCON_PASSWORD}}\" {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15,
+    "gracefulStopCommand": "quit"
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 27015,
+        "protocol": "both",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "L4D2 Game & RCON Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 8,
+    "steamAppId": "222860",
+    "readyRegex": "VAC secure mode"
+  },
+  "variables": [
+    {
+      "key": "MAP",
+      "label": "Starting Campaign Map",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "c1m1_hotel",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "8",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "RCON_PASSWORD",
+      "label": "Source RCON Password",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "+sv_gametypes coop,realism,survival,versus",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "l4d2-steam",
+      "name": "Install / Update Left 4 Dead 2 via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "222860",
+      "targetPath": "222860",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

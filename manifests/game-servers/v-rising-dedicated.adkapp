@@ -1,0 +1,148 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.v-rising-dedicated",
+  "metadata": {
+    "id": "v-rising-dedicated",
+    "name": "V Rising Dedicated Server",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🧛",
+    "description": "Official V Rising vampire survival server via SteamCMD (AppID 1829350) with custom world saves, clan settings, and UDP game + query ports.",
+    "tags": [
+      "popular",
+      "game",
+      "steamcmd",
+      "vrising",
+      "survival"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 4096,
+    "recommendedRamMb": 8192,
+    "minDiskGb": 8,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "1829350\\VRisingServer.exe",
+    "executableLinux": "1829350/VRisingServer.exe",
+    "arguments": "-persistentDataPath \"{{data_dir}}/saves\" -serverName \"{{var.SERVER_NAME}}\" -saveName \"{{var.SAVE_NAME}}\" -gamePort {{port}} -queryPort {{port.query}} -maxConnectedUsers {{var.MAX_PLAYERS}} -logFile \"{{data_dir}}/logs/VRisingServer.log\" {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 25
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 9876,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "V Rising Game Port"
+      },
+      {
+        "name": "query",
+        "hostPort": 9877,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "V Rising Steam Query Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 40,
+    "steamAppId": "1829350"
+  },
+  "variables": [
+    {
+      "key": "SERVER_NAME",
+      "label": "Server Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeck V Rising",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "SAVE_NAME",
+      "label": "World Save Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "world1",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "40",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "vrising-steam",
+      "name": "Install / Update V Rising via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "1829350",
+      "targetPath": "1829350",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "steamPlatformOverride": "windows"
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

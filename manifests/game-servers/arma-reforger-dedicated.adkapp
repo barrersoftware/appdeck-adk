@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.arma-reforger-dedicated",
+  "metadata": {
+    "id": "arma-reforger-dedicated",
+    "name": "Arma Reforger Dedicated",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "📡",
+    "description": "Next-gen Enfusion Engine Arma Reforger cross-play dedicated server via SteamCMD (AppID 1874900) supporting PC, Xbox & PlayStation Workshop mods.",
+    "tags": [
+      "popular",
+      "game",
+      "steamcmd",
+      "arma-reforger",
+      "milsim",
+      "crossplay"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 4096,
+    "recommendedRamMb": 8192,
+    "minDiskGb": 18,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "1874900\\ArmaReforgerServer.exe",
+    "executableLinux": "1874900/ArmaReforgerServer",
+    "arguments": "-config \"{{data_dir}}/{{var.CONFIG_FILE}}\" -profile \"{{data_dir}}/profile\" -maxFPS {{var.MAX_FPS}} {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 25
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 2001,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Arma Reforger Game Port"
+      },
+      {
+        "name": "query",
+        "hostPort": 17777,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "A2S / Query Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 64,
+    "steamAppId": "1874900"
+  },
+  "variables": [
+    {
+      "key": "CONFIG_FILE",
+      "label": "Server JSON Config",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "config.json",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_FPS",
+      "label": "Server Max FPS",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "60",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "-nothrow",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "reforger-steam",
+      "name": "Install / Update Arma Reforger via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "1874900",
+      "targetPath": "1874900",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

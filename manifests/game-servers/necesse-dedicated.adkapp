@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.necesse-dedicated",
+  "metadata": {
+    "id": "necesse-dedicated",
+    "name": "Necesse Dedicated Server",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🏝️",
+    "description": "Top-down open-world survival & settlement building server for Necesse via SteamCMD (AppID 1169370) with bundled JRE and world management.",
+    "tags": [
+      "game",
+      "steamcmd",
+      "necesse",
+      "coop",
+      "sandbox"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 2048,
+    "recommendedRamMb": 4096,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "1169370\\jre\\bin\\java.exe",
+    "executableLinux": "1169370/jre/bin/java",
+    "arguments": "-jar Server.jar -nogui -world \"{{var.WORLD_NAME}}\" -port {{port}} -slots {{var.MAX_PLAYERS}} -datadir \"{{data_dir}}/saves\" {{var.EXTRA_ARGS}}",
+    "workingDirectory": "1169370",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 20,
+    "gracefulStopCommand": "stop"
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 14159,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Necesse Game Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 20,
+    "steamAppId": "1169370"
+  },
+  "variables": [
+    {
+      "key": "WORLD_NAME",
+      "label": "World Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeckWorld",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Player Slots",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "20",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "-pausewhenempty 1",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "necesse-steam",
+      "name": "Install / Update Necesse via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "1169370",
+      "targetPath": "1169370",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

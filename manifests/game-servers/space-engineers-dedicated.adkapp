@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.space-engineers-dedicated",
+  "metadata": {
+    "id": "space-engineers-dedicated",
+    "name": "Space Engineers Dedicated",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🚀",
+    "description": "Voxel engineering & space survival server for Space Engineers via SteamCMD (AppID 298740) with console headless mode and persistent world path.",
+    "tags": [
+      "popular",
+      "game",
+      "steamcmd",
+      "space-engineers",
+      "sandbox"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 6144,
+    "recommendedRamMb": 12288,
+    "minDiskGb": 12,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "298740\\DedicatedServer64\\SpaceEngineersDedicated.exe",
+    "executableLinux": "298740/DedicatedServer64/SpaceEngineersDedicated.exe",
+    "arguments": "-console -ignorelastsession -path \"{{data_dir}}/instance\" {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 30
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 27016,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Space Engineers Game Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 16,
+    "steamAppId": "298740"
+  },
+  "variables": [
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "se-steam",
+      "name": "Install / Update Space Engineers via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "298740",
+      "targetPath": "298740",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "steamPlatformOverride": "windows"
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

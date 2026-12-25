@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.arma3-dedicated",
+  "metadata": {
+    "id": "arma3-dedicated",
+    "name": "Arma 3 Dedicated Server",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🚁",
+    "description": "64-bit Arma 3 military sandbox server via SteamCMD (AppID 233780) with profile persistence, BattlEye, mod & serverMod flags, and Headless Client readiness.",
+    "tags": [
+      "popular",
+      "game",
+      "steamcmd",
+      "arma3",
+      "milsim",
+      "mods"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 4096,
+    "recommendedRamMb": 8192,
+    "minDiskGb": 20,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "233780\\arma3server_x64.exe",
+    "executableLinux": "233780/arma3server_x64",
+    "arguments": "-port={{port}} -config={{var.CONFIG_FILE}} -profiles=\"{{data_dir}}/profiles\" -name=server -world={{var.WORLD}} -autoInit {{var.MOD_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 25
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 2302,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Arma 3 Game Port (uses 2302–2306 UDP)"
+      },
+      {
+        "name": "query",
+        "hostPort": 2303,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam A2S Query Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 64,
+    "steamAppId": "233780"
+  },
+  "variables": [
+    {
+      "key": "CONFIG_FILE",
+      "label": "Server Config File",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "server.cfg",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "WORLD",
+      "label": "Default World",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "empty",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MOD_ARGS",
+      "label": "Mod & Extra Flags",
+      "description": "e.g. -mod=@CBA_A3;@ace",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "arma3-steam",
+      "name": "Install / Update Arma 3 Server via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "233780",
+      "targetPath": "233780",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

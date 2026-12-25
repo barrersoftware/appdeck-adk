@@ -2,8 +2,8 @@
   "schemaVersion": "ADK_APP_V1",
   "publisher": "Barrer Software",
   "repository": "https://github.com/barrersoftware/appdeck-adk",
-  "generatedUtc": "2026-12-25T22:03:17.7221772Z",
-  "count": 32,
+  "generatedUtc": "2026-12-25T22:54:48.247294Z",
+  "count": 66,
   "manifests": [
     {
       "id": "comfyui-server",
@@ -22,22 +22,6 @@
         "python3"
       ],
       "sha256": "799948566fc1b6c8420fe0884d3d7c2878edaec3541a1ba2cada28458ae12308"
-    },
-    {
-      "id": "llama-cpp-server",
-      "manifestId": "barrersoftware.appdeck.llama-cpp-server",
-      "name": "llama.cpp Inference Server",
-      "version": "1.0",
-      "category": "AI & Inference",
-      "icon": "🦙",
-      "description": "Local GGUF LLM inference engine with OpenAI-compatible API, built-in Web Chat UI, auto GitHub binary fetch, HuggingFace model pull, and GPU pinning.",
-      "runtime": "NativeProcess",
-      "path": "manifests/ai-and-inference/llama-cpp-server.adkapp",
-      "ports": [
-        "11436/tcp"
-      ],
-      "requiredRuntimes": [],
-      "sha256": "931f3d5829d53aec2ecd132480f75db7131b6cf5ec0e3419a3a79d65f99669bd"
     },
     {
       "id": "ollama-server",
@@ -72,6 +56,22 @@
         "docker"
       ],
       "sha256": "7bee11268fb103c008fcce4b7808f2b0f159834400f26dc45ed71deffb536873"
+    },
+    {
+      "id": "llama-cpp-server",
+      "manifestId": "barrersoftware.appdeck.llama-cpp-server",
+      "name": "llama.cpp Inference Server",
+      "version": "1.0",
+      "category": "AI & Inference",
+      "icon": "🦙",
+      "description": "Local GGUF LLM inference engine with OpenAI-compatible API, built-in Web Chat UI, auto GitHub binary fetch, HuggingFace model pull, and GPU pinning.",
+      "runtime": "NativeProcess",
+      "path": "manifests/ai-and-inference/llama-cpp-server.adkapp",
+      "ports": [
+        "11436/tcp"
+      ],
+      "requiredRuntimes": [],
+      "sha256": "931f3d5829d53aec2ecd132480f75db7131b6cf5ec0e3419a3a79d65f99669bd"
     },
     {
       "id": "sd-cpp-server",
@@ -138,22 +138,6 @@
       "sha256": "7f820cedec423096ad324de649e90d677448c3a01ba1b74c51e2ab9fba7b1d9f"
     },
     {
-      "id": "nodejs-bot",
-      "manifestId": "barrersoftware.appdeck.nodejs-bot",
-      "name": "Node.js App / Discord Bot",
-      "version": "22",
-      "category": "Bot & Agent",
-      "icon": "🤖",
-      "description": "Run Discord bots, Telegram agents, or Node.js servers with secret-masked tokens, Git pull, npm install, and crash protection.",
-      "runtime": "NodeJs",
-      "path": "manifests/applications/nodejs-bot.adkapp",
-      "ports": [],
-      "requiredRuntimes": [
-        "node"
-      ],
-      "sha256": "12712a56f2322ac4e64e68cd7b71fcdfe4d9a1a84202ce5a8c5bf703a38707c8"
-    },
-    {
       "id": "python-service",
       "manifestId": "barrersoftware.appdeck.python-service",
       "name": "Python App / FastAPI Worker",
@@ -170,6 +154,40 @@
         "python3"
       ],
       "sha256": "d8d431dc389da453befe6fc2e6fee2174d2ec08bfeb312530e49fa13a308c5bc"
+    },
+    {
+      "id": "nodejs-bot",
+      "manifestId": "barrersoftware.appdeck.nodejs-bot",
+      "name": "Node.js App / Discord Bot",
+      "version": "22",
+      "category": "Bot & Agent",
+      "icon": "🤖",
+      "description": "Run Discord bots, Telegram agents, or Node.js servers with secret-masked tokens, Git pull, npm install, and crash protection.",
+      "runtime": "NodeJs",
+      "path": "manifests/applications/nodejs-bot.adkapp",
+      "ports": [],
+      "requiredRuntimes": [
+        "node"
+      ],
+      "sha256": "12712a56f2322ac4e64e68cd7b71fcdfe4d9a1a84202ce5a8c5bf703a38707c8"
+    },
+    {
+      "id": "docker-container",
+      "manifestId": "barrersoftware.appdeck.docker-container",
+      "name": "Custom Docker Container",
+      "version": "1.0",
+      "category": "Container",
+      "icon": "🐳",
+      "description": "Run any Docker Hub or GHCR image with attached live logs, port mapping, persistent /data volume, and optional GPU flags.",
+      "runtime": "DockerContainer",
+      "path": "manifests/infrastructure/docker-container.adkapp",
+      "ports": [
+        "8086/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "9f049bb1091fc3a5c007b7f757cf02dcc20c292bd90fb4c875bdc2ddacb44930"
     },
     {
       "id": "mariadb-container",
@@ -226,6 +244,24 @@
       "sha256": "679f174413a11c21f8b2e462b82323c7c64a98730e37829fdf69d0c0f985a463"
     },
     {
+      "id": "seven-days-to-die",
+      "manifestId": "barrersoftware.appdeck.seven-days-to-die",
+      "name": "7 Days to Die Dedicated",
+      "version": "1.0",
+      "category": "Game Server",
+      "icon": "🏚️",
+      "description": "7 Days to Die voxel zombie horde server powered by SteamCMD (AppID 294420).",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/seven-days-to-die.adkapp",
+      "ports": [
+        "26900/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "5b9929cad800054c3bc667c4d4954b0ce62a4c1ee83f11d95395ca8b84520a40"
+    },
+    {
       "id": "ark-sa-dedicated",
       "manifestId": "barrersoftware.appdeck.ark-sa-dedicated",
       "name": "ARK: Survival Ascended",
@@ -245,6 +281,212 @@
       "sha256": "bcc7864db62af9d0e9ec1a14b1cf2194c3d0bcd44a1ad4f28269ca2725c3c547"
     },
     {
+      "id": "ark-se-dedicated",
+      "manifestId": "barrersoftware.appdeck.ark-se-dedicated",
+      "name": "ARK: Survival Evolved",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🦕",
+      "description": "Classic ARK: Survival Evolved dedicated server via auto-bootstrapped SteamCMD (AppID 376030) with map selection, RCON, cluster ID, and Valve A2S query.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/ark-se-dedicated.adkapp",
+      "ports": [
+        "7777/udp",
+        "27015/udp",
+        "27020/tcp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "9675eb095410e2cc4eac4fd32d2f2ae01666e4322cd8331e55f8053ee8a0ce92"
+    },
+    {
+      "id": "abiotic-factor-dedicated",
+      "manifestId": "barrersoftware.appdeck.abiotic-factor-dedicated",
+      "name": "Abiotic Factor Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🧪",
+      "description": "Co-op sci-fi survival crafting server for Abiotic Factor via SteamCMD (AppID 2857200) with custom world saves, password protection, and sandbox settings.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/abiotic-factor-dedicated.adkapp",
+      "ports": [
+        "7777/udp",
+        "27015/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "f7ca04cb4b7842782d7cb22d6e6119df205ca61186241bcd6d2ccc919c732c17"
+    },
+    {
+      "id": "arma3-dedicated",
+      "manifestId": "barrersoftware.appdeck.arma3-dedicated",
+      "name": "Arma 3 Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🚁",
+      "description": "64-bit Arma 3 military sandbox server via SteamCMD (AppID 233780) with profile persistence, BattlEye, mod & serverMod flags, and Headless Client readiness.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/arma3-dedicated.adkapp",
+      "ports": [
+        "2302/udp",
+        "2303/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "af8e955806e22c62cb9f9fc6837d324e076a80a5d220d8b0c943948dff5dd3dc"
+    },
+    {
+      "id": "arma-reforger-dedicated",
+      "manifestId": "barrersoftware.appdeck.arma-reforger-dedicated",
+      "name": "Arma Reforger Dedicated",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "📡",
+      "description": "Next-gen Enfusion Engine Arma Reforger cross-play dedicated server via SteamCMD (AppID 1874900) supporting PC, Xbox & PlayStation Workshop mods.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/arma-reforger-dedicated.adkapp",
+      "ports": [
+        "2001/udp",
+        "17777/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "d0c7596e14512d9629e8206d25bb5505b9a91f242826159985c22496de28544c"
+    },
+    {
+      "id": "assetto-corsa-dedicated",
+      "manifestId": "barrersoftware.appdeck.assetto-corsa-dedicated",
+      "name": "Assetto Corsa Dedicated",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🏎️",
+      "description": "High-precision sim racing dedicated server for Assetto Corsa via SteamCMD (AppID 302550) with UDP/TCP racing ports, HTTP lobby port, and mod track support.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/assetto-corsa-dedicated.adkapp",
+      "ports": [
+        "9600/both",
+        "8081/tcp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "9e2ddd3891cd82d538a6c3af985f1bf5c98bce95d43d99109164fe13ea0d276f"
+    },
+    {
+      "id": "astroneer-dedicated",
+      "manifestId": "barrersoftware.appdeck.astroneer-dedicated",
+      "name": "Astroneer Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🪐",
+      "description": "Interplanetary sandbox co-op dedicated server for Astroneer via SteamCMD (AppID 728470) with persistent saves and custom UDP port.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/astroneer-dedicated.adkapp",
+      "ports": [
+        "8777/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "a94a29013f1cc273c91360d9ed4fa7481b982b8783711fca26c80d5f071af5fa"
+    },
+    {
+      "id": "avorion-dedicated",
+      "manifestId": "barrersoftware.appdeck.avorion-dedicated",
+      "name": "Avorion Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🌌",
+      "description": "Procedural co-op space sandbox & ship-building server for Avorion via SteamCMD (AppID 565060) with multi-threaded galaxy simulation.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/avorion-dedicated.adkapp",
+      "ports": [
+        "27000/both",
+        "27020/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "a0e67ef4f36170602c4946d9c1cc9fa0b6d35ece11b577552588bd3ce33657e9"
+    },
+    {
+      "id": "barotrauma-dedicated",
+      "manifestId": "barrersoftware.appdeck.barotrauma-dedicated",
+      "name": "Barotrauma Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🌊",
+      "description": "2D co-op submarine horror & survival server for Barotrauma via SteamCMD (AppID 1026340) with native Windows + Linux binaries and Steam A2S query.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/barotrauma-dedicated.adkapp",
+      "ports": [
+        "27015/udp",
+        "27016/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "aa731d6fa24d445b653c876c745281ad9c8a0783564e5b36f781df30e41e9bfc"
+    },
+    {
+      "id": "beammp-server",
+      "manifestId": "barrersoftware.appdeck.beammp-server",
+      "name": "BeamMP (BeamNG.drive Multiplayer)",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🚗",
+      "description": "Official BeamMP multiplayer server for BeamNG.drive fetched directly from GitHub Releases with AuthKey config, custom maps/mods folder, and native Windows + Linux binaries.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/beammp-server.adkapp",
+      "ports": [
+        "30814/both"
+      ],
+      "requiredRuntimes": [],
+      "sha256": "4302c4243bcfe74649219d6e99290ccd79e448462569e275229e71972ef89b6a"
+    },
+    {
+      "id": "conan-exiles-dedicated",
+      "manifestId": "barrersoftware.appdeck.conan-exiles-dedicated",
+      "name": "Conan Exiles Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🗡️",
+      "description": "Conan Exiles open-world survival server powered by SteamCMD (AppID 443030) with Exiled Lands / Isle of Siptah map support and RCON.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/conan-exiles-dedicated.adkapp",
+      "ports": [
+        "7777/udp",
+        "27015/udp",
+        "25575/tcp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "3527b2a507f4747b169302399d1f481cfbecc299b7d0cbf6db7c3b6b4266fa55"
+    },
+    {
+      "id": "core-keeper-dedicated",
+      "manifestId": "barrersoftware.appdeck.core-keeper-dedicated",
+      "name": "Core Keeper Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "💎",
+      "description": "Cross-platform Core Keeper underground sandbox dedicated server via SteamCMD (AppID 1963720) with world slot, seed, and Game ID support.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/core-keeper-dedicated.adkapp",
+      "ports": [
+        "27015/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "80a983613d4de028b9abc3e956033c670064ee3e2affe5836c902b5377e44376"
+    },
+    {
       "id": "cs2-dedicated",
       "manifestId": "barrersoftware.appdeck.cs2-dedicated",
       "name": "Counter-Strike 2 (CS2)",
@@ -261,6 +503,81 @@
         "steamcmd"
       ],
       "sha256": "ecc8b6fee804dc17d23beb32c1726012740040ca11b31d69b7c97e0dc3e8c98c"
+    },
+    {
+      "id": "css-dedicated",
+      "manifestId": "barrersoftware.appdeck.css-dedicated",
+      "name": "Counter-Strike: Source",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🔫",
+      "description": "64-bit Counter-Strike: Source dedicated server via SteamCMD (AppID 232330) with classic maps, tickrate tuning, Source RCON, and A2S query.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/css-dedicated.adkapp",
+      "ports": [
+        "27015/both"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "0c5fd3a20455dc6c6e3a083ca4f31e84eb7cbd2b9bebb10dbe2ec3498ed141b6"
+    },
+    {
+      "id": "dayz-dedicated",
+      "manifestId": "barrersoftware.appdeck.dayz-dedicated",
+      "name": "DayZ Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🎒",
+      "description": "Official DayZ hardcore survival server via SteamCMD (AppID 223350) with Chernarus/Livonia config, profile persistence, and Steam Workshop mod flags.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/dayz-dedicated.adkapp",
+      "ports": [
+        "2302/udp",
+        "27016/udp",
+        "2306/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "8a2dc762fbf56e12d3db3e5d46261e899eafda5cca68915463eaa26ae7f09237"
+    },
+    {
+      "id": "dont-starve-together",
+      "manifestId": "barrersoftware.appdeck.dont-starve-together",
+      "name": "Don't Starve Together",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🕯️",
+      "description": "Don't Starve Together co-op wilderness survival dedicated server via SteamCMD (AppID 343050) with cluster/shard directory layout and Klei token auth.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/dont-starve-together.adkapp",
+      "ports": [
+        "10999/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "3452e00b2ed86849bdedc60ab711ce2376c5e23f5a11050ed2f0eaf55b6d5ae7"
+    },
+    {
+      "id": "eco-dedicated",
+      "manifestId": "barrersoftware.appdeck.eco-dedicated",
+      "name": "Eco Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🌍",
+      "description": "Civilization & ecosystem simulation server for Eco via SteamCMD (AppID 739590) with native Windows + Linux binaries and built-in Web UI.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/eco-dedicated.adkapp",
+      "ports": [
+        "3000/udp",
+        "3001/tcp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "c2eeb335d0a46f393f91ada5ac119561106b58618e3005aa7fc0b33c15fae9bb"
     },
     {
       "id": "enshrouded-dedicated",
@@ -298,6 +615,156 @@
         "docker"
       ],
       "sha256": "d87ac58038ee2d55a382b61d652c6158ba6599acbe40447fd89a13b77f1d5993"
+    },
+    {
+      "id": "fivem-txadmin",
+      "manifestId": "barrersoftware.appdeck.fivem-txadmin",
+      "name": "FiveM (FXServer + txAdmin)",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🚓",
+      "description": "Grand Theft Auto V roleplay server powered by Cfx.re FXServer & txAdmin Web Panel via Docker with persistent server-data volume and license key support.",
+      "runtime": "DockerContainer",
+      "path": "manifests/game-servers/fivem-txadmin.adkapp",
+      "ports": [
+        "30120/both",
+        "40120/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "a7e8cbcd9daa6e64854eedc8b90ca495a5b132aacadbae411241a159c856b835"
+    },
+    {
+      "id": "garrys-mod-dedicated",
+      "manifestId": "barrersoftware.appdeck.garrys-mod-dedicated",
+      "name": "Garry's Mod (GMod)",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🔧",
+      "description": "Classic Source Engine Garry's Mod dedicated server via SteamCMD (AppID 4020) with Gamemode picker, Steam Workshop collection ID, FastDL, and Source RCON.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/garrys-mod-dedicated.adkapp",
+      "ports": [
+        "27015/both"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "1d1cc8dec6cf26d2d6fe6a65de1a3fae2257d763600415fd11123b11ad5e7142"
+    },
+    {
+      "id": "icarus-dedicated",
+      "manifestId": "barrersoftware.appdeck.icarus-dedicated",
+      "name": "Icarus Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "☄️",
+      "description": "Session & Open-World PvE survival dedicated server for Icarus via SteamCMD (AppID 2089300) with UDP game/query ports and persistent prospects.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/icarus-dedicated.adkapp",
+      "ports": [
+        "17777/udp",
+        "27015/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "cfe0acb9160a3b94850fe790cb74707888fa60adb86d08d9651828b09d150ecd"
+    },
+    {
+      "id": "insurgency-sandstorm",
+      "manifestId": "barrersoftware.appdeck.insurgency-sandstorm",
+      "name": "Insurgency: Sandstorm",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🎖️",
+      "description": "Tactical co-op & PvP Insurgency: Sandstorm dedicated server via SteamCMD (AppID 581330) with Scenario selector, GSLT, mod.io support, and RCON.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/insurgency-sandstorm.adkapp",
+      "ports": [
+        "27102/udp",
+        "27131/udp",
+        "27015/tcp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "071dacc006714bd2ab9bfa654104f405fff70414f81cf94482c0c8a80a5f57ff"
+    },
+    {
+      "id": "killing-floor-2",
+      "manifestId": "barrersoftware.appdeck.killing-floor-2",
+      "name": "Killing Floor 2 Dedicated",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🩸",
+      "description": "Co-op wave survival Killing Floor 2 server via SteamCMD (AppID 232130) with difficulty/length selectors, built-in WebAdmin panel, and A2S query.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/killing-floor-2.adkapp",
+      "ports": [
+        "7777/udp",
+        "27015/udp",
+        "8080/tcp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "cf427907612e090740d5c49cfe96063a11315d1aa62962e1aece407c8000d5f1"
+    },
+    {
+      "id": "l4d2-dedicated",
+      "manifestId": "barrersoftware.appdeck.l4d2-dedicated",
+      "name": "Left 4 Dead 2 (L4D2)",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🧟‍♂️",
+      "description": "Co-op & Versus Left 4 Dead 2 Source dedicated server via SteamCMD (AppID 222860) with campaign map selection, Source RCON, and A2S live query.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/l4d2-dedicated.adkapp",
+      "ports": [
+        "27015/both"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "8c8f28cc58b13fb8e2d6e1be074a1885a9d42365828e6dabe6f8cc0b90827515"
+    },
+    {
+      "id": "necesse-dedicated",
+      "manifestId": "barrersoftware.appdeck.necesse-dedicated",
+      "name": "Necesse Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🏝️",
+      "description": "Top-down open-world survival & settlement building server for Necesse via SteamCMD (AppID 1169370) with bundled JRE and world management.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/necesse-dedicated.adkapp",
+      "ports": [
+        "14159/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "5f2c67698e3a0aa7156b94a0d0ad31641ad4f05fb067ccec8461e6af776e4e11"
+    },
+    {
+      "id": "openttd-dedicated",
+      "manifestId": "barrersoftware.appdeck.openttd-dedicated",
+      "name": "OpenTTD Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🚂",
+      "description": "Classic multiplayer transport empire simulation server for OpenTTD via official Docker image with persistent savegames & NewGRF support.",
+      "runtime": "DockerContainer",
+      "path": "manifests/game-servers/openttd-dedicated.adkapp",
+      "ports": [
+        "3979/both"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "43f1fa226839490831f8ad6eb0ea8536d7717dd49832c59af9020aa76d09abc6"
     },
     {
       "id": "palworld-dedicated",
@@ -357,6 +824,25 @@
       "sha256": "c92a18ced49538567a75da39f5681fdc593ae811a4aed9a22ff59d3330ecf9c3"
     },
     {
+      "id": "scum-dedicated",
+      "manifestId": "barrersoftware.appdeck.scum-dedicated",
+      "name": "SCUM Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🏝️",
+      "description": "Hardcore open-world survival server for SCUM via official SteamCMD (AppID 3792580) with BattleMetrics/A2S query and persistent saves.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/scum-dedicated.adkapp",
+      "ports": [
+        "7777/udp",
+        "7779/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "6f28041337d535a1856a40152ad779f97667ab366eb9b2c79fbc6e9cb088fad0"
+    },
+    {
       "id": "satisfactory-dedicated",
       "manifestId": "barrersoftware.appdeck.satisfactory-dedicated",
       "name": "Satisfactory Dedicated Server",
@@ -375,22 +861,119 @@
       "sha256": "3a3cb273676ef697e15fa56fb6c04e71d86295ee9f2e125cbae5f21fd5a5408e"
     },
     {
-      "id": "seven-days-to-die",
-      "manifestId": "barrersoftware.appdeck.seven-days-to-die",
-      "name": "7 Days to Die Dedicated",
-      "version": "1.0",
+      "id": "sons-of-the-forest",
+      "manifestId": "barrersoftware.appdeck.sons-of-the-forest",
+      "name": "Sons of the Forest Dedicated",
+      "version": "1.0.0",
       "category": "Game Server",
-      "icon": "🏚️",
-      "description": "7 Days to Die voxel zombie horde server powered by SteamCMD (AppID 294420).",
+      "icon": "🌲",
+      "description": "Co-op horror survival server for Sons of the Forest via SteamCMD (AppID 2465200) with dedicated user-data folder and UDP game/query/blob ports.",
       "runtime": "NativeProcess",
-      "path": "manifests/game-servers/seven-days-to-die.adkapp",
+      "path": "manifests/game-servers/sons-of-the-forest.adkapp",
       "ports": [
-        "26900/udp"
+        "8766/udp",
+        "27016/udp",
+        "9700/udp"
       ],
       "requiredRuntimes": [
         "steamcmd"
       ],
-      "sha256": "5b9929cad800054c3bc667c4d4954b0ce62a4c1ee83f11d95395ca8b84520a40"
+      "sha256": "8e5b4af11303bfa4050d04e0065a8d9b3af826fb78f26bccc6f4f3b9fe4dd870"
+    },
+    {
+      "id": "soulmask-dedicated",
+      "manifestId": "barrersoftware.appdeck.soulmask-dedicated",
+      "name": "Soulmask Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🎭",
+      "description": "Tribal open-world survival dedicated server for Soulmask via official SteamCMD (AppID 3017310 Win / 3017300 Linux) with PvE/PvP modes and RCON.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/soulmask-dedicated.adkapp",
+      "ports": [
+        "8777/udp",
+        "27015/udp",
+        "18888/tcp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "7eb615bfbce47d7ca711e57796999bc0f384119b233af2d65e4cdd1606a242b2"
+    },
+    {
+      "id": "space-engineers-dedicated",
+      "manifestId": "barrersoftware.appdeck.space-engineers-dedicated",
+      "name": "Space Engineers Dedicated",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🚀",
+      "description": "Voxel engineering & space survival server for Space Engineers via SteamCMD (AppID 298740) with console headless mode and persistent world path.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/space-engineers-dedicated.adkapp",
+      "ports": [
+        "27016/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "2a8eacc068c0e2d8e21185ab6426de18c3578ca71bd72a565a72626937a2820a"
+    },
+    {
+      "id": "squad-dedicated",
+      "manifestId": "barrersoftware.appdeck.squad-dedicated",
+      "name": "Squad Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🪖",
+      "description": "Large-scale 100-player tactical FPS Squad dedicated server via SteamCMD (AppID 403240) with RCON admin and high-tickrate multi-core tuning.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/squad-dedicated.adkapp",
+      "ports": [
+        "7787/udp",
+        "27165/udp",
+        "21114/tcp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "ae439ebdff15b6c57eea653b46b9888a4ffcbec7472a07bb914ff985858f6e86"
+    },
+    {
+      "id": "stationeers-dedicated",
+      "manifestId": "barrersoftware.appdeck.stationeers-dedicated",
+      "name": "Stationeers Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🛰️",
+      "description": "Deep engineering & atmospheric survival server for Stationeers via SteamCMD (AppID 600760) supporting Moon, Mars, Europa, Vulcan, and Venus worlds.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/stationeers-dedicated.adkapp",
+      "ports": [
+        "27016/udp",
+        "27015/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "c6c3e7dabb25dbc903c0ad76b83ffc65ca68035a9351d3491ff45ae80f411309"
+    },
+    {
+      "id": "tf2-dedicated",
+      "manifestId": "barrersoftware.appdeck.tf2-dedicated",
+      "name": "Team Fortress 2 (TF2)",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🎩",
+      "description": "64-bit Team Fortress 2 Source dedicated server via SteamCMD (AppID 232250) with map rotation, GSLT auth, Source RCON, and Valve A2S query.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/tf2-dedicated.adkapp",
+      "ports": [
+        "27015/both"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "2792a9fc865014af670d5f5b208e65cf185f6f7a49f5e38d3e4164b7815c2bc4"
     },
     {
       "id": "terraria-server",
@@ -411,6 +994,64 @@
       "sha256": "c15159703a57960a8ee23cc94d77def32b814530fad16f211b933b6095f32457"
     },
     {
+      "id": "the-forest-dedicated",
+      "manifestId": "barrersoftware.appdeck.the-forest-dedicated",
+      "name": "The Forest Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🪓",
+      "description": "Classic co-op survival horror server for The Forest via SteamCMD (AppID 556450) with difficulty, slot persistence, and Steam A2S ports.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/the-forest-dedicated.adkapp",
+      "ports": [
+        "27015/udp",
+        "27016/udp",
+        "8766/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "ea3e8b5ef765f7af6cffc176381eb686981dd858efa1d40cd8aa45759d8e5f7d"
+    },
+    {
+      "id": "unturned-dedicated",
+      "manifestId": "barrersoftware.appdeck.unturned-dedicated",
+      "name": "Unturned Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🟩",
+      "description": "Free-to-play survival sandbox Unturned dedicated server via SteamCMD (AppID 1110390) with map, RocketMod/OpenMod readiness, and automatic updates.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/unturned-dedicated.adkapp",
+      "ports": [
+        "27015/udp",
+        "27016/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "ac8f6181feb354d6943c86a1194bf6d88f14f99a4268aec80b9fafd6c134c91c"
+    },
+    {
+      "id": "v-rising-dedicated",
+      "manifestId": "barrersoftware.appdeck.v-rising-dedicated",
+      "name": "V Rising Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🧛",
+      "description": "Official V Rising vampire survival server via SteamCMD (AppID 1829350) with custom world saves, clan settings, and UDP game + query ports.",
+      "runtime": "NativeProcess",
+      "path": "manifests/game-servers/v-rising-dedicated.adkapp",
+      "ports": [
+        "9876/udp",
+        "9877/udp"
+      ],
+      "requiredRuntimes": [
+        "steamcmd"
+      ],
+      "sha256": "9bd679f437282a412dadf4b3e3711801a3546499fcd868fdcf9f6d04f17e3a51"
+    },
+    {
       "id": "valheim-dedicated",
       "manifestId": "barrersoftware.appdeck.valheim-dedicated",
       "name": "Valheim Dedicated Server",
@@ -429,40 +1070,22 @@
       "sha256": "f19dc920234fabcece21f5163cc21e337606055620236d2f893f7b2000e362e1"
     },
     {
-      "id": "docker-container",
-      "manifestId": "barrersoftware.appdeck.docker-container",
-      "name": "Custom Docker Container",
-      "version": "1.0",
-      "category": "Container",
-      "icon": "🐳",
-      "description": "Run any Docker Hub or GHCR image with attached live logs, port mapping, persistent /data volume, and optional GPU flags.",
+      "id": "vintage-story-server",
+      "manifestId": "barrersoftware.appdeck.vintage-story-server",
+      "name": "Vintage Story Dedicated",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🏺",
+      "description": "Wilderness survival voxel sandbox dedicated server for Vintage Story via Docker with persistent world/mods data volume and custom TCP/UDP port.",
       "runtime": "DockerContainer",
-      "path": "manifests/infrastructure/docker-container.adkapp",
+      "path": "manifests/game-servers/vintage-story-server.adkapp",
       "ports": [
-        "8086/tcp"
+        "42420/both"
       ],
       "requiredRuntimes": [
         "docker"
       ],
-      "sha256": "9f049bb1091fc3a5c007b7f757cf02dcc20c292bd90fb4c875bdc2ddacb44930"
-    },
-    {
-      "id": "kvm-qemu-vm",
-      "manifestId": "barrersoftware.appdeck.kvm-qemu-vm",
-      "name": "KVM / QEMU Virtual Machine",
-      "version": "1.0",
-      "category": "Virtual Machine",
-      "icon": "🖥️",
-      "description": "Supervise Linux KVM or QEMU virtual machines with configurable vCPUs, RAM, QCOW2 disks, VNC display, and QEMU monitor console.",
-      "runtime": "NativeProcess",
-      "path": "manifests/infrastructure/kvm-qemu-vm.adkapp",
-      "ports": [
-        "5901/tcp"
-      ],
-      "requiredRuntimes": [
-        "qemu-kvm"
-      ],
-      "sha256": "d21d76eb67b254cd3e76c1a89cb64610c1a1308de12938601327365392b623f4"
+      "sha256": "c3abe03280f37d697bb2dfd128c2bd9c8cda9c9c56166aa40b8c6ad5f970b017"
     },
     {
       "id": "filebrowser-web",
@@ -520,24 +1143,6 @@
       "sha256": "be9c98230e6c991d7575dbafc42c8cee34540df15a6799870a306ea3a3f51015"
     },
     {
-      "id": "n8n-automation",
-      "manifestId": "barrersoftware.appdeck.n8n-automation",
-      "name": "n8n Workflow Automation",
-      "version": "1.0",
-      "category": "Self-Hosted",
-      "icon": "🔗",
-      "description": "Visual node-based workflow automation engine for connecting APIs, AI models, Discord, webhooks, and cron jobs.",
-      "runtime": "DockerContainer",
-      "path": "manifests/self-hosted/n8n-automation.adkapp",
-      "ports": [
-        "5678/tcp"
-      ],
-      "requiredRuntimes": [
-        "docker"
-      ],
-      "sha256": "43a4441bebb86833d2dfe96cb7b405016a98a05eae941899ea5d44614400e6f9"
-    },
-    {
       "id": "nginx-static-site",
       "manifestId": "barrersoftware.appdeck.nginx-static-site",
       "name": "Nginx Static Website",
@@ -572,6 +1177,42 @@
         "docker"
       ],
       "sha256": "83aae6389b48b7062778875dbd4314a94b797a8f4567be11feb0dd3782228b10"
+    },
+    {
+      "id": "n8n-automation",
+      "manifestId": "barrersoftware.appdeck.n8n-automation",
+      "name": "n8n Workflow Automation",
+      "version": "1.0",
+      "category": "Self-Hosted",
+      "icon": "🔗",
+      "description": "Visual node-based workflow automation engine for connecting APIs, AI models, Discord, webhooks, and cron jobs.",
+      "runtime": "DockerContainer",
+      "path": "manifests/self-hosted/n8n-automation.adkapp",
+      "ports": [
+        "5678/tcp"
+      ],
+      "requiredRuntimes": [
+        "docker"
+      ],
+      "sha256": "43a4441bebb86833d2dfe96cb7b405016a98a05eae941899ea5d44614400e6f9"
+    },
+    {
+      "id": "kvm-qemu-vm",
+      "manifestId": "barrersoftware.appdeck.kvm-qemu-vm",
+      "name": "KVM / QEMU Virtual Machine",
+      "version": "1.0",
+      "category": "Virtual Machine",
+      "icon": "🖥️",
+      "description": "Supervise Linux KVM or QEMU virtual machines with configurable vCPUs, RAM, QCOW2 disks, VNC display, and QEMU monitor console.",
+      "runtime": "NativeProcess",
+      "path": "manifests/infrastructure/kvm-qemu-vm.adkapp",
+      "ports": [
+        "5901/tcp"
+      ],
+      "requiredRuntimes": [
+        "qemu-kvm"
+      ],
+      "sha256": "d21d76eb67b254cd3e76c1a89cb64610c1a1308de12938601327365392b623f4"
     }
   ]
 }

@@ -1,0 +1,165 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.stationeers-dedicated",
+  "metadata": {
+    "id": "stationeers-dedicated",
+    "name": "Stationeers Dedicated Server",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🛰️",
+    "description": "Deep engineering & atmospheric survival server for Stationeers via SteamCMD (AppID 600760) supporting Moon, Mars, Europa, Vulcan, and Venus worlds.",
+    "tags": [
+      "game",
+      "steamcmd",
+      "stationeers",
+      "simulation",
+      "survival"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 2048,
+    "recommendedRamMb": 4096,
+    "minDiskGb": 5,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "600760\\rocketstation_DedicatedServer.exe",
+    "executableLinux": "600760/rocketstation_DedicatedServer.x86_64",
+    "arguments": "-batchmode -nographics -loadlatest \"{{var.SAVE_NAME}}\" {{var.WORLD_TYPE}} -settings StartLocalHost true ServerVisible true GamePort {{port}} UpdatePort {{port.query}} ServerName \"{{var.SERVER_NAME}}\" ServerMaxPlayers {{var.MAX_PLAYERS}} SavePath \"{{data_dir}}/saves\" {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 20
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 27016,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Stationeers Game Port"
+      },
+      {
+        "name": "query",
+        "hostPort": 27015,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam Query Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 16,
+    "steamAppId": "600760"
+  },
+  "variables": [
+    {
+      "key": "SERVER_NAME",
+      "label": "Server Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeck Station",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "SAVE_NAME",
+      "label": "Save Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "station1",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "WORLD_TYPE",
+      "label": "Planet",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "Mars2",
+      "required": false,
+      "options": [
+        "Moon",
+        "Mars2",
+        "Europa",
+        "Mimas",
+        "Vulcan",
+        "Venus"
+      ],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "16",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "stationeers-steam",
+      "name": "Install / Update Stationeers via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "600760",
+      "targetPath": "600760",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

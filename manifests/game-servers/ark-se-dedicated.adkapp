@@ -1,0 +1,180 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.ark-se-dedicated",
+  "metadata": {
+    "id": "ark-se-dedicated",
+    "name": "ARK: Survival Evolved",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🦕",
+    "description": "Classic ARK: Survival Evolved dedicated server via auto-bootstrapped SteamCMD (AppID 376030) with map selection, RCON, cluster ID, and Valve A2S query.",
+    "tags": [
+      "popular",
+      "game",
+      "steamcmd",
+      "ark",
+      "survival",
+      "rcon"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 6144,
+    "recommendedRamMb": 12288,
+    "minDiskGb": 25,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "376030\\ShooterGame\\Binaries\\Win64\\ShooterGameServer.exe",
+    "executableLinux": "376030/ShooterGame/Binaries/Linux/ShooterGameServer",
+    "arguments": "{{var.MAP}}?listen?SessionName={{var.SESSION_NAME}}?MaxPlayers={{var.MAX_PLAYERS}}?Port={{port}}?QueryPort={{port.query}}?RCONEnabled=True?RCONPort={{port.rcon}}?ServerAdminPassword={{var.ADMIN_PASSWORD}} -server -log {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 30
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 7777,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "ARK Game Port (uses port & port+1)"
+      },
+      {
+        "name": "query",
+        "hostPort": 27015,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam A2S Query Port"
+      },
+      {
+        "name": "rcon",
+        "hostPort": 27020,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "ARK RCON Admin Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 70,
+    "steamAppId": "376030"
+  },
+  "variables": [
+    {
+      "key": "MAP",
+      "label": "Map Name",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "TheIsland",
+      "required": false,
+      "options": [
+        "TheIsland",
+        "TheCenter",
+        "ScorchedEarth_P",
+        "Ragnarok",
+        "Aberration_P",
+        "Extinction",
+        "Valguero_P",
+        "Genesis",
+        "CrystalIsles",
+        "Gen2",
+        "LostIsland",
+        "Fjordur"
+      ],
+      "group": "Server"
+    },
+    {
+      "key": "SESSION_NAME",
+      "label": "Server Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeck ARK Server",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "70",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "ADMIN_PASSWORD",
+      "label": "Admin / RCON Password",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Launch Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "-NoBattlEye",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "arkse-steam",
+      "name": "Install / Update ARK: SE via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "376030",
+      "targetPath": "376030",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

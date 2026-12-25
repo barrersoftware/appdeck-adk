@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.scum-dedicated",
+  "metadata": {
+    "id": "scum-dedicated",
+    "name": "SCUM Dedicated Server",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🏝️",
+    "description": "Hardcore open-world survival server for SCUM via official SteamCMD (AppID 3792580) with BattleMetrics/A2S query and persistent saves.",
+    "tags": [
+      "game",
+      "steamcmd",
+      "scum",
+      "survival"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 8192,
+    "recommendedRamMb": 16384,
+    "minDiskGb": 20,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "3792580\\SCUM\\Binaries\\Win64\\SCUMServer.exe",
+    "executableLinux": "3792580/SCUM/Binaries/Win64/SCUMServer.exe",
+    "arguments": "-log -port={{port}} -MaxPlayers={{var.MAX_PLAYERS}} {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 30
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 7777,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "SCUM Game Port (uses 7777–7779 UDP)"
+      },
+      {
+        "name": "query",
+        "hostPort": 7779,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "SCUM Query Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 64,
+    "steamAppId": "3792580"
+  },
+  "variables": [
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "64",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "-nobattleye",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "scum-steam",
+      "name": "Install / Update SCUM Dedicated Server via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "3792580",
+      "targetPath": "3792580",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "steamPlatformOverride": "windows"
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

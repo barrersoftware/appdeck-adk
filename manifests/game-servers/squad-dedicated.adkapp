@@ -1,0 +1,162 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.squad-dedicated",
+  "metadata": {
+    "id": "squad-dedicated",
+    "name": "Squad Dedicated Server",
+    "version": "1.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🪖",
+    "description": "Large-scale 100-player tactical FPS Squad dedicated server via SteamCMD (AppID 403240) with RCON admin and high-tickrate multi-core tuning.",
+    "tags": [
+      "popular",
+      "game",
+      "steamcmd",
+      "squad",
+      "tactical",
+      "fps",
+      "rcon"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 8192,
+    "recommendedRamMb": 16384,
+    "minDiskGb": 25,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "403240\\SquadGame\\Binaries\\Win64\\SquadGameServer.exe",
+    "executableLinux": "403240/SquadGameServer.sh",
+    "arguments": "Port={{port}} QueryPort={{port.query}} RCONPORT={{port.rcon}} FIXEDMAXPLAYERS={{var.MAX_PLAYERS}} FIXEDMAXTICKRATE={{var.TICKRATE}} RANDOM={{var.ROTATION_MODE}} {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 25
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 7787,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Squad Game Port"
+      },
+      {
+        "name": "query",
+        "hostPort": 27165,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Steam A2S Query Port"
+      },
+      {
+        "name": "rcon",
+        "hostPort": 21114,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Squad RCON Port"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "valve-a2s",
+    "maxPlayers": 100,
+    "steamAppId": "403240"
+  },
+  "variables": [
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "100",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "TICKRATE",
+      "label": "Max Tick Rate",
+      "description": "",
+      "kind": "Integer",
+      "defaultValue": "50",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "ROTATION_MODE",
+      "label": "Map Rotation Mode",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "ALWAYS",
+      "required": false,
+      "options": [
+        "ALWAYS",
+        "FIRST",
+        "NONE"
+      ],
+      "group": "Server"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Flags",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [
+    {
+      "id": "squad-steam",
+      "name": "Install / Update Squad Server via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "403240",
+      "targetPath": "403240",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}
