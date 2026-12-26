@@ -51,6 +51,16 @@
     "dockerImage": "ghcr.io/openttd/openttd:latest",
     "gracefulStopCommand": "exit"
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "ghcr.io/openttd/openttd:latest",
+    "volumes": [
+      "./data:/config"
+    ],
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
   "network": {
     "ports": [
       {
@@ -59,7 +69,8 @@
         "protocol": "both",
         "isWebUi": false,
         "webPath": "/",
-        "description": "OpenTTD Multiplayer Port (TCP + UDP)"
+        "description": "OpenTTD Multiplayer Port (TCP + UDP)",
+        "internalPort": 3979
       }
     ],
     "reverseProxyRecommended": false,

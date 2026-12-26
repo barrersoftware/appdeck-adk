@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Self-Hosted",
-    "icon": "\uD83D\uDD17",
+    "icon": "🔗",
     "description": "Visual node-based workflow automation engine for connecting APIs, AI models, Discord, webhooks, and cron jobs.",
     "tags": [
       "automation",
@@ -49,6 +49,19 @@
     "restartPolicy": "Always",
     "stopTimeoutSeconds": 15
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "n8nio/n8n:latest",
+    "volumes": [
+      "./data:/home/node/.n8n"
+    ],
+    "environment": {
+      "GENERIC_TIMEZONE": "UTC"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
   "network": {
     "ports": [
       {
@@ -57,7 +70,8 @@
         "protocol": "tcp",
         "isWebUi": true,
         "webPath": "/",
-        "description": "n8n Editor UI"
+        "description": "n8n Editor UI",
+        "internalPort": 5678
       }
     ],
     "reverseProxyRecommended": true,

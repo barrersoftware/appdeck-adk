@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Database",
-    "icon": "\uD83D\uDC18",
+    "icon": "🐘",
     "description": "Production PostgreSQL 16 database with persistent data directory, masked password, TCP health check, and ZIP snapshots.",
     "tags": [
       "popular",
@@ -50,6 +50,26 @@
     "restartPolicy": "Always",
     "stopTimeoutSeconds": 15
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "postgres:16-alpine",
+    "imageOptions": [
+      "postgres:16-alpine",
+      "postgres:17-alpine",
+      "postgres:15-alpine"
+    ],
+    "volumes": [
+      "./data/pgdata:/var/lib/postgresql/data"
+    ],
+    "environment": {
+      "POSTGRES_USER": "{{var.PG_USER}}",
+      "POSTGRES_PASSWORD": "{{var.PG_PASSWORD}}",
+      "POSTGRES_DB": "{{var.PG_DB}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
   "network": {
     "ports": [
       {
@@ -58,7 +78,8 @@
         "protocol": "tcp",
         "isWebUi": false,
         "webPath": "/",
-        "description": "PostgreSQL TCP Port"
+        "description": "PostgreSQL TCP Port",
+        "internalPort": 5432
       }
     ],
     "reverseProxyRecommended": false,

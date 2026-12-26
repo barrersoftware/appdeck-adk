@@ -78,6 +78,20 @@ jobs:
                   if tp.startswith("/") or ".." in tp.split("/"):
                       errors.append(f"{rel}: unsafe install targetPath '{tp}'")
 
+              # Validate optional hybrid Docker / Dockerfile / Compose spec
+              dk = data.get("docker")
+              if isinstance(dk, dict) and dk.get("supported"):
+                  if not (dk.get("image") or dk.get("dockerfile") or dk.get("composeYaml")):
+                      errors.append(f"{rel}: docker.supported=true requires image, dockerfile, or composeYaml")
+                  df = dk.get("dockerfile") or ""
+                  if df:
+                      first_line = next((l.strip() for l in df.splitlines() if l.strip() and not l.strip().startswith("#") and not l.strip().upper().startswith("ARG ")), "")
+                      if not first_line.upper().startswith("FROM "):
+                          errors.append(f"{rel}: docker.dockerfile must start with FROM")
+                  combined_dk = "\n".join([str(dk.get("image") or ""), df, str(dk.get("composeYaml") or ""), "\n".join(dk.get("volumes") or [])])
+                  if re.search(r"privileged\s*:\s*true|/var/run/docker\.sock|itzg/minecraft|online-mode\s*=\s*false", combined_dk, re.I):
+                      errors.append(f"{rel}: unsafe or disallowed pattern inside docker spec")
+
           # Verify catalog-index.json matches manifest count
           with open(os.path.join(root, "catalog-index.json"), "r", encoding="utf-8") as fh:
               idx = json.load(fh)

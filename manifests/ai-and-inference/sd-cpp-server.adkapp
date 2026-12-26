@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "AI & Inference",
-    "icon": "\uD83D\uDDBC️",
+    "icon": "🖼️",
     "description": "Pure C++ local diffusion HTTP server (OpenAI images API + Web UI) with zero Python bloat and native CPU/GPU acceleration.",
     "tags": [
       "ai",
@@ -46,6 +46,18 @@
     "environment": {},
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/sd-cpp-server:latest",
+    "dockerfile": "FROM debian:bookworm-slim AS build\nRUN apt-get update && apt-get install -y --no-install-recommends git cmake build-essential ca-certificates && rm -rf /var/lib/apt/lists/*\nWORKDIR /src\nRUN git clone --recursive --depth 1 https://github.com/leejet/stable-diffusion.cpp.git . \\\n && cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release -j\"$(nproc)\"\nFROM debian:bookworm-slim\nRUN useradd -m -u 1000 appdeck && mkdir -p /data && chown -R appdeck:appdeck /data\nCOPY --from=build /src/build/bin/* /usr/local/bin/\nWORKDIR /data\nUSER appdeck\nENTRYPOINT [\"/bin/sh\", \"-c\", \"exec sd-server --listen-ip 0.0.0.0 --listen-port ${APP_PORT:-8088}\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "networkMode": "bridge",
+    "gpuPassthrough": true,
+    "portainerReady": true
   },
   "network": {
     "ports": [

@@ -52,6 +52,16 @@
     "dockerImage": "anegostudios/vintagestory-server:latest",
     "gracefulStopCommand": "/stop"
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "anegostudios/vintagestory-server:latest",
+    "volumes": [
+      "./data:/var/vintagestory/data"
+    ],
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
   "network": {
     "ports": [
       {
@@ -60,7 +70,8 @@
         "protocol": "both",
         "isWebUi": false,
         "webPath": "/",
-        "description": "Vintage Story Server Port (TCP + UDP)"
+        "description": "Vintage Story Server Port (TCP + UDP)",
+        "internalPort": 42420
       }
     ],
     "reverseProxyRecommended": false,

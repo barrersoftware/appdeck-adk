@@ -50,6 +50,22 @@
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 20
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/insurgency-sandstorm:latest",
+    "dockerfile": "FROM debian:bookworm-slim\nENV DEBIAN_FRONTEND=noninteractive\nRUN dpkg --add-architecture i386 \\\n && apt-get update && apt-get install -y --no-install-recommends \\\n    ca-certificates curl tar lib32gcc-s1 lib32stdc++6 libc6:i386 libsdl2-2.0-0 procps \\\n && rm -rf /var/lib/apt/lists/* \\\n && useradd -m -u 1000 appdeck \\\n && mkdir -p /opt/steamcmd /data && chown -R appdeck:appdeck /opt/steamcmd /data\nUSER appdeck\nRUN curl -fsSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz \\\n | tar -xz -C /opt/steamcmd\nWORKDIR /data\nENV STEAM_APP_ID=581330\nENTRYPOINT [\"/bin/bash\", \"-lc\", \"/opt/steamcmd/steamcmd.sh +force_install_dir /data/581330 +login anonymous +app_update 581330 validate +quit && exec /data/581330/Insurgency/Binaries/Linux/InsurgencyServer-Linux-Shipping ${SERVER_ARGS:-}\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "TZ": "UTC",
+      "SERVER_ARGS": "{{var.MAP}}?Scenario={{var.SCENARIO}}?MaxPlayers={{var.MAX_PLAYERS}} -Port={{port}} -QueryPort={{port.query}} -log -hostname=\"{{var.SERVER_NAME}}\" -GSLTToken={{var.GSLT}} {{var.EXTRA_ARGS}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "JIT Linux SteamCMD Dockerfile (AppID 581330) — built locally on-demand ONLY when Docker mode is selected (zero pre-hosted images)."
+  },
   "network": {
     "ports": [
       {

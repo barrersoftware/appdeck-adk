@@ -50,6 +50,22 @@
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 30
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/soulmask-dedicated:latest",
+    "dockerfile": "FROM debian:bookworm-slim\nENV DEBIAN_FRONTEND=noninteractive\nRUN dpkg --add-architecture i386 \\\n && apt-get update && apt-get install -y --no-install-recommends \\\n    ca-certificates curl tar lib32gcc-s1 lib32stdc++6 libc6:i386 libsdl2-2.0-0 procps \\\n && rm -rf /var/lib/apt/lists/* \\\n && useradd -m -u 1000 appdeck \\\n && mkdir -p /opt/steamcmd /data && chown -R appdeck:appdeck /opt/steamcmd /data\nUSER appdeck\nRUN curl -fsSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz \\\n | tar -xz -C /opt/steamcmd\nWORKDIR /data\nENV STEAM_APP_ID=3017300\nENTRYPOINT [\"/bin/bash\", \"-lc\", \"/opt/steamcmd/steamcmd.sh +force_install_dir /data/soulmask +login anonymous +app_update 3017300 validate +quit && exec /data/soulmask/StartServer.sh ${SERVER_ARGS:-}\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "TZ": "UTC",
+      "SERVER_ARGS": "Level01_Main -server -SteamServerName=\"{{var.SERVER_NAME}}\" -MaxPlayers={{var.MAX_PLAYERS}} -Port={{port}} -QueryPort={{port.query}} -EchoPort={{port.rcon}} -PSW=\"{{var.SERVER_PASSWORD}}\" -adminpsw=\"{{var.ADMIN_PASSWORD}}\" -{{var.MODE}} -log {{var.EXTRA_ARGS}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "JIT Linux SteamCMD Dockerfile (AppID 3017300) — built locally on-demand ONLY when Docker mode is selected (zero pre-hosted images)."
+  },
   "network": {
     "ports": [
       {

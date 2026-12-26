@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Self-Hosted",
-    "icon": "\uD83C\uDF75",
+    "icon": "🍵",
     "description": "Fast, lightweight self-hosted GitHub alternative with repositories, pull requests, Actions CI, and container registry.",
     "tags": [
       "git",
@@ -49,6 +49,24 @@
     "restartPolicy": "Always",
     "stopTimeoutSeconds": 15
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "gitea/gitea:latest",
+    "imageOptions": [
+      "gitea/gitea:latest",
+      "gitea/gitea:1.22-rootless"
+    ],
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "USER_UID": "1000",
+      "USER_GID": "1000"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
   "network": {
     "ports": [
       {
@@ -57,7 +75,8 @@
         "protocol": "tcp",
         "isWebUi": true,
         "webPath": "/",
-        "description": "Gitea Web UI"
+        "description": "Gitea Web UI",
+        "internalPort": 3000
       },
       {
         "name": "ssh",
@@ -65,7 +84,8 @@
         "protocol": "tcp",
         "isWebUi": false,
         "webPath": "/",
-        "description": "Gitea Git SSH Port"
+        "description": "Gitea Git SSH Port",
+        "internalPort": 22
       }
     ],
     "reverseProxyRecommended": true,

@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Game Server",
-    "icon": "\uD83E\uDD96",
+    "icon": "🦖",
     "description": "ARK: Survival Ascended Unreal Engine 5 dedicated server powered by SteamCMD (AppID 2430930).",
     "tags": [
       "game",
@@ -47,6 +47,22 @@
     "environment": {},
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/ark-sa-dedicated:latest",
+    "dockerfile": "FROM debian:bookworm-slim\nENV DEBIAN_FRONTEND=noninteractive\nRUN dpkg --add-architecture i386 \\\n && apt-get update && apt-get install -y --no-install-recommends \\\n    ca-certificates curl tar lib32gcc-s1 lib32stdc++6 wine wine64 xvfb procps \\\n && rm -rf /var/lib/apt/lists/* \\\n && useradd -m -u 1000 appdeck \\\n && mkdir -p /opt/steamcmd /data && chown -R appdeck:appdeck /opt/steamcmd /data\nUSER appdeck\nRUN curl -fsSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz \\\n | tar -xz -C /opt/steamcmd\nWORKDIR /data\nENV STEAM_APP_ID=2430930 WINEPREFIX=/data/.wine\nENTRYPOINT [\"/bin/bash\", \"-lc\", \"/opt/steamcmd/steamcmd.sh +@sSteamCmdForcePlatformType windows +force_install_dir /data/2430930 +login anonymous +app_update 2430930 validate +quit && exec xvfb-run -a wine64 /data/2430930/ShooterGame/Binaries/Win64/ArkAscendedServer.exe ${SERVER_ARGS:-}\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "TZ": "UTC",
+      "SERVER_ARGS": "{{var.MAP}}?listen?SessionName=\"{{var.SESSION_NAME}}\"?Port={{port}}?RCONEnabled=True?RCONPort={{port.rcon}}?ServerAdminPassword=\"{{var.ADMIN_PASS}}\" -WinLiveMaxPlayers={{var.MAX_PLAYERS}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "JIT SteamCMD + Wine64 Dockerfile (AppID 2430930) — built locally on-demand ONLY when Docker mode is selected."
   },
   "network": {
     "ports": [

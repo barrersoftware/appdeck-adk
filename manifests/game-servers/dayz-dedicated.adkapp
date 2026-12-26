@@ -50,6 +50,22 @@
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 25
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/dayz-dedicated:latest",
+    "dockerfile": "FROM debian:bookworm-slim\nENV DEBIAN_FRONTEND=noninteractive\nRUN dpkg --add-architecture i386 \\\n && apt-get update && apt-get install -y --no-install-recommends \\\n    ca-certificates curl tar lib32gcc-s1 lib32stdc++6 libc6:i386 libsdl2-2.0-0 procps \\\n && rm -rf /var/lib/apt/lists/* \\\n && useradd -m -u 1000 appdeck \\\n && mkdir -p /opt/steamcmd /data && chown -R appdeck:appdeck /opt/steamcmd /data\nUSER appdeck\nRUN curl -fsSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz \\\n | tar -xz -C /opt/steamcmd\nWORKDIR /data\nENV STEAM_APP_ID=223350\nENTRYPOINT [\"/bin/bash\", \"-lc\", \"/opt/steamcmd/steamcmd.sh +force_install_dir /data/223350 +login anonymous +app_update 223350 validate +quit && exec /data/223350/DayZServer ${SERVER_ARGS:-}\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "TZ": "UTC",
+      "SERVER_ARGS": "-config={{var.CONFIG_FILE}} -port={{port}} -profiles=\"{{data_dir}}/profiles\" -dologs -adminlog -netlog -freezecheck {{var.MOD_ARGS}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "JIT Linux SteamCMD Dockerfile (AppID 223350) — built locally on-demand ONLY when Docker mode is selected (zero pre-hosted images)."
+  },
   "network": {
     "ports": [
       {

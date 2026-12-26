@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Application",
-    "icon": "\uD83D\uDFE3",
+    "icon": "🟣",
     "description": "Supervise any compiled .NET DLL, native AOT binary, or ASP.NET Core Web API with live logs, health checks, and reverse proxy subdomain.",
     "tags": [
       "popular",
@@ -50,6 +50,18 @@
     },
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/dotnet-service:latest",
+    "dockerfile": "FROM mcr.microsoft.com/dotnet/aspnet:10.0\nWORKDIR /app\nRUN useradd -m -u 1000 appdeck && mkdir -p /app && chown -R appdeck:appdeck /app\nUSER appdeck\nENV ASPNETCORE_URLS=http://0.0.0.0:${APP_PORT:-8080}\nENTRYPOINT [\"sh\", \"-c\", \"exec dotnet ${DLL_PATH:-app.dll} ${EXTRA_ARGS:-}\"]\n",
+    "volumes": [
+      "./data:/app"
+    ],
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "JIT Dockerfile built locally on-demand using official mcr.microsoft.com/dotnet/aspnet:10.0."
   },
   "network": {
     "ports": [

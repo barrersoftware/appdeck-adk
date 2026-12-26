@@ -48,6 +48,22 @@
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 30
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/space-engineers-dedicated:latest",
+    "dockerfile": "FROM debian:bookworm-slim\nENV DEBIAN_FRONTEND=noninteractive\nRUN dpkg --add-architecture i386 \\\n && apt-get update && apt-get install -y --no-install-recommends \\\n    ca-certificates curl tar lib32gcc-s1 lib32stdc++6 wine wine64 xvfb procps \\\n && rm -rf /var/lib/apt/lists/* \\\n && useradd -m -u 1000 appdeck \\\n && mkdir -p /opt/steamcmd /data && chown -R appdeck:appdeck /opt/steamcmd /data\nUSER appdeck\nRUN curl -fsSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz \\\n | tar -xz -C /opt/steamcmd\nWORKDIR /data\nENV STEAM_APP_ID=298740 WINEPREFIX=/data/.wine\nENTRYPOINT [\"/bin/bash\", \"-lc\", \"/opt/steamcmd/steamcmd.sh +@sSteamCmdForcePlatformType windows +force_install_dir /data/298740 +login anonymous +app_update 298740 validate +quit && exec xvfb-run -a wine64 /data/298740/DedicatedServer64/SpaceEngineersDedicated.exe ${SERVER_ARGS:-}\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "TZ": "UTC",
+      "SERVER_ARGS": "-console -ignorelastsession -path \"{{data_dir}}/instance\" {{var.EXTRA_ARGS}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "JIT SteamCMD + Wine64 Dockerfile (AppID 298740) — built locally on-demand ONLY when Docker mode is selected."
+  },
   "network": {
     "ports": [
       {

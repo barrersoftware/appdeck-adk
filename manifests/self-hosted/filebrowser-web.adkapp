@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Self-Hosted",
-    "icon": "\uD83D\uDCC1",
+    "icon": "📁",
     "description": "Sleek web-based file explorer & shareable link cloud drive for any folder on your server.",
     "tags": [
       "files",
@@ -49,6 +49,17 @@
     "restartPolicy": "Always",
     "stopTimeoutSeconds": 15
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "filebrowser/filebrowser:latest",
+    "volumes": [
+      "{{var.ROOT_DIR}}:/srv",
+      "./data/db:/database"
+    ],
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
   "network": {
     "ports": [
       {
@@ -57,7 +68,8 @@
         "protocol": "tcp",
         "isWebUi": true,
         "webPath": "/",
-        "description": "FileBrowser Web UI"
+        "description": "FileBrowser Web UI",
+        "internalPort": 80
       }
     ],
     "reverseProxyRecommended": true,

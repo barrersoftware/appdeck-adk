@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "AI & Inference",
-    "icon": "\uD83E\uDD99",
+    "icon": "🦙",
     "description": "Local GGUF LLM inference engine with OpenAI-compatible API, built-in Web Chat UI, auto GitHub binary fetch, HuggingFace model pull, and GPU pinning.",
     "tags": [
       "popular",
@@ -47,6 +47,23 @@
     "environment": {},
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "ghcr.io/ggml-org/llama.cpp:server",
+    "imageOptions": [
+      "ghcr.io/ggml-org/llama.cpp:server",
+      "ghcr.io/ggml-org/llama.cpp:server-cuda"
+    ],
+    "volumes": [
+      "./data:/models"
+    ],
+    "command": "--host 0.0.0.0 --port {{port}} -m /models/{{var.MODEL_PATH}} -c {{var.CTX_SIZE}} -ngl {{var.GPU_LAYERS}}",
+    "networkMode": "bridge",
+    "gpuPassthrough": true,
+    "portainerReady": true,
+    "notes": "Uses official upstream ghcr.io/ggml-org/llama.cpp server image — pulled only if Docker mode is chosen."
   },
   "network": {
     "ports": [

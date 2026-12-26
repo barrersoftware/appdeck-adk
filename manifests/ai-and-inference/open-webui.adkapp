@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "AI & Inference",
-    "icon": "\uD83D\uDCAC",
+    "icon": "💬",
     "description": "Polished ChatGPT-style self-hosted Web UI connecting straight to your local Ollama or llama.cpp OpenAI endpoint.",
     "tags": [
       "popular",
@@ -50,6 +50,20 @@
     "restartPolicy": "Always",
     "stopTimeoutSeconds": 15
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "ghcr.io/open-webui/open-webui:main",
+    "volumes": [
+      "./data:/app/backend/data"
+    ],
+    "environment": {
+      "OPENAI_API_BASE_URL": "{{var.OPENAI_BASE_URL}}",
+      "OLLAMA_BASE_URL": "{{var.OLLAMA_URL}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
   "network": {
     "ports": [
       {
@@ -58,7 +72,8 @@
         "protocol": "tcp",
         "isWebUi": true,
         "webPath": "/",
-        "description": "Open WebUI Chat Portal"
+        "description": "Open WebUI Chat Portal",
+        "internalPort": 8080
       }
     ],
     "reverseProxyRecommended": true,

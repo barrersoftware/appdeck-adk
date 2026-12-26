@@ -49,6 +49,20 @@
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 15
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "factoriotools/factorio:stable",
+    "imageOptions": [
+      "factoriotools/factorio:stable",
+      "factoriotools/factorio:latest"
+    ],
+    "volumes": [
+      "./data:/factorio"
+    ],
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
   "network": {
     "ports": [
       {
@@ -57,7 +71,8 @@
         "protocol": "udp",
         "isWebUi": false,
         "webPath": "/",
-        "description": "Factorio Game Port"
+        "description": "Factorio Game Port",
+        "internalPort": 34197
       },
       {
         "name": "rcon",
@@ -65,7 +80,8 @@
         "protocol": "tcp",
         "isWebUi": false,
         "webPath": "/",
-        "description": "Factorio RCON Port"
+        "description": "Factorio RCON Port",
+        "internalPort": 27015
       }
     ],
     "reverseProxyRecommended": false,

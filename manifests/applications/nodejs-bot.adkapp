@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Bot & Agent",
-    "icon": "\uD83E\uDD16",
+    "icon": "🤖",
     "description": "Run Discord bots, Telegram agents, or Node.js servers with secret-masked tokens, Git pull, npm install, and crash protection.",
     "tags": [
       "popular",
@@ -51,6 +51,18 @@
     },
     "restartPolicy": "Always",
     "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/nodejs-bot:latest",
+    "dockerfile": "FROM node:22-alpine\nWORKDIR /app\nUSER node\nENTRYPOINT [\"sh\", \"-c\", \"if [ -f package.json ] && [ ! -d node_modules ]; then npm ci --omit=dev || npm install --omit=dev; fi; exec node ${ENTRY_FILE:-index.js}\"]\n",
+    "volumes": [
+      "./data:/app"
+    ],
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "JIT Dockerfile built locally on-demand using official node:22-alpine (non-root node user)."
   },
   "network": {
     "ports": [],

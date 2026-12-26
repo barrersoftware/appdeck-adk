@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Self-Hosted",
-    "icon": "\uD83C\uDF10",
+    "icon": "🌐",
     "description": "Host any HTML/CSS/JS website straight out of this instance's html/ folder — edit files directly in AppDeck's File Manager.",
     "tags": [
       "web",
@@ -49,6 +49,16 @@
     "restartPolicy": "Always",
     "stopTimeoutSeconds": 15
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "nginx:alpine",
+    "volumes": [
+      "./data/html:/usr/share/nginx/html:ro"
+    ],
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
   "network": {
     "ports": [
       {
@@ -57,7 +67,8 @@
         "protocol": "tcp",
         "isWebUi": true,
         "webPath": "/",
-        "description": "Website HTTP Port"
+        "description": "Website HTTP Port",
+        "internalPort": 80
       }
     ],
     "reverseProxyRecommended": true,

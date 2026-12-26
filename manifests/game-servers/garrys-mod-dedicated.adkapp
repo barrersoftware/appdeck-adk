@@ -52,6 +52,22 @@
     "stopTimeoutSeconds": 15,
     "gracefulStopCommand": "quit"
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/garrys-mod-dedicated:latest",
+    "dockerfile": "FROM debian:bookworm-slim\nENV DEBIAN_FRONTEND=noninteractive\nRUN dpkg --add-architecture i386 \\\n && apt-get update && apt-get install -y --no-install-recommends \\\n    ca-certificates curl tar lib32gcc-s1 lib32stdc++6 libc6:i386 libsdl2-2.0-0 procps \\\n && rm -rf /var/lib/apt/lists/* \\\n && useradd -m -u 1000 appdeck \\\n && mkdir -p /opt/steamcmd /data && chown -R appdeck:appdeck /opt/steamcmd /data\nUSER appdeck\nRUN curl -fsSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz \\\n | tar -xz -C /opt/steamcmd\nWORKDIR /data\nENV STEAM_APP_ID=4020\nENTRYPOINT [\"/bin/bash\", \"-lc\", \"/opt/steamcmd/steamcmd.sh +force_install_dir /data/4020 +login anonymous +app_update 4020 validate +quit && exec /data/4020/srcds_run ${SERVER_ARGS:-}\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "TZ": "UTC",
+      "SERVER_ARGS": "-console -game garrysmod -port {{port}} +maxplayers {{var.MAX_PLAYERS}} +gamemode {{var.GAMEMODE}} +map {{var.MAP}} +host_workshop_collection {{var.WORKSHOP_COLLECTION}} +rcon_password \"{{var.RCON_PASSWORD}}\" +sv_setsteamaccount {{var.GSLT}} {{var.EXTRA_ARGS}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "JIT Linux SteamCMD Dockerfile (AppID 4020) — built locally on-demand ONLY when Docker mode is selected (zero pre-hosted images)."
+  },
   "network": {
     "ports": [
       {

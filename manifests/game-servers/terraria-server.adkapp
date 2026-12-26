@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Game Server",
-    "icon": "\uD83C\uDF33",
+    "icon": "🌳",
     "description": "Terraria multiplayer server with TShock plugin support via Docker — persistent worlds, easy admin console, and instant start.",
     "tags": [
       "game",
@@ -50,6 +50,17 @@
     "gracefulStopCommand": "exit",
     "stopTimeoutSeconds": 15
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "ryshe/terraria:latest",
+    "volumes": [
+      "./data:/root/.local/share/Terraria/Worlds"
+    ],
+    "command": "-world /root/.local/share/Terraria/Worlds/{{var.WORLD_NAME}}.wld -autocreate {{var.WORLD_SIZE}} -maxplayers {{var.MAX_PLAYERS}}",
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
   "network": {
     "ports": [
       {
@@ -58,7 +69,8 @@
         "protocol": "tcp",
         "isWebUi": false,
         "webPath": "/",
-        "description": "Terraria Server Port"
+        "description": "Terraria Server Port",
+        "internalPort": 7777
       }
     ],
     "reverseProxyRecommended": false,

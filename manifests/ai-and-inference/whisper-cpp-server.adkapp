@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "AI & Inference",
-    "icon": "\uD83C\uDF99️",
+    "icon": "🎙️",
     "description": "Ultra-fast local speech-to-text transcription HTTP server powered by whisper.cpp with HuggingFace GGML model download.",
     "tags": [
       "ai",
@@ -45,6 +45,17 @@
     "environment": {},
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/whisper-cpp-server:latest",
+    "dockerfile": "FROM debian:bookworm-slim AS build\nRUN apt-get update && apt-get install -y --no-install-recommends git cmake build-essential ca-certificates && rm -rf /var/lib/apt/lists/*\nWORKDIR /src\nRUN git clone --depth 1 https://github.com/ggml-org/whisper.cpp.git . \\\n && cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --target whisper-server -j\"$(nproc)\"\nFROM debian:bookworm-slim\nRUN useradd -m -u 1000 appdeck && mkdir -p /data && chown -R appdeck:appdeck /data\nCOPY --from=build /src/build/bin/whisper-server /usr/local/bin/whisper-server\nWORKDIR /data\nUSER appdeck\nENTRYPOINT [\"/bin/sh\", \"-c\", \"exec whisper-server --host 0.0.0.0 --port ${APP_PORT:-8178} -m /data/${MODEL_FILE:-ggml-base.en.bin}\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "networkMode": "bridge",
+    "portainerReady": true
   },
   "network": {
     "ports": [

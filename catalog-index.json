@@ -1,9 +1,10 @@
 {
   "schemaVersion": "ADK_APP_V1",
-  "publisher": "Barrer Software",
   "repository": "https://github.com/barrersoftware/appdeck-adk",
-  "generatedUtc": "2026-12-25T22:54:48.247294Z",
+  "publisher": "Barrer Software",
   "count": 66,
+  "dockerSupportedCount": 65,
+  "jitDockerfileCount": 47,
   "manifests": [
     {
       "id": "comfyui-server",
@@ -12,16 +13,19 @@
       "version": "1.0",
       "category": "AI & Inference",
       "icon": "🎨",
-      "description": "Node-graph AI image & video studio with GPU pinning, Git auto-update, pip sync, and 1-click Web UI launch.",
       "runtime": "Python",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/comfyui-server:latest",
       "path": "manifests/ai-and-inference/comfyui-server.adkapp",
-      "ports": [
-        "8188/tcp"
-      ],
-      "requiredRuntimes": [
-        "python3"
-      ],
-      "sha256": "799948566fc1b6c8420fe0884d3d7c2878edaec3541a1ba2cada28458ae12308"
+      "tags": [
+        "ai",
+        "diffusion",
+        "comfyui",
+        "image",
+        "gpu"
+      ]
     },
     {
       "id": "ollama-server",
@@ -30,14 +34,19 @@
       "version": "1.0",
       "category": "AI & Inference",
       "icon": "🧠",
-      "description": "Dedicated Ollama local LLM host with isolated model storage directory, custom port, and GPU device pinning.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "ollama/ollama:latest",
       "path": "manifests/ai-and-inference/ollama-server.adkapp",
-      "ports": [
-        "11434/tcp"
-      ],
-      "requiredRuntimes": [],
-      "sha256": "b380be72451c358469ca870237ea443c24cdc702afd6842a4576fa583d874e46"
+      "tags": [
+        "popular",
+        "ai",
+        "llm",
+        "ollama",
+        "gpu"
+      ]
     },
     {
       "id": "open-webui",
@@ -46,16 +55,19 @@
       "version": "1.0",
       "category": "AI & Inference",
       "icon": "💬",
-      "description": "Polished ChatGPT-style self-hosted Web UI connecting straight to your local Ollama or llama.cpp OpenAI endpoint.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "ghcr.io/open-webui/open-webui:main",
       "path": "manifests/ai-and-inference/open-webui.adkapp",
-      "ports": [
-        "3000/tcp"
-      ],
-      "requiredRuntimes": [
+      "tags": [
+        "popular",
+        "ai",
+        "chat",
+        "webui",
         "docker"
-      ],
-      "sha256": "7bee11268fb103c008fcce4b7808f2b0f159834400f26dc45ed71deffb536873"
+      ]
     },
     {
       "id": "llama-cpp-server",
@@ -64,14 +76,20 @@
       "version": "1.0",
       "category": "AI & Inference",
       "icon": "🦙",
-      "description": "Local GGUF LLM inference engine with OpenAI-compatible API, built-in Web Chat UI, auto GitHub binary fetch, HuggingFace model pull, and GPU pinning.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "ghcr.io/ggml-org/llama.cpp:server",
       "path": "manifests/ai-and-inference/llama-cpp-server.adkapp",
-      "ports": [
-        "11436/tcp"
-      ],
-      "requiredRuntimes": [],
-      "sha256": "931f3d5829d53aec2ecd132480f75db7131b6cf5ec0e3419a3a79d65f99669bd"
+      "tags": [
+        "popular",
+        "ai",
+        "llm",
+        "gguf",
+        "openai",
+        "gpu"
+      ]
     },
     {
       "id": "sd-cpp-server",
@@ -80,14 +98,19 @@
       "version": "1.0",
       "category": "AI & Inference",
       "icon": "🖼️",
-      "description": "Pure C++ local diffusion HTTP server (OpenAI images API + Web UI) with zero Python bloat and native CPU/GPU acceleration.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/sd-cpp-server:latest",
       "path": "manifests/ai-and-inference/sd-cpp-server.adkapp",
-      "ports": [
-        "8095/tcp"
-      ],
-      "requiredRuntimes": [],
-      "sha256": "f045f552c8d0043b0af64d83765d1a6b34c40a98fa556ae3e14139dbe6b1477a"
+      "tags": [
+        "ai",
+        "diffusion",
+        "image",
+        "cpp",
+        "gpu"
+      ]
     },
     {
       "id": "whisper-cpp-server",
@@ -96,14 +119,18 @@
       "version": "1.0",
       "category": "AI & Inference",
       "icon": "🎙️",
-      "description": "Ultra-fast local speech-to-text transcription HTTP server powered by whisper.cpp with HuggingFace GGML model download.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/whisper-cpp-server:latest",
       "path": "manifests/ai-and-inference/whisper-cpp-server.adkapp",
-      "ports": [
-        "8089/tcp"
-      ],
-      "requiredRuntimes": [],
-      "sha256": "ef60d88f25aa8f3ca8b803e62e82b3847e624b35450714414f10cc01cfc56a10"
+      "tags": [
+        "ai",
+        "stt",
+        "whisper",
+        "audio"
+      ]
     },
     {
       "id": "dotnet-service",
@@ -112,16 +139,19 @@
       "version": "10.0",
       "category": "Application",
       "icon": "🟣",
-      "description": "Supervise any compiled .NET DLL, native AOT binary, or ASP.NET Core Web API with live logs, health checks, and reverse proxy subdomain.",
       "runtime": "DotNet",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/dotnet-service:latest",
       "path": "manifests/applications/dotnet-service.adkapp",
-      "ports": [
-        "5100/tcp"
-      ],
-      "requiredRuntimes": [
-        "dotnet10"
-      ],
-      "sha256": "0e3920f3cbbee00d45caf804c51baf0d7801248d38615df26fdca50deb601621"
+      "tags": [
+        "popular",
+        "dotnet",
+        "csharp",
+        "aspnet",
+        "api"
+      ]
     },
     {
       "id": "generic-application",
@@ -130,12 +160,18 @@
       "version": "1.0",
       "category": "Application",
       "icon": "🛠️",
-      "description": "Supervise literally any Windows .exe, Linux ELF binary, PowerShell, or Bash script with full live console, schedules, and backups.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/generic-application:latest",
       "path": "manifests/applications/generic-application.adkapp",
-      "ports": [],
-      "requiredRuntimes": [],
-      "sha256": "7f820cedec423096ad324de649e90d677448c3a01ba1b74c51e2ab9fba7b1d9f"
+      "tags": [
+        "custom",
+        "binary",
+        "shell",
+        "native"
+      ]
     },
     {
       "id": "python-service",
@@ -144,16 +180,18 @@
       "version": "3.12",
       "category": "Application",
       "icon": "🐍",
-      "description": "Run Python scripts, FastAPI/Uvicorn web APIs, or ML workers with unbuffered live console, Git deploy, and pip requirements.",
       "runtime": "Python",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/python-service:latest",
       "path": "manifests/applications/python-service.adkapp",
-      "ports": [
-        "8001/tcp"
-      ],
-      "requiredRuntimes": [
-        "python3"
-      ],
-      "sha256": "d8d431dc389da453befe6fc2e6fee2174d2ec08bfeb312530e49fa13a308c5bc"
+      "tags": [
+        "python",
+        "fastapi",
+        "uvicorn",
+        "worker"
+      ]
     },
     {
       "id": "nodejs-bot",
@@ -162,14 +200,19 @@
       "version": "22",
       "category": "Bot & Agent",
       "icon": "🤖",
-      "description": "Run Discord bots, Telegram agents, or Node.js servers with secret-masked tokens, Git pull, npm install, and crash protection.",
       "runtime": "NodeJs",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/nodejs-bot:latest",
       "path": "manifests/applications/nodejs-bot.adkapp",
-      "ports": [],
-      "requiredRuntimes": [
-        "node"
-      ],
-      "sha256": "12712a56f2322ac4e64e68cd7b71fcdfe4d9a1a84202ce5a8c5bf703a38707c8"
+      "tags": [
+        "popular",
+        "nodejs",
+        "discord",
+        "bot",
+        "javascript"
+      ]
     },
     {
       "id": "docker-container",
@@ -178,16 +221,17 @@
       "version": "1.0",
       "category": "Container",
       "icon": "🐳",
-      "description": "Run any Docker Hub or GHCR image with attached live logs, port mapping, persistent /data volume, and optional GPU flags.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "{{var.IMAGE}}",
       "path": "manifests/infrastructure/docker-container.adkapp",
-      "ports": [
-        "8086/tcp"
-      ],
-      "requiredRuntimes": [
-        "docker"
-      ],
-      "sha256": "9f049bb1091fc3a5c007b7f757cf02dcc20c292bd90fb4c875bdc2ddacb44930"
+      "tags": [
+        "docker",
+        "container",
+        "oci"
+      ]
     },
     {
       "id": "mariadb-container",
@@ -196,16 +240,19 @@
       "version": "11",
       "category": "Database",
       "icon": "🐬",
-      "description": "Fast MariaDB / MySQL-compatible database ideal for Minecraft plugins, FiveM, WordPress, and web backends.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "mariadb:11",
       "path": "manifests/databases/mariadb-container.adkapp",
-      "ports": [
-        "3306/tcp"
-      ],
-      "requiredRuntimes": [
+      "tags": [
+        "database",
+        "mysql",
+        "mariadb",
+        "sql",
         "docker"
-      ],
-      "sha256": "0f7a2ca5075290a9bef96fa169a291d1f0f38ba86e36d6b1c912bc11c61ac521"
+      ]
     },
     {
       "id": "postgres-container",
@@ -214,16 +261,19 @@
       "version": "16",
       "category": "Database",
       "icon": "🐘",
-      "description": "Production PostgreSQL 16 database with persistent data directory, masked password, TCP health check, and ZIP snapshots.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "postgres:16-alpine",
       "path": "manifests/databases/postgres-container.adkapp",
-      "ports": [
-        "5432/tcp"
-      ],
-      "requiredRuntimes": [
+      "tags": [
+        "popular",
+        "database",
+        "postgres",
+        "sql",
         "docker"
-      ],
-      "sha256": "18c9f48efc6c2d1ec9fe485cccadab05bfd3d0c3282c5897b3edcfd55456db77"
+      ]
     },
     {
       "id": "redis-container",
@@ -232,16 +282,18 @@
       "version": "7",
       "category": "Database",
       "icon": "🟥",
-      "description": "High-throughput Redis 7 in-memory store with AOF persistence inside the instance directory.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "redis:7-alpine",
       "path": "manifests/databases/redis-container.adkapp",
-      "ports": [
-        "6379/tcp"
-      ],
-      "requiredRuntimes": [
+      "tags": [
+        "database",
+        "redis",
+        "cache",
         "docker"
-      ],
-      "sha256": "679f174413a11c21f8b2e462b82323c7c64a98730e37829fdf69d0c0f985a463"
+      ]
     },
     {
       "id": "seven-days-to-die",
@@ -250,16 +302,18 @@
       "version": "1.0",
       "category": "Game Server",
       "icon": "🏚️",
-      "description": "7 Days to Die voxel zombie horde server powered by SteamCMD (AppID 294420).",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/seven-days-to-die:latest",
       "path": "manifests/game-servers/seven-days-to-die.adkapp",
-      "ports": [
-        "26900/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "5b9929cad800054c3bc667c4d4954b0ce62a4c1ee83f11d95395ca8b84520a40"
+      "tags": [
+        "game",
+        "steamcmd",
+        "7dtd",
+        "survival"
+      ]
     },
     {
       "id": "ark-sa-dedicated",
@@ -268,17 +322,18 @@
       "version": "1.0",
       "category": "Game Server",
       "icon": "🦖",
-      "description": "ARK: Survival Ascended Unreal Engine 5 dedicated server powered by SteamCMD (AppID 2430930).",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/ark-sa-dedicated:latest",
       "path": "manifests/game-servers/ark-sa-dedicated.adkapp",
-      "ports": [
-        "7777/udp",
-        "27020/tcp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "bcc7864db62af9d0e9ec1a14b1cf2194c3d0bcd44a1ad4f28269ca2725c3c547"
+      "tags": [
+        "game",
+        "steamcmd",
+        "ark",
+        "dinosaurs"
+      ]
     },
     {
       "id": "ark-se-dedicated",
@@ -287,18 +342,20 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🦕",
-      "description": "Classic ARK: Survival Evolved dedicated server via auto-bootstrapped SteamCMD (AppID 376030) with map selection, RCON, cluster ID, and Valve A2S query.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/ark-se-dedicated:latest",
       "path": "manifests/game-servers/ark-se-dedicated.adkapp",
-      "ports": [
-        "7777/udp",
-        "27015/udp",
-        "27020/tcp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "9675eb095410e2cc4eac4fd32d2f2ae01666e4322cd8331e55f8053ee8a0ce92"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "ark",
+        "survival",
+        "rcon"
+      ]
     },
     {
       "id": "abiotic-factor-dedicated",
@@ -307,17 +364,20 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🧪",
-      "description": "Co-op sci-fi survival crafting server for Abiotic Factor via SteamCMD (AppID 2857200) with custom world saves, password protection, and sandbox settings.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/abiotic-factor-dedicated:latest",
       "path": "manifests/game-servers/abiotic-factor-dedicated.adkapp",
-      "ports": [
-        "7777/udp",
-        "27015/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "f7ca04cb4b7842782d7cb22d6e6119df205ca61186241bcd6d2ccc919c732c17"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "abiotic-factor",
+        "coop",
+        "survival"
+      ]
     },
     {
       "id": "arma3-dedicated",
@@ -326,17 +386,20 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🚁",
-      "description": "64-bit Arma 3 military sandbox server via SteamCMD (AppID 233780) with profile persistence, BattlEye, mod & serverMod flags, and Headless Client readiness.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/arma3-dedicated:latest",
       "path": "manifests/game-servers/arma3-dedicated.adkapp",
-      "ports": [
-        "2302/udp",
-        "2303/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "af8e955806e22c62cb9f9fc6837d324e076a80a5d220d8b0c943948dff5dd3dc"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "arma3",
+        "milsim",
+        "mods"
+      ]
     },
     {
       "id": "arma-reforger-dedicated",
@@ -345,17 +408,20 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "📡",
-      "description": "Next-gen Enfusion Engine Arma Reforger cross-play dedicated server via SteamCMD (AppID 1874900) supporting PC, Xbox & PlayStation Workshop mods.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/arma-reforger-dedicated:latest",
       "path": "manifests/game-servers/arma-reforger-dedicated.adkapp",
-      "ports": [
-        "2001/udp",
-        "17777/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "d0c7596e14512d9629e8206d25bb5505b9a91f242826159985c22496de28544c"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "arma-reforger",
+        "milsim",
+        "crossplay"
+      ]
     },
     {
       "id": "assetto-corsa-dedicated",
@@ -364,17 +430,20 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🏎️",
-      "description": "High-precision sim racing dedicated server for Assetto Corsa via SteamCMD (AppID 302550) with UDP/TCP racing ports, HTTP lobby port, and mod track support.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/assetto-corsa-dedicated:latest",
       "path": "manifests/game-servers/assetto-corsa-dedicated.adkapp",
-      "ports": [
-        "9600/both",
-        "8081/tcp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "9e2ddd3891cd82d538a6c3af985f1bf5c98bce95d43d99109164fe13ea0d276f"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "assetto-corsa",
+        "racing",
+        "sim"
+      ]
     },
     {
       "id": "astroneer-dedicated",
@@ -383,16 +452,19 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🪐",
-      "description": "Interplanetary sandbox co-op dedicated server for Astroneer via SteamCMD (AppID 728470) with persistent saves and custom UDP port.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/astroneer-dedicated:latest",
       "path": "manifests/game-servers/astroneer-dedicated.adkapp",
-      "ports": [
-        "8777/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "a94a29013f1cc273c91360d9ed4fa7481b982b8783711fca26c80d5f071af5fa"
+      "tags": [
+        "game",
+        "steamcmd",
+        "astroneer",
+        "coop",
+        "sandbox"
+      ]
     },
     {
       "id": "avorion-dedicated",
@@ -401,17 +473,19 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🌌",
-      "description": "Procedural co-op space sandbox & ship-building server for Avorion via SteamCMD (AppID 565060) with multi-threaded galaxy simulation.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/avorion-dedicated:latest",
       "path": "manifests/game-servers/avorion-dedicated.adkapp",
-      "ports": [
-        "27000/both",
-        "27020/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "a0e67ef4f36170602c4946d9c1cc9fa0b6d35ece11b577552588bd3ce33657e9"
+      "tags": [
+        "game",
+        "steamcmd",
+        "avorion",
+        "space",
+        "sandbox"
+      ]
     },
     {
       "id": "barotrauma-dedicated",
@@ -420,17 +494,19 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🌊",
-      "description": "2D co-op submarine horror & survival server for Barotrauma via SteamCMD (AppID 1026340) with native Windows + Linux binaries and Steam A2S query.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/barotrauma-dedicated:latest",
       "path": "manifests/game-servers/barotrauma-dedicated.adkapp",
-      "ports": [
-        "27015/udp",
-        "27016/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "aa731d6fa24d445b653c876c745281ad9c8a0783564e5b36f781df30e41e9bfc"
+      "tags": [
+        "game",
+        "steamcmd",
+        "barotrauma",
+        "coop",
+        "survival"
+      ]
     },
     {
       "id": "beammp-server",
@@ -439,14 +515,20 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🚗",
-      "description": "Official BeamMP multiplayer server for BeamNG.drive fetched directly from GitHub Releases with AuthKey config, custom maps/mods folder, and native Windows + Linux binaries.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/beammp-server:latest",
       "path": "manifests/game-servers/beammp-server.adkapp",
-      "ports": [
-        "30814/both"
-      ],
-      "requiredRuntimes": [],
-      "sha256": "4302c4243bcfe74649219d6e99290ccd79e448462569e275229e71972ef89b6a"
+      "tags": [
+        "popular",
+        "game",
+        "beammp",
+        "beamng",
+        "racing",
+        "mods"
+      ]
     },
     {
       "id": "conan-exiles-dedicated",
@@ -455,18 +537,20 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🗡️",
-      "description": "Conan Exiles open-world survival server powered by SteamCMD (AppID 443030) with Exiled Lands / Isle of Siptah map support and RCON.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/conan-exiles-dedicated:latest",
       "path": "manifests/game-servers/conan-exiles-dedicated.adkapp",
-      "ports": [
-        "7777/udp",
-        "27015/udp",
-        "25575/tcp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "3527b2a507f4747b169302399d1f481cfbecc299b7d0cbf6db7c3b6b4266fa55"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "conan",
+        "survival",
+        "rcon"
+      ]
     },
     {
       "id": "core-keeper-dedicated",
@@ -475,16 +559,20 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "💎",
-      "description": "Cross-platform Core Keeper underground sandbox dedicated server via SteamCMD (AppID 1963720) with world slot, seed, and Game ID support.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/core-keeper-dedicated:latest",
       "path": "manifests/game-servers/core-keeper-dedicated.adkapp",
-      "ports": [
-        "27015/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "80a983613d4de028b9abc3e956033c670064ee3e2affe5836c902b5377e44376"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "core-keeper",
+        "coop",
+        "sandbox"
+      ]
     },
     {
       "id": "cs2-dedicated",
@@ -493,16 +581,19 @@
       "version": "1.0",
       "category": "Game Server",
       "icon": "🎯",
-      "description": "Counter-Strike 2 dedicated competitive/casual server via SteamCMD (AppID 730) with map selection, GSLT token, and RCON.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/cs2-dedicated:latest",
       "path": "manifests/game-servers/cs2-dedicated.adkapp",
-      "ports": [
-        "27015/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "ecc8b6fee804dc17d23beb32c1726012740040ca11b31d69b7c97e0dc3e8c98c"
+      "tags": [
+        "game",
+        "steamcmd",
+        "cs2",
+        "fps",
+        "rcon"
+      ]
     },
     {
       "id": "css-dedicated",
@@ -511,16 +602,20 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🔫",
-      "description": "64-bit Counter-Strike: Source dedicated server via SteamCMD (AppID 232330) with classic maps, tickrate tuning, Source RCON, and A2S query.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/css-dedicated:latest",
       "path": "manifests/game-servers/css-dedicated.adkapp",
-      "ports": [
-        "27015/both"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "0c5fd3a20455dc6c6e3a083ca4f31e84eb7cbd2b9bebb10dbe2ec3498ed141b6"
+      "tags": [
+        "game",
+        "steamcmd",
+        "css",
+        "fps",
+        "source",
+        "rcon"
+      ]
     },
     {
       "id": "dayz-dedicated",
@@ -529,18 +624,20 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🎒",
-      "description": "Official DayZ hardcore survival server via SteamCMD (AppID 223350) with Chernarus/Livonia config, profile persistence, and Steam Workshop mod flags.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/dayz-dedicated:latest",
       "path": "manifests/game-servers/dayz-dedicated.adkapp",
-      "ports": [
-        "2302/udp",
-        "27016/udp",
-        "2306/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "8a2dc762fbf56e12d3db3e5d46261e899eafda5cca68915463eaa26ae7f09237"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "dayz",
+        "survival",
+        "mods"
+      ]
     },
     {
       "id": "dont-starve-together",
@@ -549,16 +646,19 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🕯️",
-      "description": "Don't Starve Together co-op wilderness survival dedicated server via SteamCMD (AppID 343050) with cluster/shard directory layout and Klei token auth.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/dont-starve-together:latest",
       "path": "manifests/game-servers/dont-starve-together.adkapp",
-      "ports": [
-        "10999/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "3452e00b2ed86849bdedc60ab711ce2376c5e23f5a11050ed2f0eaf55b6d5ae7"
+      "tags": [
+        "game",
+        "steamcmd",
+        "dst",
+        "coop",
+        "survival"
+      ]
     },
     {
       "id": "eco-dedicated",
@@ -567,17 +667,19 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🌍",
-      "description": "Civilization & ecosystem simulation server for Eco via SteamCMD (AppID 739590) with native Windows + Linux binaries and built-in Web UI.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/eco-dedicated:latest",
       "path": "manifests/game-servers/eco-dedicated.adkapp",
-      "ports": [
-        "3000/udp",
-        "3001/tcp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "c2eeb335d0a46f393f91ada5ac119561106b58618e3005aa7fc0b33c15fae9bb"
+      "tags": [
+        "game",
+        "steamcmd",
+        "eco",
+        "simulation",
+        "coop"
+      ]
     },
     {
       "id": "enshrouded-dedicated",
@@ -586,16 +688,18 @@
       "version": "1.0",
       "category": "Game Server",
       "icon": "🔥",
-      "description": "Enshrouded co-op action RPG server via SteamCMD (AppID 2278520) with auto-patched enshrouded_server.json config.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/enshrouded-dedicated:latest",
       "path": "manifests/game-servers/enshrouded-dedicated.adkapp",
-      "ports": [
-        "15636/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "015ee2436996b21220c34ca88dbe8d448cad18e61190732e9db861147fcb04e8"
+      "tags": [
+        "game",
+        "steamcmd",
+        "enshrouded",
+        "rpg"
+      ]
     },
     {
       "id": "factorio-server",
@@ -604,17 +708,18 @@
       "version": "2.0",
       "category": "Game Server",
       "icon": "⚙️",
-      "description": "High-UPS Factorio 2.0 dedicated headless server via Docker with automatic save persistence and RCON console.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "factoriotools/factorio:stable",
       "path": "manifests/game-servers/factorio-server.adkapp",
-      "ports": [
-        "34197/udp",
-        "27015/tcp"
-      ],
-      "requiredRuntimes": [
-        "docker"
-      ],
-      "sha256": "d87ac58038ee2d55a382b61d652c6158ba6599acbe40447fd89a13b77f1d5993"
+      "tags": [
+        "game",
+        "factorio",
+        "docker",
+        "rcon"
+      ]
     },
     {
       "id": "fivem-txadmin",
@@ -623,17 +728,21 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🚓",
-      "description": "Grand Theft Auto V roleplay server powered by Cfx.re FXServer & txAdmin Web Panel via Docker with persistent server-data volume and license key support.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "spritsail/fivem:latest",
       "path": "manifests/game-servers/fivem-txadmin.adkapp",
-      "ports": [
-        "30120/both",
-        "40120/tcp"
-      ],
-      "requiredRuntimes": [
-        "docker"
-      ],
-      "sha256": "a7e8cbcd9daa6e64854eedc8b90ca495a5b132aacadbae411241a159c856b835"
+      "tags": [
+        "popular",
+        "game",
+        "fivem",
+        "gta",
+        "rp",
+        "docker",
+        "txadmin"
+      ]
     },
     {
       "id": "garrys-mod-dedicated",
@@ -642,16 +751,21 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🔧",
-      "description": "Classic Source Engine Garry's Mod dedicated server via SteamCMD (AppID 4020) with Gamemode picker, Steam Workshop collection ID, FastDL, and Source RCON.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/garrys-mod-dedicated:latest",
       "path": "manifests/game-servers/garrys-mod-dedicated.adkapp",
-      "ports": [
-        "27015/both"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "1d1cc8dec6cf26d2d6fe6a65de1a3fae2257d763600415fd11123b11ad5e7142"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "gmod",
+        "source",
+        "rcon",
+        "workshop"
+      ]
     },
     {
       "id": "icarus-dedicated",
@@ -660,17 +774,19 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "☄️",
-      "description": "Session & Open-World PvE survival dedicated server for Icarus via SteamCMD (AppID 2089300) with UDP game/query ports and persistent prospects.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/icarus-dedicated:latest",
       "path": "manifests/game-servers/icarus-dedicated.adkapp",
-      "ports": [
-        "17777/udp",
-        "27015/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "cfe0acb9160a3b94850fe790cb74707888fa60adb86d08d9651828b09d150ecd"
+      "tags": [
+        "game",
+        "steamcmd",
+        "icarus",
+        "survival",
+        "coop"
+      ]
     },
     {
       "id": "insurgency-sandstorm",
@@ -679,18 +795,20 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🎖️",
-      "description": "Tactical co-op & PvP Insurgency: Sandstorm dedicated server via SteamCMD (AppID 581330) with Scenario selector, GSLT, mod.io support, and RCON.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/insurgency-sandstorm:latest",
       "path": "manifests/game-servers/insurgency-sandstorm.adkapp",
-      "ports": [
-        "27102/udp",
-        "27131/udp",
-        "27015/tcp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "071dacc006714bd2ab9bfa654104f405fff70414f81cf94482c0c8a80a5f57ff"
+      "tags": [
+        "game",
+        "steamcmd",
+        "insurgency",
+        "tactical",
+        "fps",
+        "rcon"
+      ]
     },
     {
       "id": "killing-floor-2",
@@ -699,18 +817,19 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🩸",
-      "description": "Co-op wave survival Killing Floor 2 server via SteamCMD (AppID 232130) with difficulty/length selectors, built-in WebAdmin panel, and A2S query.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/killing-floor-2:latest",
       "path": "manifests/game-servers/killing-floor-2.adkapp",
-      "ports": [
-        "7777/udp",
-        "27015/udp",
-        "8080/tcp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "cf427907612e090740d5c49cfe96063a11315d1aa62962e1aece407c8000d5f1"
+      "tags": [
+        "game",
+        "steamcmd",
+        "kf2",
+        "coop",
+        "fps"
+      ]
     },
     {
       "id": "l4d2-dedicated",
@@ -719,16 +838,21 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🧟‍♂️",
-      "description": "Co-op & Versus Left 4 Dead 2 Source dedicated server via SteamCMD (AppID 222860) with campaign map selection, Source RCON, and A2S live query.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/l4d2-dedicated:latest",
       "path": "manifests/game-servers/l4d2-dedicated.adkapp",
-      "ports": [
-        "27015/both"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "8c8f28cc58b13fb8e2d6e1be074a1885a9d42365828e6dabe6f8cc0b90827515"
+      "tags": [
+        "game",
+        "steamcmd",
+        "l4d2",
+        "coop",
+        "fps",
+        "source",
+        "rcon"
+      ]
     },
     {
       "id": "necesse-dedicated",
@@ -737,16 +861,19 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🏝️",
-      "description": "Top-down open-world survival & settlement building server for Necesse via SteamCMD (AppID 1169370) with bundled JRE and world management.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/necesse-dedicated:latest",
       "path": "manifests/game-servers/necesse-dedicated.adkapp",
-      "ports": [
-        "14159/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "5f2c67698e3a0aa7156b94a0d0ad31641ad4f05fb067ccec8461e6af776e4e11"
+      "tags": [
+        "game",
+        "steamcmd",
+        "necesse",
+        "coop",
+        "sandbox"
+      ]
     },
     {
       "id": "openttd-dedicated",
@@ -755,16 +882,19 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🚂",
-      "description": "Classic multiplayer transport empire simulation server for OpenTTD via official Docker image with persistent savegames & NewGRF support.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "ghcr.io/openttd/openttd:latest",
       "path": "manifests/game-servers/openttd-dedicated.adkapp",
-      "ports": [
-        "3979/both"
-      ],
-      "requiredRuntimes": [
+      "tags": [
+        "game",
+        "openttd",
+        "strategy",
+        "simulation",
         "docker"
-      ],
-      "sha256": "43f1fa226839490831f8ad6eb0ea8536d7717dd49832c59af9020aa76d09abc6"
+      ]
     },
     {
       "id": "palworld-dedicated",
@@ -773,17 +903,19 @@
       "version": "1.0",
       "category": "Game Server",
       "icon": "🐾",
-      "description": "1-click Palworld server powered by AppDeck's auto-bootstrapped SteamCMD (AppID 2394010) with UDP game port, RCON admin, and automated backups.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/palworld-dedicated:latest",
       "path": "manifests/game-servers/palworld-dedicated.adkapp",
-      "ports": [
-        "8211/udp",
-        "25575/tcp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "31121981384814b82c9eb5f57acb6fc3bfc280e4151649a8ff12a933f5f222cb"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "palworld",
+        "rcon"
+      ]
     },
     {
       "id": "project-zomboid",
@@ -792,17 +924,18 @@
       "version": "41",
       "category": "Game Server",
       "icon": "🧟",
-      "description": "Project Zomboid zombie survival server via SteamCMD (AppID 380870) with persistent saves, graceful 'quit', and RCON.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/project-zomboid:latest",
       "path": "manifests/game-servers/project-zomboid.adkapp",
-      "ports": [
-        "16261/udp",
-        "16262/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "d50eb0ce24935ac02dc9c424ebc2e90c48c8ad97d91480d655030c7e54ebfae3"
+      "tags": [
+        "game",
+        "steamcmd",
+        "zomboid",
+        "survival"
+      ]
     },
     {
       "id": "rust-dedicated",
@@ -811,17 +944,19 @@
       "version": "1.0",
       "category": "Game Server",
       "icon": "☢️",
-      "description": "Rust dedicated survival server via SteamCMD (AppID 258550) with customizable world seed, map size, wipe settings, and RCON.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/rust-dedicated:latest",
       "path": "manifests/game-servers/rust-dedicated.adkapp",
-      "ports": [
-        "28015/udp",
-        "28016/tcp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "c92a18ced49538567a75da39f5681fdc593ae811a4aed9a22ff59d3330ecf9c3"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "rust",
+        "rcon"
+      ]
     },
     {
       "id": "scum-dedicated",
@@ -830,17 +965,18 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🏝️",
-      "description": "Hardcore open-world survival server for SCUM via official SteamCMD (AppID 3792580) with BattleMetrics/A2S query and persistent saves.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/scum-dedicated:latest",
       "path": "manifests/game-servers/scum-dedicated.adkapp",
-      "ports": [
-        "7777/udp",
-        "7779/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "6f28041337d535a1856a40152ad779f97667ab366eb9b2c79fbc6e9cb088fad0"
+      "tags": [
+        "game",
+        "steamcmd",
+        "scum",
+        "survival"
+      ]
     },
     {
       "id": "satisfactory-dedicated",
@@ -849,16 +985,18 @@
       "version": "1.0",
       "category": "Game Server",
       "icon": "🏭",
-      "description": "1-click Satisfactory 1.0 factory server via SteamCMD (AppID 1690800) supporting multiplayer co-op on port 7777.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/satisfactory-dedicated:latest",
       "path": "manifests/game-servers/satisfactory-dedicated.adkapp",
-      "ports": [
-        "7777/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "3a3cb273676ef697e15fa56fb6c04e71d86295ee9f2e125cbae5f21fd5a5408e"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "satisfactory"
+      ]
     },
     {
       "id": "sons-of-the-forest",
@@ -867,18 +1005,20 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🌲",
-      "description": "Co-op horror survival server for Sons of the Forest via SteamCMD (AppID 2465200) with dedicated user-data folder and UDP game/query/blob ports.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/sons-of-the-forest:latest",
       "path": "manifests/game-servers/sons-of-the-forest.adkapp",
-      "ports": [
-        "8766/udp",
-        "27016/udp",
-        "9700/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "8e5b4af11303bfa4050d04e0065a8d9b3af826fb78f26bccc6f4f3b9fe4dd870"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "sotf",
+        "survival",
+        "coop"
+      ]
     },
     {
       "id": "soulmask-dedicated",
@@ -887,18 +1027,20 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🎭",
-      "description": "Tribal open-world survival dedicated server for Soulmask via official SteamCMD (AppID 3017310 Win / 3017300 Linux) with PvE/PvP modes and RCON.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/soulmask-dedicated:latest",
       "path": "manifests/game-servers/soulmask-dedicated.adkapp",
-      "ports": [
-        "8777/udp",
-        "27015/udp",
-        "18888/tcp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "7eb615bfbce47d7ca711e57796999bc0f384119b233af2d65e4cdd1606a242b2"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "soulmask",
+        "survival",
+        "rcon"
+      ]
     },
     {
       "id": "space-engineers-dedicated",
@@ -907,16 +1049,19 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🚀",
-      "description": "Voxel engineering & space survival server for Space Engineers via SteamCMD (AppID 298740) with console headless mode and persistent world path.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/space-engineers-dedicated:latest",
       "path": "manifests/game-servers/space-engineers-dedicated.adkapp",
-      "ports": [
-        "27016/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "2a8eacc068c0e2d8e21185ab6426de18c3578ca71bd72a565a72626937a2820a"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "space-engineers",
+        "sandbox"
+      ]
     },
     {
       "id": "squad-dedicated",
@@ -925,18 +1070,21 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🪖",
-      "description": "Large-scale 100-player tactical FPS Squad dedicated server via SteamCMD (AppID 403240) with RCON admin and high-tickrate multi-core tuning.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/squad-dedicated:latest",
       "path": "manifests/game-servers/squad-dedicated.adkapp",
-      "ports": [
-        "7787/udp",
-        "27165/udp",
-        "21114/tcp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "ae439ebdff15b6c57eea653b46b9888a4ffcbec7472a07bb914ff985858f6e86"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "squad",
+        "tactical",
+        "fps",
+        "rcon"
+      ]
     },
     {
       "id": "stationeers-dedicated",
@@ -945,17 +1093,19 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🛰️",
-      "description": "Deep engineering & atmospheric survival server for Stationeers via SteamCMD (AppID 600760) supporting Moon, Mars, Europa, Vulcan, and Venus worlds.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/stationeers-dedicated:latest",
       "path": "manifests/game-servers/stationeers-dedicated.adkapp",
-      "ports": [
-        "27016/udp",
-        "27015/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "c6c3e7dabb25dbc903c0ad76b83ffc65ca68035a9351d3491ff45ae80f411309"
+      "tags": [
+        "game",
+        "steamcmd",
+        "stationeers",
+        "simulation",
+        "survival"
+      ]
     },
     {
       "id": "tf2-dedicated",
@@ -964,16 +1114,21 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🎩",
-      "description": "64-bit Team Fortress 2 Source dedicated server via SteamCMD (AppID 232250) with map rotation, GSLT auth, Source RCON, and Valve A2S query.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/tf2-dedicated:latest",
       "path": "manifests/game-servers/tf2-dedicated.adkapp",
-      "ports": [
-        "27015/both"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "2792a9fc865014af670d5f5b208e65cf185f6f7a49f5e38d3e4164b7815c2bc4"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "tf2",
+        "fps",
+        "source",
+        "rcon"
+      ]
     },
     {
       "id": "terraria-server",
@@ -982,16 +1137,18 @@
       "version": "1.4",
       "category": "Game Server",
       "icon": "🌳",
-      "description": "Terraria multiplayer server with TShock plugin support via Docker — persistent worlds, easy admin console, and instant start.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "ryshe/terraria:latest",
       "path": "manifests/game-servers/terraria-server.adkapp",
-      "ports": [
-        "7777/tcp"
-      ],
-      "requiredRuntimes": [
+      "tags": [
+        "game",
+        "terraria",
+        "tshock",
         "docker"
-      ],
-      "sha256": "c15159703a57960a8ee23cc94d77def32b814530fad16f211b933b6095f32457"
+      ]
     },
     {
       "id": "the-forest-dedicated",
@@ -1000,18 +1157,19 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🪓",
-      "description": "Classic co-op survival horror server for The Forest via SteamCMD (AppID 556450) with difficulty, slot persistence, and Steam A2S ports.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/the-forest-dedicated:latest",
       "path": "manifests/game-servers/the-forest-dedicated.adkapp",
-      "ports": [
-        "27015/udp",
-        "27016/udp",
-        "8766/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "ea3e8b5ef765f7af6cffc176381eb686981dd858efa1d40cd8aa45759d8e5f7d"
+      "tags": [
+        "game",
+        "steamcmd",
+        "the-forest",
+        "survival",
+        "coop"
+      ]
     },
     {
       "id": "unturned-dedicated",
@@ -1020,17 +1178,18 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🟩",
-      "description": "Free-to-play survival sandbox Unturned dedicated server via SteamCMD (AppID 1110390) with map, RocketMod/OpenMod readiness, and automatic updates.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/unturned-dedicated:latest",
       "path": "manifests/game-servers/unturned-dedicated.adkapp",
-      "ports": [
-        "27015/udp",
-        "27016/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "ac8f6181feb354d6943c86a1194bf6d88f14f99a4268aec80b9fafd6c134c91c"
+      "tags": [
+        "game",
+        "steamcmd",
+        "unturned",
+        "survival"
+      ]
     },
     {
       "id": "v-rising-dedicated",
@@ -1039,17 +1198,19 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🧛",
-      "description": "Official V Rising vampire survival server via SteamCMD (AppID 1829350) with custom world saves, clan settings, and UDP game + query ports.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/v-rising-dedicated:latest",
       "path": "manifests/game-servers/v-rising-dedicated.adkapp",
-      "ports": [
-        "9876/udp",
-        "9877/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "9bd679f437282a412dadf4b3e3711801a3546499fcd868fdcf9f6d04f17e3a51"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "vrising",
+        "survival"
+      ]
     },
     {
       "id": "valheim-dedicated",
@@ -1058,16 +1219,18 @@
       "version": "1.0",
       "category": "Game Server",
       "icon": "⚔️",
-      "description": "Turnkey Valheim server with built-in SteamCMD (AppID 896660), world naming, password protection, and crossplay toggle.",
       "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/valheim-dedicated:latest",
       "path": "manifests/game-servers/valheim-dedicated.adkapp",
-      "ports": [
-        "2456/udp"
-      ],
-      "requiredRuntimes": [
-        "steamcmd"
-      ],
-      "sha256": "f19dc920234fabcece21f5163cc21e337606055620236d2f893f7b2000e362e1"
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "valheim"
+      ]
     },
     {
       "id": "vintage-story-server",
@@ -1076,16 +1239,20 @@
       "version": "1.0.0",
       "category": "Game Server",
       "icon": "🏺",
-      "description": "Wilderness survival voxel sandbox dedicated server for Vintage Story via Docker with persistent world/mods data volume and custom TCP/UDP port.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "anegostudios/vintagestory-server:latest",
       "path": "manifests/game-servers/vintage-story-server.adkapp",
-      "ports": [
-        "42420/both"
-      ],
-      "requiredRuntimes": [
+      "tags": [
+        "popular",
+        "game",
+        "vintage-story",
+        "survival",
+        "sandbox",
         "docker"
-      ],
-      "sha256": "c3abe03280f37d697bb2dfd128c2bd9c8cda9c9c56166aa40b8c6ad5f970b017"
+      ]
     },
     {
       "id": "filebrowser-web",
@@ -1094,16 +1261,18 @@
       "version": "2.0",
       "category": "Self-Hosted",
       "icon": "📁",
-      "description": "Sleek web-based file explorer & shareable link cloud drive for any folder on your server.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "filebrowser/filebrowser:latest",
       "path": "manifests/self-hosted/filebrowser-web.adkapp",
-      "ports": [
-        "8082/tcp"
-      ],
-      "requiredRuntimes": [
+      "tags": [
+        "files",
+        "cloud",
+        "storage",
         "docker"
-      ],
-      "sha256": "b86dc411594a6f30cd2547c48a9989d61132090cc8a4e6b649ae46ada473d09e"
+      ]
     },
     {
       "id": "gitea-server",
@@ -1112,17 +1281,18 @@
       "version": "1.22",
       "category": "Self-Hosted",
       "icon": "🍵",
-      "description": "Fast, lightweight self-hosted GitHub alternative with repositories, pull requests, Actions CI, and container registry.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "gitea/gitea:latest",
       "path": "manifests/self-hosted/gitea-server.adkapp",
-      "ports": [
-        "3002/tcp",
-        "2222/tcp"
-      ],
-      "requiredRuntimes": [
+      "tags": [
+        "git",
+        "devops",
+        "gitea",
         "docker"
-      ],
-      "sha256": "f4dac00bcbdcfdacc5ad251efe1278df1e3d57c3e10dd1318ba385af5561de03"
+      ]
     },
     {
       "id": "jellyfin-media",
@@ -1131,16 +1301,19 @@
       "version": "10.10",
       "category": "Self-Hosted",
       "icon": "🎬",
-      "description": "100% free, open-source Netflix-style media server for movies, TV shows, and music with web, TV, and mobile clients.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "jellyfin/jellyfin:latest",
       "path": "manifests/self-hosted/jellyfin-media.adkapp",
-      "ports": [
-        "8096/tcp"
-      ],
-      "requiredRuntimes": [
+      "tags": [
+        "popular",
+        "media",
+        "jellyfin",
+        "streaming",
         "docker"
-      ],
-      "sha256": "be9c98230e6c991d7575dbafc42c8cee34540df15a6799870a306ea3a3f51015"
+      ]
     },
     {
       "id": "nginx-static-site",
@@ -1149,16 +1322,18 @@
       "version": "1.27",
       "category": "Self-Hosted",
       "icon": "🌐",
-      "description": "Host any HTML/CSS/JS website straight out of this instance's html/ folder — edit files directly in AppDeck's File Manager.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "nginx:alpine",
       "path": "manifests/self-hosted/nginx-static-site.adkapp",
-      "ports": [
-        "8085/tcp"
-      ],
-      "requiredRuntimes": [
+      "tags": [
+        "web",
+        "nginx",
+        "website",
         "docker"
-      ],
-      "sha256": "19ff471777c17d1c9b0db513308a3bc57d2945fc554b3501a46ccc1e10b16b49"
+      ]
     },
     {
       "id": "uptime-kuma",
@@ -1167,16 +1342,18 @@
       "version": "1.23",
       "category": "Self-Hosted",
       "icon": "📈",
-      "description": "Clean self-hosted status page & uptime monitor for HTTP, TCP, DNS, Ping, and game servers with Discord/Webhook alerts.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "louislam/uptime-kuma:1",
       "path": "manifests/self-hosted/uptime-kuma.adkapp",
-      "ports": [
-        "3001/tcp"
-      ],
-      "requiredRuntimes": [
+      "tags": [
+        "popular",
+        "monitoring",
+        "status",
         "docker"
-      ],
-      "sha256": "83aae6389b48b7062778875dbd4314a94b797a8f4567be11feb0dd3782228b10"
+      ]
     },
     {
       "id": "n8n-automation",
@@ -1185,16 +1362,18 @@
       "version": "1.0",
       "category": "Self-Hosted",
       "icon": "🔗",
-      "description": "Visual node-based workflow automation engine for connecting APIs, AI models, Discord, webhooks, and cron jobs.",
       "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "n8nio/n8n:latest",
       "path": "manifests/self-hosted/n8n-automation.adkapp",
-      "ports": [
-        "5678/tcp"
-      ],
-      "requiredRuntimes": [
+      "tags": [
+        "automation",
+        "workflows",
+        "n8n",
         "docker"
-      ],
-      "sha256": "43a4441bebb86833d2dfe96cb7b405016a98a05eae941899ea5d44614400e6f9"
+      ]
     },
     {
       "id": "kvm-qemu-vm",
@@ -1203,16 +1382,18 @@
       "version": "1.0",
       "category": "Virtual Machine",
       "icon": "🖥️",
-      "description": "Supervise Linux KVM or QEMU virtual machines with configurable vCPUs, RAM, QCOW2 disks, VNC display, and QEMU monitor console.",
       "runtime": "NativeProcess",
+      "dockerSupported": false,
+      "hasDockerfile": false,
+      "portainerReady": false,
+      "dockerImage": null,
       "path": "manifests/infrastructure/kvm-qemu-vm.adkapp",
-      "ports": [
-        "5901/tcp"
-      ],
-      "requiredRuntimes": [
-        "qemu-kvm"
-      ],
-      "sha256": "d21d76eb67b254cd3e76c1a89cb64610c1a1308de12938601327365392b623f4"
+      "tags": [
+        "kvm",
+        "qemu",
+        "vm",
+        "virtualization"
+      ]
     }
   ]
 }

@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Application",
-    "icon": "\uD83D\uDEE0️",
+    "icon": "🛠️",
     "description": "Supervise literally any Windows .exe, Linux ELF binary, PowerShell, or Bash script with full live console, schedules, and backups.",
     "tags": [
       "custom",
@@ -45,6 +45,18 @@
     "environment": {},
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/generic-application:latest",
+    "dockerfile": "FROM debian:bookworm-slim\nRUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/* \\\n && useradd -m -u 1000 appdeck && mkdir -p /app && chown -R appdeck:appdeck /app\nWORKDIR /app\nUSER appdeck\nENTRYPOINT [\"/bin/bash\", \"-lc\", \"${START_CMD:-exec sleep infinity}\"]\n",
+    "volumes": [
+      "./data:/app"
+    ],
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "Minimal non-root Debian Bookworm JIT container — only built if Docker mode is selected."
   },
   "network": {
     "ports": [],

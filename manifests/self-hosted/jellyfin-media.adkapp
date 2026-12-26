@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Self-Hosted",
-    "icon": "\uD83C\uDFAC",
+    "icon": "🎬",
     "description": "100% free, open-source Netflix-style media server for movies, TV shows, and music with web, TV, and mobile clients.",
     "tags": [
       "popular",
@@ -50,6 +50,25 @@
     "restartPolicy": "Always",
     "stopTimeoutSeconds": 15
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "jellyfin/jellyfin:latest",
+    "imageOptions": [
+      "jellyfin/jellyfin:latest",
+      "jellyfin/jellyfin:10.10"
+    ],
+    "volumes": [
+      "./data/config:/config",
+      "./data/cache:/cache",
+      "{{var.MEDIA_PATH}}:/media:ro"
+    ],
+    "environment": {
+      "TZ": "UTC"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
   "network": {
     "ports": [
       {
@@ -58,7 +77,8 @@
         "protocol": "tcp",
         "isWebUi": true,
         "webPath": "/",
-        "description": "Jellyfin Web Player"
+        "description": "Jellyfin Web Player",
+        "internalPort": 8096
       }
     ],
     "reverseProxyRecommended": true,

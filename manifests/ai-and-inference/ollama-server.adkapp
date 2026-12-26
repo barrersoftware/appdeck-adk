@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "AI & Inference",
-    "icon": "\uD83E\uDDE0",
+    "icon": "🧠",
     "description": "Dedicated Ollama local LLM host with isolated model storage directory, custom port, and GPU device pinning.",
     "tags": [
       "popular",
@@ -50,6 +50,25 @@
     },
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "ollama/ollama:latest",
+    "imageOptions": [
+      "ollama/ollama:latest",
+      "ollama/ollama:rocm"
+    ],
+    "volumes": [
+      "./data:/root/.ollama"
+    ],
+    "environment": {
+      "OLLAMA_HOST": "0.0.0.0:11434"
+    },
+    "networkMode": "bridge",
+    "gpuPassthrough": true,
+    "portainerReady": true,
+    "notes": "Runs natively on host or inside official ollama/ollama container with optional NVIDIA GPU passthrough."
   },
   "network": {
     "ports": [

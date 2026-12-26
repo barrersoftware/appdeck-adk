@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Game Server",
-    "icon": "\uD83E\uDDDF",
+    "icon": "🧟",
     "description": "Project Zomboid zombie survival server via SteamCMD (AppID 380870) with persistent saves, graceful 'quit', and RCON.",
     "tags": [
       "game",
@@ -48,6 +48,22 @@
     "restartPolicy": "OnFailure",
     "gracefulStopCommand": "quit",
     "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/project-zomboid:latest",
+    "dockerfile": "FROM debian:bookworm-slim\nENV DEBIAN_FRONTEND=noninteractive\nRUN dpkg --add-architecture i386 \\\n && apt-get update && apt-get install -y --no-install-recommends \\\n    ca-certificates curl tar lib32gcc-s1 lib32stdc++6 libc6:i386 libsdl2-2.0-0 procps \\\n && rm -rf /var/lib/apt/lists/* \\\n && useradd -m -u 1000 appdeck \\\n && mkdir -p /opt/steamcmd /data && chown -R appdeck:appdeck /opt/steamcmd /data\nUSER appdeck\nRUN curl -fsSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz \\\n | tar -xz -C /opt/steamcmd\nWORKDIR /data\nENV STEAM_APP_ID=380870\nENTRYPOINT [\"/bin/bash\", \"-lc\", \"/opt/steamcmd/steamcmd.sh +force_install_dir /data/380870 +login anonymous +app_update 380870 validate +quit && exec /data/380870/start-server.sh ${SERVER_ARGS:-}\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "TZ": "UTC",
+      "SERVER_ARGS": "-servername {{var.SERVER_NAME}} -adminpassword {{var.ADMIN_PASS}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "JIT Linux SteamCMD Dockerfile (AppID 380870) — built locally on-demand ONLY when Docker mode is selected (zero pre-hosted images)."
   },
   "network": {
     "ports": [

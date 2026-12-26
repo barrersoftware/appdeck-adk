@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Container",
-    "icon": "\uD83D\uDC33",
+    "icon": "🐳",
     "description": "Run any Docker Hub or GHCR image with attached live logs, port mapping, persistent /data volume, and optional GPU flags.",
     "tags": [
       "docker",
@@ -46,6 +46,20 @@
     "environment": {},
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "{{var.IMAGE}}",
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "TZ": "UTC"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "Generic OCI container template — replace IMAGE & CONTAINER_PORT to deploy any Docker Hub or GHCR image."
   },
   "network": {
     "ports": [

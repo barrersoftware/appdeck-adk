@@ -53,6 +53,19 @@
     "dockerImage": "spritsail/fivem:latest",
     "gracefulStopCommand": "quit"
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "spritsail/fivem:latest",
+    "volumes": [
+      "./data:/config"
+    ],
+    "environment": {
+      "LICENSE_KEY": "{{var.LICENSE_KEY}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
   "network": {
     "ports": [
       {
@@ -61,7 +74,8 @@
         "protocol": "both",
         "isWebUi": false,
         "webPath": "/",
-        "description": "FiveM FXServer Port (TCP + UDP)"
+        "description": "FiveM FXServer Port (TCP + UDP)",
+        "internalPort": 30120
       },
       {
         "name": "txadmin",
@@ -69,7 +83,8 @@
         "protocol": "tcp",
         "isWebUi": true,
         "webPath": "/",
-        "description": "txAdmin Web Panel"
+        "description": "txAdmin Web Panel",
+        "internalPort": 40120
       }
     ],
     "reverseProxyRecommended": true,

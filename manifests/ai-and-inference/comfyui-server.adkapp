@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "AI & Inference",
-    "icon": "\uD83C\uDFA8",
+    "icon": "🎨",
     "description": "Node-graph AI image & video studio with GPU pinning, Git auto-update, pip sync, and 1-click Web UI launch.",
     "tags": [
       "ai",
@@ -48,6 +48,19 @@
     "environment": {},
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/comfyui-server:latest",
+    "dockerfile": "FROM python:3.12-slim\nRUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates libgl1 libglib2.0-0 && rm -rf /var/lib/apt/lists/* \\\n && useradd -m -u 1000 appdeck && mkdir -p /opt/comfyui /data && chown -R appdeck:appdeck /opt/comfyui /data\nUSER appdeck\nWORKDIR /opt/comfyui\nRUN git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git . \\\n && pip install --no-cache-dir --user -r requirements.txt\nENV PATH=/home/appdeck/.local/bin:$PATH\nENTRYPOINT [\"python3\", \"main.py\", \"--listen\", \"0.0.0.0\", \"--port\", \"8188\", \"--output-directory\", \"/data/output\", \"--input-directory\", \"/data/input\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "networkMode": "bridge",
+    "gpuPassthrough": true,
+    "portainerReady": true,
+    "notes": "JIT Dockerfile built locally on-demand with GPU passthrough support."
   },
   "network": {
     "ports": [

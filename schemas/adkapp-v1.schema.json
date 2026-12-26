@@ -60,6 +60,27 @@
         "stopTimeoutSeconds": { "type": "integer", "minimum": 1, "maximum": 300 }
       }
     },
+    "docker": {
+      "type": ["object", "null"],
+      "description": "Optional embedded Docker / Dockerfile / Docker Compose / Portainer configuration built on-demand ONLY when a user deploys in Docker mode.",
+      "properties": {
+        "supported": { "type": "boolean", "default": true },
+        "preferDocker": { "type": "boolean", "default": false },
+        "image": { "type": ["string", "null"] },
+        "imageOptions": { "type": "array", "items": { "type": "string" } },
+        "dockerfile": { "type": ["string", "null"] },
+        "composeYaml": { "type": ["string", "null"] },
+        "volumes": { "type": "array", "items": { "type": "string" } },
+        "environment": { "type": "object", "additionalProperties": { "type": "string" } },
+        "buildArgs": { "type": "object", "additionalProperties": { "type": "string" } },
+        "command": { "type": ["string", "null"] },
+        "workDir": { "type": ["string", "null"] },
+        "networkMode": { "type": "string", "enum": ["bridge", "host"] },
+        "gpuPassthrough": { "type": "boolean" },
+        "portainerReady": { "type": "boolean", "default": true },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
     "network": {
       "type": "object",
       "properties": {

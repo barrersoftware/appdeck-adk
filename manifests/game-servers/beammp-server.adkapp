@@ -48,6 +48,17 @@
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 15
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/beammp-server:latest",
+    "dockerfile": "FROM ubuntu:22.04\nRUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl liblua5.3-0 && rm -rf /var/lib/apt/lists/* \\\n && useradd -m -u 1000 appdeck && mkdir -p /data && chown -R appdeck:appdeck /data\nWORKDIR /data\nUSER appdeck\nENTRYPOINT [\"/bin/sh\", \"-c\", \"if [ ! -x ./BeamMP-Server ]; then curl -fsSL https://github.com/BeamMP/BeamMP-Server/releases/latest/download/BeamMP-Server.ubuntu.22.04.x86_64 -o ./BeamMP-Server && chmod +x ./BeamMP-Server; fi; exec ./BeamMP-Server\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
   "network": {
     "ports": [
       {

@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Application",
-    "icon": "\uD83D\uDC0D",
+    "icon": "🐍",
     "description": "Run Python scripts, FastAPI/Uvicorn web APIs, or ML workers with unbuffered live console, Git deploy, and pip requirements.",
     "tags": [
       "python",
@@ -49,6 +49,18 @@
     },
     "restartPolicy": "OnFailure",
     "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/python-service:latest",
+    "dockerfile": "FROM python:3.12-slim\nWORKDIR /app\nRUN useradd -m -u 1000 appdeck && mkdir -p /app && chown -R appdeck:appdeck /app\nUSER appdeck\nENV PIP_USER=1 PATH=/home/appdeck/.local/bin:$PATH\nENTRYPOINT [\"sh\", \"-c\", \"if [ -f requirements.txt ]; then pip install --no-cache-dir -r requirements.txt; fi; exec python3 ${ENTRY_SCRIPT:-main.py}\"]\n",
+    "volumes": [
+      "./data:/app"
+    ],
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "JIT Dockerfile built locally on-demand using official python:3.12-slim (non-root user)."
   },
   "network": {
     "ports": [

@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Self-Hosted",
-    "icon": "\uD83D\uDCC8",
+    "icon": "📈",
     "description": "Clean self-hosted status page & uptime monitor for HTTP, TCP, DNS, Ping, and game servers with Discord/Webhook alerts.",
     "tags": [
       "popular",
@@ -49,6 +49,20 @@
     "restartPolicy": "Always",
     "stopTimeoutSeconds": 15
   },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "louislam/uptime-kuma:1",
+    "imageOptions": [
+      "louislam/uptime-kuma:1",
+      "louislam/uptime-kuma:2-beta"
+    ],
+    "volumes": [
+      "./data:/app/data"
+    ],
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
   "network": {
     "ports": [
       {
@@ -57,7 +71,8 @@
         "protocol": "tcp",
         "isWebUi": true,
         "webPath": "/",
-        "description": "Uptime Kuma Dashboard"
+        "description": "Uptime Kuma Dashboard",
+        "internalPort": 3001
       }
     ],
     "reverseProxyRecommended": true,

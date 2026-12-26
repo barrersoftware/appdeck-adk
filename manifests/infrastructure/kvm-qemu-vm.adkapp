@@ -9,7 +9,7 @@
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "Virtual Machine",
-    "icon": "\uD83D\uDDA5️",
+    "icon": "🖥️",
     "description": "Supervise Linux KVM or QEMU virtual machines with configurable vCPUs, RAM, QCOW2 disks, VNC display, and QEMU monitor console.",
     "tags": [
       "kvm",
@@ -48,6 +48,12 @@
     "restartPolicy": "OnFailure",
     "gracefulStopCommand": "system_powerdown",
     "stopTimeoutSeconds": 45
+  },
+  "docker": {
+    "supported": false,
+    "preferDocker": false,
+    "portainerReady": false,
+    "notes": "KVM/QEMU virtual machines run directly on host hardware virtualization (/dev/kvm) rather than inside an unprivileged container."
   },
   "network": {
     "ports": [
