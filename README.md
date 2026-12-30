@@ -3,7 +3,7 @@
 [![Barrer Software](https://img.shields.io/badge/Barrer_Software-Official_Catalog-0A0E27?style=for-the-badge)](https://barrersoftware.com)
 [![Schema](https://img.shields.io/badge/Schema-ADK__APP__V1-00E5FF?style=for-the-badge)](schemas/adkapp-v1.schema.json)
 
-Official single-file **`.adkapp` (`ADK_APP_V1`)** application & game server manifest repository for **[AppDeck](https://barrersoftware.com)** by **Barrer Software** — 100% clean-room authored by Barrer Software.
+Official single-file **`.adkapp` (`ADK_APP_V1`)** application & game server manifest repository for **[AppDeck](https://appdeck.barrersoftware.com)** by **Barrer Software** — 100% clean-room authored by Barrer Software.
 
 > **Minecraft Policy**: All 15 official Minecraft Java, Modded, Hybrid, Proxy & Native Bedrock server editions are built directly into AppDeck's single unified, compiled, tamper-resistant Minecraft Module and are intentionally **not** distributed as editable `.adkapp` files here to protect Mojang EULA / `online-mode` anti-piracy compliance.
 
