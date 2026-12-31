@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.haven-cpp",
+  "metadata": {
+    "id": "haven-cpp",
+    "name": "Haven C++ Engine",
+    "version": "2.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "AI & Inference",
+    "icon": "⚡",
+    "description": "Bare-metal ISO C++20 LLM, Vision, CUDA/TPU & 64-bit HMB OpenAI-compatible inference server with modular plugins and Featherlight Studio WebUI. Currently Windows x64 release only.",
+    "tags": [
+      "popular",
+      "ai",
+      "llm",
+      "gguf",
+      "haven",
+      "cpp",
+      "hmb",
+      "barrer"
+    ],
+    "homepage": "https://haven.barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 2048,
+    "recommendedRamMb": 8192,
+    "minDiskGb": 4,
+    "requiredRuntimes": []
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "haven-server.exe",
+    "executableLinux": "",
+    "arguments": "--host {{var.BIND_HOST}} --port {{port}} {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": false,
+    "preferDocker": false,
+    "notes": "Windows x64 GitHub release archive only right now; Linux/Docker support will be enabled once a prebuilt Linux tarball is published."
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 11436,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "Haven C++ Featherlight Studio & OpenAI /v1/* API (note: shares default port 11436 with llama.cpp)",
+        "internalPort": 11436
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": false,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "endpoint": "http://127.0.0.1:{{port}}/health",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "BIND_HOST",
+      "label": "Bind Address",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "127.0.0.1",
+      "required": false,
+      "options": [],
+      "group": "Networking"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Launch Flags",
+      "description": "Optional flags passed to haven-server.exe",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Inference"
+    }
+  ],
+  "install": [
+    {
+      "id": "haven-cpp-release",
+      "name": "Download Latest Haven C++ Engine from GitHub",
+      "sourceKind": "GitHubRelease",
+      "source": "ssfdre38/haven-cpp",
+      "windowsPattern": "^haven-cpp-v.*-win-x64\\.zip$",
+      "targetPath": ".",
+      "extractArchive": true,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

@@ -2,7 +2,7 @@
   "schemaVersion": "ADK_APP_V1",
   "repository": "https://github.com/barrersoftware/appdeck-adk",
   "publisher": "Barrer Software",
-  "count": 88,
+  "count": 89,
   "dockerSupportedCount": 86,
   "jitDockerfileCount": 52,
   "manifests": [
@@ -69,6 +69,30 @@
         "haven",
         "control-plane",
         "mcp",
+        "barrer"
+      ]
+    },
+    {
+      "id": "haven-cpp",
+      "manifestId": "barrersoftware.appdeck.haven-cpp",
+      "name": "Haven C++ Engine",
+      "version": "2.0.0",
+      "category": "AI & Inference",
+      "icon": "⚡",
+      "runtime": "NativeProcess",
+      "dockerSupported": false,
+      "hasDockerfile": false,
+      "portainerReady": false,
+      "dockerImage": null,
+      "path": "manifests/ai-and-inference/haven-cpp.adkapp",
+      "tags": [
+        "popular",
+        "ai",
+        "llm",
+        "gguf",
+        "haven",
+        "cpp",
+        "hmb",
         "barrer"
       ]
     },
