@@ -5,12 +5,12 @@
   "metadata": {
     "id": "haven-cpp",
     "name": "Haven C++ Engine",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "publisher": "Barrer Software",
     "author": "Barrer Software",
     "category": "AI & Inference",
     "icon": "⚡",
-    "description": "Bare-metal ISO C++20 LLM, Vision, CUDA/TPU & 64-bit HMB OpenAI-compatible inference server with modular plugins and Featherlight Studio WebUI. Currently Windows x64 release only.",
+    "description": "Bare-metal ISO C++20 LLM, Vision, Vulkan 1.3 (AMD/NVIDIA/Intel), CUDA/TPU & 64-bit HMB OpenAI-compatible inference server with modular plugins and Featherlight Studio WebUI. Currently Windows x64 release only.",
     "tags": [
       "popular",
       "ai",
@@ -19,7 +19,9 @@
       "haven",
       "cpp",
       "hmb",
-      "barrer"
+      "barrer",
+      "vulkan",
+      "amd"
     ],
     "homepage": "https://haven.barrersoftware.com",
     "minAppDeckVersion": "1.0.0",
@@ -94,7 +96,7 @@
     {
       "key": "EXTRA_ARGS",
       "label": "Extra Launch Flags",
-      "description": "Optional flags passed to haven-server.exe",
+      "description": "Optional flags passed to haven-server.exe (e.g. --vulkan, --gpu, --host-pleias)",
       "kind": "String",
       "defaultValue": "",
       "required": false,

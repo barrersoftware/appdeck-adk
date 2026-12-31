@@ -76,7 +76,7 @@
       "id": "haven-cpp",
       "manifestId": "barrersoftware.appdeck.haven-cpp",
       "name": "Haven C++ Engine",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "category": "AI & Inference",
       "icon": "⚡",
       "runtime": "NativeProcess",
@@ -93,7 +93,9 @@
         "haven",
         "cpp",
         "hmb",
-        "barrer"
+        "barrer",
+        "vulkan",
+        "amd"
       ]
     },
     {
