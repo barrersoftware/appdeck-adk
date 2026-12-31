@@ -12,7 +12,7 @@ Official single-file **`.adkapp` (`ADK_APP_V1`)** application & game server mani
 - `schemas/adkapp-v1.schema.json` — Official JSON Schema (`ADK_APP_V1`) for IDE autocomplete & validation
 - `catalog-index.json` — Machine-readable catalog index for every manifest
 - `manifests/game-servers/` — **48 Dedicated Game Servers** (Palworld, Valheim, Rust, CS2, Satisfactory, ARK SE & SA, V Rising, Conan Exiles, Abiotic Factor, Core Keeper, Soulmask, DayZ, Enshrouded, Factorio, Project Zomboid, 7DTD, Terraria, tModLoader, Garry's Mod, TF2, L4D2, CS:S, Killing Floor 2, Squad, Insurgency: Sandstorm, Arma 3, Arma Reforger, Unturned, Don't Starve Together, Barotrauma, Necesse, Eco, Space Engineers, Sons of the Forest, SCUM, Astroneer, Stationeers, Avorion, The Forest, Icarus, Assetto Corsa, Assetto Corsa Competizione, BeamMP, FiveM + txAdmin, Vintage Story, OpenTTD, Mindustry)
-- `manifests/ai-and-inference/` — Self-hosted AI inference & workspaces (`llama.cpp`, Ollama, Open WebUI, ComfyUI, `whisper.cpp`, `sd.cpp`, SillyTavern, KoboldCpp, AnythingLLM)
+- `manifests/ai-and-inference/` — Self-hosted AI inference & workspaces (Haven AI Suite, Haven Diffusion, Haven Voice C++20, `llama.cpp`, Ollama, Open WebUI, ComfyUI, `whisper.cpp`, `sd.cpp`, SillyTavern, KoboldCpp, AnythingLLM)
 - `manifests/self-hosted/` — Self-hosted web apps & voice servers (Jellyfin, Gitea, Uptime Kuma, n8n, FileBrowser, Nginx, Vaultwarden, Nextcloud, Home Assistant, AdGuard Home, Navidrome, Audiobookshelf, Syncthing, FreshRSS, Stirling-PDF, Mumble)
 - `manifests/databases/` — Managed databases & S3 object storage (PostgreSQL, MariaDB, Redis, RustFS S3, MongoDB 8, PocketBase)
 - `manifests/applications/` — Custom apps & bots (.NET, Python, Node.js/Discord Bot, Custom Binary)
@@ -24,12 +24,15 @@ Official single-file **`.adkapp` (`ADK_APP_V1`)** application & game server mani
 2. Or drop any `.adkapp` file directly into `%ProgramData%\BarrerSoftware\AppDeck\manifests\` on Windows or `/var/lib/appdeck/manifests/` on Linux.
 3. Inspect, validate, sign, or export manifests visually in **App Store → `.adkapp` Manifest Studio**.
 
-## Included Manifests (85 Official `.adkapp` Files)
+## Included Manifests (88 Official `.adkapp` Files)
 
 | App | Category | Runtime | Default Ports | Manifest |
 |---|---|---|---|---|
 | 📚 **AnythingLLM RAG Workspace** | AI & Inference | `DockerContainer` | `3004/tcp` | [`anythingllm.adkapp`](manifests/ai-and-inference/anythingllm.adkapp) |
 | 🎨 **ComfyUI Diffusion Studio** | AI & Inference | `Python` | `8188/tcp` | [`comfyui-server.adkapp`](manifests/ai-and-inference/comfyui-server.adkapp) |
+| ⬡ **Haven AI Suite Server** | AI & Inference | `DotNet` | `18799/tcp` | [`haven-server-cs.adkapp`](manifests/ai-and-inference/haven-server-cs.adkapp) |
+| ✨ **Haven Diffusion Server** | AI & Inference | `NativeProcess` | `1235/tcp` | [`haven-diffusion.adkapp`](manifests/ai-and-inference/haven-diffusion.adkapp) |
+| 🗣️ **Haven Voice C++20 Server** | AI & Inference | `NativeProcess` | `11440/tcp` | [`haven-voice-cpp.adkapp`](manifests/ai-and-inference/haven-voice-cpp.adkapp) |
 | 🐉 **KoboldCpp Unified Inference** | AI & Inference | `DockerContainer` | `5001/tcp` | [`koboldcpp-server.adkapp`](manifests/ai-and-inference/koboldcpp-server.adkapp) |
 | 🧠 **Ollama Inference Server** | AI & Inference | `NativeProcess` | `11434/tcp` | [`ollama-server.adkapp`](manifests/ai-and-inference/ollama-server.adkapp) |
 | 💬 **Open WebUI (Local AI Chat)** | AI & Inference | `DockerContainer` | `3000/tcp` | [`open-webui.adkapp`](manifests/ai-and-inference/open-webui.adkapp) |

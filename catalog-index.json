@@ -2,9 +2,9 @@
   "schemaVersion": "ADK_APP_V1",
   "repository": "https://github.com/barrersoftware/appdeck-adk",
   "publisher": "Barrer Software",
-  "count": 85,
-  "dockerSupportedCount": 84,
-  "jitDockerfileCount": 50,
+  "count": 88,
+  "dockerSupportedCount": 86,
+  "jitDockerfileCount": 52,
   "manifests": [
     {
       "id": "anythingllm",
@@ -47,6 +47,76 @@
         "comfyui",
         "image",
         "gpu"
+      ]
+    },
+    {
+      "id": "haven-server-cs",
+      "manifestId": "barrersoftware.appdeck.haven-server-cs",
+      "name": "Haven AI Suite Server",
+      "version": "2.1.3",
+      "category": "AI & Inference",
+      "icon": "⬡",
+      "runtime": "DotNet",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/haven-server-cs:latest",
+      "path": "manifests/ai-and-inference/haven-server-cs.adkapp",
+      "tags": [
+        "popular",
+        "ai",
+        "llm",
+        "haven",
+        "control-plane",
+        "mcp",
+        "barrer"
+      ]
+    },
+    {
+      "id": "haven-diffusion",
+      "manifestId": "barrersoftware.appdeck.haven-diffusion",
+      "name": "Haven Diffusion Server",
+      "version": "0.7.0",
+      "category": "AI & Inference",
+      "icon": "✨",
+      "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/haven-diffusion:latest",
+      "path": "manifests/ai-and-inference/haven-diffusion.adkapp",
+      "tags": [
+        "ai",
+        "diffusion",
+        "image",
+        "haven",
+        "cpp",
+        "avx2",
+        "barrer"
+      ]
+    },
+    {
+      "id": "haven-voice-cpp",
+      "manifestId": "barrersoftware.appdeck.haven-voice-cpp",
+      "name": "Haven Voice C++20 Server",
+      "version": "2.0.0",
+      "category": "AI & Inference",
+      "icon": "🗣️",
+      "runtime": "NativeProcess",
+      "dockerSupported": false,
+      "hasDockerfile": false,
+      "portainerReady": false,
+      "dockerImage": null,
+      "path": "manifests/ai-and-inference/haven-voice-cpp.adkapp",
+      "tags": [
+        "ai",
+        "tts",
+        "voice",
+        "haven",
+        "phonon",
+        "kokoro",
+        "cpp",
+        "barrer"
       ]
     },
     {

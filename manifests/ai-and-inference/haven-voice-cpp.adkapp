@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.haven-voice-cpp",
+  "metadata": {
+    "id": "haven-voice-cpp",
+    "name": "Haven Voice C++20 Server",
+    "version": "2.0.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "AI & Inference",
+    "icon": "🗣️",
+    "description": "Bare-metal ISO C++20 neural speech engine (Phonon, Kokoro-82M, Piper VITS) with OpenAI /v1/audio/speech API and built-in Web Studio. Currently Windows x64 release only.",
+    "tags": [
+      "ai",
+      "tts",
+      "voice",
+      "haven",
+      "phonon",
+      "kokoro",
+      "cpp",
+      "barrer"
+    ],
+    "homepage": "https://haven.barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": []
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "haven-voice-server.exe",
+    "executableLinux": "",
+    "arguments": "--host {{var.BIND_HOST}} --port {{port}} {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": false,
+    "preferDocker": false,
+    "notes": "Windows x64 GitHub release binary only right now; Linux/Docker support will be enabled once a Linux tarball is published."
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 11440,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "Haven Voice Web Studio & OpenAI /v1/audio/speech API",
+        "internalPort": 11440
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": false,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "endpoint": "http://127.0.0.1:{{port}}/health",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "BIND_HOST",
+      "label": "Bind Address",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "127.0.0.1",
+      "required": false,
+      "options": [],
+      "group": "Networking"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Launch Flags",
+      "description": "Example: --phonon-dir C:\\HavenSuite\\models\\voices\\phonon",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Inference"
+    }
+  ],
+  "install": [
+    {
+      "id": "haven-voice-release",
+      "name": "Download Latest Haven Voice C++20 Server from GitHub",
+      "sourceKind": "GitHubRelease",
+      "source": "ssfdre38/haven-voice-cpp",
+      "windowsPattern": "^haven-voice-v.*-win-x64\\.zip$",
+      "targetPath": ".",
+      "extractArchive": true,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

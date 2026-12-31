@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.haven-diffusion",
+  "metadata": {
+    "id": "haven-diffusion",
+    "name": "Haven Diffusion Server",
+    "version": "0.7.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "AI & Inference",
+    "icon": "✨",
+    "description": "Clean-room ISO C++20 diffusion inference engine & Studio WebUI supporting SD1.5, SDXL, Flux.1, and HavenBundle with zero Python dependencies.",
+    "tags": [
+      "ai",
+      "diffusion",
+      "image",
+      "haven",
+      "cpp",
+      "avx2",
+      "barrer"
+    ],
+    "homepage": "https://haven.barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 4096,
+    "recommendedRamMb": 16384,
+    "minDiskGb": 8,
+    "requiredRuntimes": []
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "haven-diff-server.exe",
+    "executableLinux": "haven-diff-server",
+    "arguments": "--host {{var.BIND_HOST}} --port {{port}} {{var.EXTRA_ARGS}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/haven-diffusion:latest",
+    "dockerfile": "FROM debian:bookworm-slim\nENV DEBIAN_FRONTEND=noninteractive\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n    ca-certificates curl tar gzip libgomp1 procps python3 \\\n && rm -rf /var/lib/apt/lists/* \\\n && useradd -m -u 1000 appdeck \\\n && mkdir -p /app /data/models && chown -R appdeck:appdeck /app /data\nUSER appdeck\nWORKDIR /app\nRUN python3 -c \"import json,urllib.request,re,tarfile,io; rel=json.loads(urllib.request.urlopen('https://api.github.com/repos/ssfdre38/haven-diffusion/releases/latest').read()); url=next(a['browser_download_url'] for a in rel['assets'] if re.match(r'^HavenDiffusion-v.*-linux-x64\\.tar\\.gz$', a['name'])); data=urllib.request.urlopen(url).read(); tarfile.open(fileobj=io.BytesIO(data), mode='r:gz').extractall('/app')\" \\\n && find /app -maxdepth 3 -name haven-diff-server -exec chmod +x {} \\;\nEXPOSE 1235/tcp\nENTRYPOINT [\"/bin/sh\", \"-lc\", \"BIN=$(find /app -maxdepth 3 -name haven-diff-server -type f | head -n 1); exec \\\"$BIN\\\" --host 0.0.0.0 --port ${PORT:-1235} ${EXTRA_ARGS:-}\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "PORT": "{{port}}",
+      "EXTRA_ARGS": "{{var.EXTRA_ARGS}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "JIT Linux Dockerfile pulling the latest haven-diffusion release tarball from ssfdre38/haven-diffusion."
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 1235,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "Haven Diffusion Studio WebUI & HTTP/SSE API",
+        "internalPort": 1235
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": false,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "endpoint": "http://127.0.0.1:{{port}}/health",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "BIND_HOST",
+      "label": "Bind Address",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "127.0.0.1",
+      "required": false,
+      "options": [],
+      "group": "Networking"
+    },
+    {
+      "key": "EXTRA_ARGS",
+      "label": "Extra Launch Flags",
+      "description": "Example: --model models/checkpoint.safetensors",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Inference"
+    }
+  ],
+  "install": [
+    {
+      "id": "haven-diffusion-release",
+      "name": "Download Latest Haven Diffusion Server from GitHub",
+      "sourceKind": "GitHubRelease",
+      "source": "ssfdre38/haven-diffusion",
+      "windowsPattern": "^HavenDiffusion-v.*-win-x64\\.zip$",
+      "linuxPattern": "^HavenDiffusion-v.*-linux-x64\\.tar\\.gz$",
+      "targetPath": ".",
+      "extractArchive": true,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}
