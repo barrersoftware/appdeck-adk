@@ -10,11 +10,11 @@ Official single-file **`.adkapp` (`ADK_APP_V1`)** application & game server mani
 ## Repository Structure
 
 - `schemas/adkapp-v1.schema.json` — Official JSON Schema (`ADK_APP_V1`) for IDE autocomplete & validation
-- `catalog-index.json` — Machine-readable catalog index with SHA-256 checksums for every manifest
-- `manifests/game-servers/` — **45 Dedicated Game Servers** (Palworld, Valheim, Rust, CS2, Satisfactory, ARK SE & SA, V Rising, Conan Exiles, Abiotic Factor, Core Keeper, Soulmask, DayZ, Enshrouded, Factorio, Project Zomboid, 7DTD, Terraria, Garry's Mod, TF2, L4D2, CS:S, Killing Floor 2, Squad, Insurgency: Sandstorm, Arma 3, Arma Reforger, Unturned, Don't Starve Together, Barotrauma, Necesse, Eco, Space Engineers, Sons of the Forest, SCUM, Astroneer, Stationeers, Avorion, The Forest, Icarus, Assetto Corsa, BeamMP, FiveM + txAdmin, Vintage Story, OpenTTD)
-- `manifests/ai-and-inference/` — Self-hosted AI inference runtimes (`llama.cpp`, Ollama, Open WebUI, ComfyUI, `whisper.cpp`, `sd.cpp`)
-- `manifests/self-hosted/` — Self-hosted web apps (Jellyfin, Gitea, Uptime Kuma, n8n, FileBrowser, Nginx)
-- `manifests/databases/` — Managed databases & brokers (PostgreSQL, MariaDB, Redis)
+- `catalog-index.json` — Machine-readable catalog index for every manifest
+- `manifests/game-servers/` — **48 Dedicated Game Servers** (Palworld, Valheim, Rust, CS2, Satisfactory, ARK SE & SA, V Rising, Conan Exiles, Abiotic Factor, Core Keeper, Soulmask, DayZ, Enshrouded, Factorio, Project Zomboid, 7DTD, Terraria, tModLoader, Garry's Mod, TF2, L4D2, CS:S, Killing Floor 2, Squad, Insurgency: Sandstorm, Arma 3, Arma Reforger, Unturned, Don't Starve Together, Barotrauma, Necesse, Eco, Space Engineers, Sons of the Forest, SCUM, Astroneer, Stationeers, Avorion, The Forest, Icarus, Assetto Corsa, Assetto Corsa Competizione, BeamMP, FiveM + txAdmin, Vintage Story, OpenTTD, Mindustry)
+- `manifests/ai-and-inference/` — Self-hosted AI inference & workspaces (`llama.cpp`, Ollama, Open WebUI, ComfyUI, `whisper.cpp`, `sd.cpp`, SillyTavern, KoboldCpp, AnythingLLM)
+- `manifests/self-hosted/` — Self-hosted web apps & voice servers (Jellyfin, Gitea, Uptime Kuma, n8n, FileBrowser, Nginx, Vaultwarden, Nextcloud, Home Assistant, AdGuard Home, Navidrome, Audiobookshelf, Syncthing, FreshRSS, Stirling-PDF, Mumble)
+- `manifests/databases/` — Managed databases & S3 object storage (PostgreSQL, MariaDB, Redis, RustFS S3, MongoDB 8, PocketBase)
 - `manifests/applications/` — Custom apps & bots (.NET, Python, Node.js/Discord Bot, Custom Binary)
 - `manifests/infrastructure/` — Custom Docker Container & KVM/QEMU Virtual Machine
 
@@ -24,13 +24,16 @@ Official single-file **`.adkapp` (`ADK_APP_V1`)** application & game server mani
 2. Or drop any `.adkapp` file directly into `%ProgramData%\BarrerSoftware\AppDeck\manifests\` on Windows or `/var/lib/appdeck/manifests/` on Linux.
 3. Inspect, validate, sign, or export manifests visually in **App Store → `.adkapp` Manifest Studio**.
 
-## Included Manifests (66 Official `.adkapp` Files)
+## Included Manifests (85 Official `.adkapp` Files)
 
 | App | Category | Runtime | Default Ports | Manifest |
 |---|---|---|---|---|
+| 📚 **AnythingLLM RAG Workspace** | AI & Inference | `DockerContainer` | `3004/tcp` | [`anythingllm.adkapp`](manifests/ai-and-inference/anythingllm.adkapp) |
 | 🎨 **ComfyUI Diffusion Studio** | AI & Inference | `Python` | `8188/tcp` | [`comfyui-server.adkapp`](manifests/ai-and-inference/comfyui-server.adkapp) |
+| 🐉 **KoboldCpp Unified Inference** | AI & Inference | `DockerContainer` | `5001/tcp` | [`koboldcpp-server.adkapp`](manifests/ai-and-inference/koboldcpp-server.adkapp) |
 | 🧠 **Ollama Inference Server** | AI & Inference | `NativeProcess` | `11434/tcp` | [`ollama-server.adkapp`](manifests/ai-and-inference/ollama-server.adkapp) |
 | 💬 **Open WebUI (Local AI Chat)** | AI & Inference | `DockerContainer` | `3000/tcp` | [`open-webui.adkapp`](manifests/ai-and-inference/open-webui.adkapp) |
+| 🍻 **SillyTavern LLM Frontend** | AI & Inference | `DockerContainer` | `8000/tcp` | [`sillytavern.adkapp`](manifests/ai-and-inference/sillytavern.adkapp) |
 | 🦙 **llama.cpp Inference Server** | AI & Inference | `NativeProcess` | `11436/tcp` | [`llama-cpp-server.adkapp`](manifests/ai-and-inference/llama-cpp-server.adkapp) |
 | 🖼️ **stable-diffusion.cpp Server** | AI & Inference | `NativeProcess` | `8095/tcp` | [`sd-cpp-server.adkapp`](manifests/ai-and-inference/sd-cpp-server.adkapp) |
 | 🎙️ **whisper.cpp STT Server** | AI & Inference | `NativeProcess` | `8089/tcp` | [`whisper-cpp-server.adkapp`](manifests/ai-and-inference/whisper-cpp-server.adkapp) |
@@ -40,14 +43,18 @@ Official single-file **`.adkapp` (`ADK_APP_V1`)** application & game server mani
 | 🤖 **Node.js App / Discord Bot** | Bot & Agent | `NodeJs` | `—` | [`nodejs-bot.adkapp`](manifests/applications/nodejs-bot.adkapp) |
 | 🐳 **Custom Docker Container** | Container | `DockerContainer` | `8086/tcp` | [`docker-container.adkapp`](manifests/infrastructure/docker-container.adkapp) |
 | 🐬 **MariaDB / MySQL Database** | Database | `DockerContainer` | `3306/tcp` | [`mariadb-container.adkapp`](manifests/databases/mariadb-container.adkapp) |
+| 🍃 **MongoDB 8 Document Database** | Database | `DockerContainer` | `27017/tcp` | [`mongodb-container.adkapp`](manifests/databases/mongodb-container.adkapp) |
+| 🗄️ **PocketBase Embedded Backend** | Database | `DockerContainer` | `8090/tcp` | [`pocketbase-server.adkapp`](manifests/databases/pocketbase-server.adkapp) |
 | 🐘 **PostgreSQL 16 Database** | Database | `DockerContainer` | `5432/tcp` | [`postgres-container.adkapp`](manifests/databases/postgres-container.adkapp) |
 | 🟥 **Redis 7 Cache & Broker** | Database | `DockerContainer` | `6379/tcp` | [`redis-container.adkapp`](manifests/databases/redis-container.adkapp) |
+| 🪣 **RustFS S3 Object Storage** | Database | `DockerContainer` | `9000/tcp`, `9001/tcp` | [`rustfs-s3.adkapp`](manifests/databases/rustfs-s3.adkapp) |
 | 🏚️ **7 Days to Die Dedicated** | Game Server | `NativeProcess` | `26900/udp` | [`seven-days-to-die.adkapp`](manifests/game-servers/seven-days-to-die.adkapp) |
 | 🦖 **ARK: Survival Ascended** | Game Server | `NativeProcess` | `7777/udp`, `27020/tcp` | [`ark-sa-dedicated.adkapp`](manifests/game-servers/ark-sa-dedicated.adkapp) |
 | 🦕 **ARK: Survival Evolved** | Game Server | `NativeProcess` | `7777/udp`, `27015/udp`, `27020/tcp` | [`ark-se-dedicated.adkapp`](manifests/game-servers/ark-se-dedicated.adkapp) |
 | 🧪 **Abiotic Factor Dedicated Server** | Game Server | `NativeProcess` | `7777/udp`, `27015/udp` | [`abiotic-factor-dedicated.adkapp`](manifests/game-servers/abiotic-factor-dedicated.adkapp) |
 | 🚁 **Arma 3 Dedicated Server** | Game Server | `NativeProcess` | `2302/udp`, `2303/udp` | [`arma3-dedicated.adkapp`](manifests/game-servers/arma3-dedicated.adkapp) |
 | 📡 **Arma Reforger Dedicated** | Game Server | `NativeProcess` | `2001/udp`, `17777/udp` | [`arma-reforger-dedicated.adkapp`](manifests/game-servers/arma-reforger-dedicated.adkapp) |
+| 🏁 **Assetto Corsa Competizione** | Game Server | `NativeProcess` | `9231/udp`, `9232/tcp` | [`acc-dedicated.adkapp`](manifests/game-servers/acc-dedicated.adkapp) |
 | 🏎️ **Assetto Corsa Dedicated** | Game Server | `NativeProcess` | `9600/both`, `8081/tcp` | [`assetto-corsa-dedicated.adkapp`](manifests/game-servers/assetto-corsa-dedicated.adkapp) |
 | 🪐 **Astroneer Dedicated Server** | Game Server | `NativeProcess` | `8777/udp` | [`astroneer-dedicated.adkapp`](manifests/game-servers/astroneer-dedicated.adkapp) |
 | 🌌 **Avorion Dedicated Server** | Game Server | `NativeProcess` | `27000/both`, `27020/udp` | [`avorion-dedicated.adkapp`](manifests/game-servers/avorion-dedicated.adkapp) |
@@ -68,6 +75,7 @@ Official single-file **`.adkapp` (`ADK_APP_V1`)** application & game server mani
 | 🎖️ **Insurgency: Sandstorm** | Game Server | `NativeProcess` | `27102/udp`, `27131/udp`, `27015/tcp` | [`insurgency-sandstorm.adkapp`](manifests/game-servers/insurgency-sandstorm.adkapp) |
 | 🩸 **Killing Floor 2 Dedicated** | Game Server | `NativeProcess` | `7777/udp`, `27015/udp`, `8080/tcp` | [`killing-floor-2.adkapp`](manifests/game-servers/killing-floor-2.adkapp) |
 | 🧟‍♂️ **Left 4 Dead 2 (L4D2)** | Game Server | `NativeProcess` | `27015/both` | [`l4d2-dedicated.adkapp`](manifests/game-servers/l4d2-dedicated.adkapp) |
+| 🏭 **Mindustry Dedicated Server** | Game Server | `NativeProcess` | `6567/both` | [`mindustry-dedicated.adkapp`](manifests/game-servers/mindustry-dedicated.adkapp) |
 | 🏝️ **Necesse Dedicated Server** | Game Server | `NativeProcess` | `14159/udp` | [`necesse-dedicated.adkapp`](manifests/game-servers/necesse-dedicated.adkapp) |
 | 🚂 **OpenTTD Dedicated Server** | Game Server | `DockerContainer` | `3979/both` | [`openttd-dedicated.adkapp`](manifests/game-servers/openttd-dedicated.adkapp) |
 | 🐾 **Palworld Dedicated Server** | Game Server | `NativeProcess` | `8211/udp`, `25575/tcp` | [`palworld-dedicated.adkapp`](manifests/game-servers/palworld-dedicated.adkapp) |
@@ -87,11 +95,22 @@ Official single-file **`.adkapp` (`ADK_APP_V1`)** application & game server mani
 | 🧛 **V Rising Dedicated Server** | Game Server | `NativeProcess` | `9876/udp`, `9877/udp` | [`v-rising-dedicated.adkapp`](manifests/game-servers/v-rising-dedicated.adkapp) |
 | ⚔️ **Valheim Dedicated Server** | Game Server | `NativeProcess` | `2456/udp` | [`valheim-dedicated.adkapp`](manifests/game-servers/valheim-dedicated.adkapp) |
 | 🏺 **Vintage Story Dedicated** | Game Server | `DockerContainer` | `42420/both` | [`vintage-story-server.adkapp`](manifests/game-servers/vintage-story-server.adkapp) |
+| 🧪 **tModLoader Dedicated (Terraria)** | Game Server | `NativeProcess` | `7778/tcp` | [`tmodloader-dedicated.adkapp`](manifests/game-servers/tmodloader-dedicated.adkapp) |
+| 🛡️ **AdGuard Home DNS Filter** | Self-Hosted | `DockerContainer` | `3080/tcp`, `3003/tcp`, `53/both` | [`adguard-home.adkapp`](manifests/self-hosted/adguard-home.adkapp) |
+| 🎧 **Audiobookshelf Media Server** | Self-Hosted | `DockerContainer` | `13378/tcp` | [`audiobookshelf.adkapp`](manifests/self-hosted/audiobookshelf.adkapp) |
 | 📁 **FileBrowser Cloud Drive** | Self-Hosted | `DockerContainer` | `8082/tcp` | [`filebrowser-web.adkapp`](manifests/self-hosted/filebrowser-web.adkapp) |
+| 📰 **FreshRSS Feed Reader** | Self-Hosted | `DockerContainer` | `8091/tcp` | [`freshrss.adkapp`](manifests/self-hosted/freshrss.adkapp) |
 | 🍵 **Gitea Private Git Server** | Self-Hosted | `DockerContainer` | `3002/tcp`, `2222/tcp` | [`gitea-server.adkapp`](manifests/self-hosted/gitea-server.adkapp) |
+| 🏠 **Home Assistant Smart Home** | Self-Hosted | `DockerContainer` | `8123/tcp` | [`home-assistant.adkapp`](manifests/self-hosted/home-assistant.adkapp) |
 | 🎬 **Jellyfin Media Server** | Self-Hosted | `DockerContainer` | `8096/tcp` | [`jellyfin-media.adkapp`](manifests/self-hosted/jellyfin-media.adkapp) |
+| 🎙️ **Mumble Voice Server (Murmur)** | Self-Hosted | `DockerContainer` | `64738/both` | [`mumble-server.adkapp`](manifests/self-hosted/mumble-server.adkapp) |
+| 🎵 **Navidrome Music Server** | Self-Hosted | `DockerContainer` | `4533/tcp` | [`navidrome-music.adkapp`](manifests/self-hosted/navidrome-music.adkapp) |
+| ☁️ **Nextcloud Private Cloud** | Self-Hosted | `DockerContainer` | `8087/tcp` | [`nextcloud-server.adkapp`](manifests/self-hosted/nextcloud-server.adkapp) |
 | 🌐 **Nginx Static Website** | Self-Hosted | `DockerContainer` | `8085/tcp` | [`nginx-static-site.adkapp`](manifests/self-hosted/nginx-static-site.adkapp) |
+| 📄 **Stirling-PDF Toolkit** | Self-Hosted | `DockerContainer` | `8092/tcp` | [`stirling-pdf.adkapp`](manifests/self-hosted/stirling-pdf.adkapp) |
+| 🔄 **Syncthing P2P File Sync** | Self-Hosted | `DockerContainer` | `8384/tcp`, `22000/both`, `21027/udp` | [`syncthing.adkapp`](manifests/self-hosted/syncthing.adkapp) |
 | 📈 **Uptime Kuma Monitor** | Self-Hosted | `DockerContainer` | `3001/tcp` | [`uptime-kuma.adkapp`](manifests/self-hosted/uptime-kuma.adkapp) |
+| 🔐 **Vaultwarden Password Vault** | Self-Hosted | `DockerContainer` | `8088/tcp` | [`vaultwarden-server.adkapp`](manifests/self-hosted/vaultwarden-server.adkapp) |
 | 🔗 **n8n Workflow Automation** | Self-Hosted | `DockerContainer` | `5678/tcp` | [`n8n-automation.adkapp`](manifests/self-hosted/n8n-automation.adkapp) |
 | 🖥️ **KVM / QEMU Virtual Machine** | Virtual Machine | `NativeProcess` | `5901/tcp` | [`kvm-qemu-vm.adkapp`](manifests/infrastructure/kvm-qemu-vm.adkapp) |
 

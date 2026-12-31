@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.navidrome-music",
+  "metadata": {
+    "id": "navidrome-music",
+    "name": "Navidrome Music Server",
+    "version": "0.55",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Self-Hosted",
+    "icon": "🎵",
+    "description": "Fast, lightweight personal music streaming server compatible with Subsonic/OpenSubsonic desktop and mobile apps.",
+    "tags": [
+      "popular",
+      "music",
+      "media",
+      "streaming",
+      "subsonic",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 256,
+    "recommendedRamMb": 1024,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:4533 -e ND_MUSICFOLDER=/music -e ND_LOGLEVEL=\"{{var.ND_LOGLEVEL}}\" -v \"{{data_dir}}/data:/data\" -v \"{{data_dir}}/music:/music:ro\" deluan/navidrome:latest",
+    "workingDirectory": "",
+    "dockerImage": "deluan/navidrome:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "deluan/navidrome:latest",
+    "volumes": [
+      "./data/data:/data",
+      "./data/music:/music:ro"
+    ],
+    "environment": {
+      "ND_MUSICFOLDER": "/music",
+      "ND_LOGLEVEL": "{{var.ND_LOGLEVEL}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "Place audio files inside ./data/music (mounted read-only inside the container)."
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 4533,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "Navidrome Web Player & Subsonic API",
+        "internalPort": 4533
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10,
+      "endpoint": "http://127.0.0.1:{{port}}/"
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "ND_LOGLEVEL",
+      "label": "Log Level",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "info",
+      "required": false,
+      "options": [
+        "info",
+        "warn",
+        "error",
+        "debug"
+      ],
+      "group": "Logging"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

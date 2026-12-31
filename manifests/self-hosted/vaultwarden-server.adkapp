@@ -1,0 +1,146 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.vaultwarden-server",
+  "metadata": {
+    "id": "vaultwarden-server",
+    "name": "Vaultwarden Password Vault",
+    "version": "1.32",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Self-Hosted",
+    "icon": "🔐",
+    "description": "Lightweight Bitwarden-compatible password vault in Rust with SQLite persistence, org sharing, and TOTP support.",
+    "tags": [
+      "popular",
+      "passwords",
+      "security",
+      "bitwarden",
+      "vaultwarden",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 128,
+    "recommendedRamMb": 512,
+    "minDiskGb": 1,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:80 -e SIGNUPS_ALLOWED={{var.SIGNUPS_ALLOWED}} -e ADMIN_TOKEN=\"{{var.ADMIN_TOKEN}}\" -e DOMAIN=\"{{var.DOMAIN}}\" -v \"{{data_dir}}:/data\" vaultwarden/server:latest",
+    "workingDirectory": "",
+    "dockerImage": "vaultwarden/server:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "vaultwarden/server:latest",
+    "imageOptions": [
+      "vaultwarden/server:latest",
+      "vaultwarden/server:alpine"
+    ],
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "SIGNUPS_ALLOWED": "{{var.SIGNUPS_ALLOWED}}",
+      "ADMIN_TOKEN": "{{var.ADMIN_TOKEN}}",
+      "DOMAIN": "{{var.DOMAIN}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "Place behind an HTTPS reverse proxy (e.g. Caddy, Nginx, Traefik) because browsers require HTTPS for Web Crypto API."
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 8088,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "Vaultwarden Web Vault (serve over HTTPS via reverse proxy)",
+        "internalPort": 80
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10,
+      "endpoint": "http://127.0.0.1:{{port}}/alive"
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "SIGNUPS_ALLOWED",
+      "label": "Allow New Signups",
+      "description": "Set to false after creating your account.",
+      "kind": "Select",
+      "defaultValue": "true",
+      "required": false,
+      "options": [
+        "true",
+        "false"
+      ],
+      "group": "Security"
+    },
+    {
+      "key": "ADMIN_TOKEN",
+      "label": "Admin Panel Token",
+      "description": "Secures /admin (Argon2 PHC hash or strong random string).",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "DOMAIN",
+      "label": "Public HTTPS Domain URL",
+      "description": "Example: https://vault.example.com",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Networking"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

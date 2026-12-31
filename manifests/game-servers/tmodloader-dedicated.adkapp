@@ -1,0 +1,163 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.tmodloader-dedicated",
+  "metadata": {
+    "id": "tmodloader-dedicated",
+    "name": "tModLoader Dedicated (Terraria)",
+    "version": "1.4.4",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🧪",
+    "description": "Modded Terraria dedicated server via SteamCMD (AppID 1281930) supporting Calamity, Thorium, and Workshop modpacks.",
+    "tags": [
+      "popular",
+      "game",
+      "steamcmd",
+      "terraria",
+      "tmodloader",
+      "modded"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 2048,
+    "recommendedRamMb": 6144,
+    "minDiskGb": 6,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "1281930\\start-tModLoaderServer.bat",
+    "executableLinux": "1281930/start-tModLoaderServer.sh",
+    "arguments": "-server -nosteam -port {{port}} -maxplayers {{var.MAX_PLAYERS}} -world \"{{data_dir}}/worlds/{{var.WORLD_NAME}}.wld\" -autocreate {{var.WORLD_SIZE}} -worldname \"{{var.WORLD_NAME}}\" -password \"{{var.SERVER_PASSWORD}}\"",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 20
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/tmodloader-dedicated:latest",
+    "dockerfile": "FROM debian:bookworm-slim\nENV DEBIAN_FRONTEND=noninteractive\nRUN dpkg --add-architecture i386 \\\n && apt-get update && apt-get install -y --no-install-recommends \\\n    ca-certificates curl tar lib32gcc-s1 lib32stdc++6 libc6:i386 libicu72 procps \\\n && rm -rf /var/lib/apt/lists/* \\\n && useradd -m -u 1000 appdeck \\\n && mkdir -p /opt/steamcmd /data && chown -R appdeck:appdeck /opt/steamcmd /data\nUSER appdeck\nRUN curl -fsSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz \\\n | tar -xz -C /opt/steamcmd\nWORKDIR /data\nENV STEAM_APP_ID=1281930\nENTRYPOINT [\"/bin/bash\", \"-lc\", \"/opt/steamcmd/steamcmd.sh +force_install_dir /data/1281930 +login anonymous +app_update 1281930 validate +quit && exec /data/1281930/start-tModLoaderServer.sh ${SERVER_ARGS:-}\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "TZ": "UTC",
+      "SERVER_ARGS": "-server -nosteam -port {{port}} -maxplayers {{var.MAX_PLAYERS}} -world /data/worlds/{{var.WORLD_NAME}}.wld -autocreate {{var.WORLD_SIZE}} -worldname {{var.WORLD_NAME}} -password {{var.SERVER_PASSWORD}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "JIT Linux SteamCMD Dockerfile (AppID 1281930) — built locally on-demand ONLY when Docker mode is selected."
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 7778,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "tModLoader Game Port (defaults to 7778 to avoid vanilla Terraria 7777)"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": false,
+    "healthCheck": {
+      "kind": "TcpPort",
+      "endpoint": "127.0.0.1:{{port}}",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 15
+    }
+  },
+  "telemetry": {
+    "steamAppId": "1281930",
+    "queryProtocol": "none",
+    "readyRegex": "Server started",
+    "maxPlayers": 16
+  },
+  "variables": [
+    {
+      "key": "WORLD_NAME",
+      "label": "World Name",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "AppDeckModded",
+      "required": false,
+      "options": [],
+      "group": "World"
+    },
+    {
+      "key": "WORLD_SIZE",
+      "label": "Auto-Create World Size (1=Small, 2=Medium, 3=Large)",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "2",
+      "required": false,
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "group": "World"
+    },
+    {
+      "key": "MAX_PLAYERS",
+      "label": "Max Players",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "8",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "SERVER_PASSWORD",
+      "label": "Server Password",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    }
+  ],
+  "install": [
+    {
+      "id": "tmodloader-steam",
+      "name": "Install / Update tModLoader via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "1281930",
+      "targetPath": "1281930",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

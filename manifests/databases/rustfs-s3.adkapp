@@ -1,0 +1,142 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.rustfs-s3",
+  "metadata": {
+    "id": "rustfs-s3",
+    "name": "RustFS S3 Object Storage",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Database",
+    "icon": "🪣",
+    "description": "Apache-2.0 Rust S3-compatible object storage with web console — ideal self-hosted target for AppDeck AES-256 S3 backups.",
+    "tags": [
+      "popular",
+      "s3",
+      "storage",
+      "object-storage",
+      "backup",
+      "rustfs",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 10,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:9000 -p {{port.console}}:9001 -e RUSTFS_ACCESS_KEY=\"{{var.ACCESS_KEY}}\" -e RUSTFS_SECRET_KEY=\"{{var.SECRET_KEY}}\" -e RUSTFS_ADDRESS=:9000 -e RUSTFS_CONSOLE_ADDRESS=:9001 -e RUSTFS_CONSOLE_ENABLE=true -v \"{{data_dir}}:/data\" rustfs/rustfs:latest /data",
+    "workingDirectory": "",
+    "dockerImage": "rustfs/rustfs:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "rustfs/rustfs:latest",
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "RUSTFS_ACCESS_KEY": "{{var.ACCESS_KEY}}",
+      "RUSTFS_SECRET_KEY": "{{var.SECRET_KEY}}",
+      "RUSTFS_ADDRESS": ":9000",
+      "RUSTFS_CONSOLE_ADDRESS": ":9001",
+      "RUSTFS_CONSOLE_ENABLE": "true"
+    },
+    "command": "/data",
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "Modern Apache-2.0 replacement for archived community MinIO. On Linux bind mounts, RustFS runs as UID/GID 10001 (chown -R 10001:10001 ./data). Avoid '/' in ACCESS_KEY for SigV4."
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "s3-api",
+        "hostPort": 9000,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "S3-Compatible Object Storage API",
+        "internalPort": 9000
+      },
+      {
+        "name": "console",
+        "hostPort": 9001,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "RustFS Admin Web Console",
+        "internalPort": 9001
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "TcpPort",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5,
+      "endpoint": "127.0.0.1:{{port}}"
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "ACCESS_KEY",
+      "label": "S3 Access Key (no '/' chars)",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "appdeckadmin",
+      "required": true,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "SECRET_KEY",
+      "label": "S3 Secret Key",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "change-me-now-strong-key",
+      "required": true,
+      "options": [],
+      "group": "Secrets"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

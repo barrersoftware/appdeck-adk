@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.mumble-server",
+  "metadata": {
+    "id": "mumble-server",
+    "name": "Mumble Voice Server (Murmur)",
+    "version": "1.5",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Self-Hosted",
+    "icon": "🎙️",
+    "description": "Ultra-low-latency, encrypted open-source VoIP voice server built for gaming communities, squads, and LAN parties.",
+    "tags": [
+      "voice",
+      "voip",
+      "gaming",
+      "mumble",
+      "murmur",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 128,
+    "recommendedRamMb": 512,
+    "minDiskGb": 1,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:64738/tcp -p {{port}}:64738/udp -e MUMBLE_SUPERUSER_PASSWORD=\"{{var.SUPERUSER_PASSWORD}}\" -e MUMBLE_CONFIG_SERVERPASSWORD=\"{{var.SERVER_PASSWORD}}\" -e MUMBLE_CONFIG_WELCOMETEXT=\"{{var.WELCOME_TEXT}}\" -e MUMBLE_CONFIG_USERS={{var.MAX_USERS}} -v \"{{data_dir}}:/data\" mumblevoip/mumble-server:latest",
+    "workingDirectory": "",
+    "dockerImage": "mumblevoip/mumble-server:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "mumblevoip/mumble-server:latest",
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "MUMBLE_SUPERUSER_PASSWORD": "{{var.SUPERUSER_PASSWORD}}",
+      "MUMBLE_CONFIG_SERVERPASSWORD": "{{var.SERVER_PASSWORD}}",
+      "MUMBLE_CONFIG_WELCOMETEXT": "{{var.WELCOME_TEXT}}",
+      "MUMBLE_CONFIG_USERS": "{{var.MAX_USERS}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "voice",
+        "hostPort": 64738,
+        "protocol": "both",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Mumble Voice & Control Port (TCP/UDP)",
+        "internalPort": 64738
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": false,
+    "healthCheck": {
+      "kind": "TcpPort",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5,
+      "endpoint": "127.0.0.1:{{port}}"
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "SUPERUSER_PASSWORD",
+      "label": "SuperUser Admin Password",
+      "description": "Leave blank to auto-generate and read from first-boot logs.",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "SERVER_PASSWORD",
+      "label": "Client Join Password (Optional)",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Secrets"
+    },
+    {
+      "key": "WELCOME_TEXT",
+      "label": "Welcome Message",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "Welcome to our AppDeck Mumble Server!",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    },
+    {
+      "key": "MAX_USERS",
+      "label": "Max Concurrent Users",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "50",
+      "required": false,
+      "options": [],
+      "group": "Server"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

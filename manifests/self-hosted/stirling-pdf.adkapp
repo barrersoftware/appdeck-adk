@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.stirling-pdf",
+  "metadata": {
+    "id": "stirling-pdf",
+    "name": "Stirling-PDF Toolkit",
+    "version": "1.0",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Self-Hosted",
+    "icon": "📄",
+    "description": "All-in-one local PDF utility to merge, split, OCR, compress, redact, convert, and sign documents with zero cloud uploads.",
+    "tags": [
+      "popular",
+      "pdf",
+      "ocr",
+      "documents",
+      "productivity",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 1024,
+    "recommendedRamMb": 4096,
+    "minDiskGb": 4,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:8080 -e DOCKER_ENABLE_SECURITY=\"{{var.ENABLE_LOGIN}}\" -e SECURITY_ENABLELOGIN=\"{{var.ENABLE_LOGIN}}\" -v \"{{data_dir}}/configs:/configs\" -v \"{{data_dir}}/logs:/logs\" -v \"{{data_dir}}/customFiles:/customFiles\" -v \"{{data_dir}}/pipeline:/pipeline\" -v \"{{data_dir}}/storage:/storage\" -v \"{{data_dir}}/tessdata:/usr/share/tessdata\" stirlingtools/stirling-pdf:latest",
+    "workingDirectory": "",
+    "dockerImage": "stirlingtools/stirling-pdf:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "stirlingtools/stirling-pdf:latest",
+    "volumes": [
+      "./data/configs:/configs",
+      "./data/logs:/logs",
+      "./data/customFiles:/customFiles",
+      "./data/pipeline:/pipeline",
+      "./data/storage:/storage",
+      "./data/tessdata:/usr/share/tessdata"
+    ],
+    "environment": {
+      "DOCKER_ENABLE_SECURITY": "{{var.ENABLE_LOGIN}}",
+      "SECURITY_ENABLELOGIN": "{{var.ENABLE_LOGIN}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 8092,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "Stirling-PDF Web UI",
+        "internalPort": 8080
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10,
+      "endpoint": "http://127.0.0.1:{{port}}/"
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "ENABLE_LOGIN",
+      "label": "Enable Login Security",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "true",
+      "required": false,
+      "options": [
+        "true",
+        "false"
+      ],
+      "group": "Security"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.sillytavern",
+  "metadata": {
+    "id": "sillytavern",
+    "name": "SillyTavern LLM Frontend",
+    "version": "1.12",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "AI & Inference",
+    "icon": "🍻",
+    "description": "Power-user self-hosted LLM frontend supporting Ollama, llama.cpp, KoboldCpp, character cards, lorebooks, and extensions.",
+    "tags": [
+      "popular",
+      "ai",
+      "llm",
+      "chat",
+      "sillytavern",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:8000 -e NODE_ENV=production --add-host=host.docker.internal:host-gateway -v \"{{data_dir}}/config:/home/node/app/config\" -v \"{{data_dir}}/data:/home/node/app/data\" -v \"{{data_dir}}/plugins:/home/node/app/plugins\" -v \"{{data_dir}}/extensions:/home/node/app/public/scripts/extensions\" ghcr.io/sillytavern/sillytavern:latest",
+    "workingDirectory": "",
+    "dockerImage": "ghcr.io/sillytavern/sillytavern:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "ghcr.io/sillytavern/sillytavern:latest",
+    "volumes": [
+      "./data/config:/home/node/app/config",
+      "./data/data:/home/node/app/data",
+      "./data/plugins:/home/node/app/plugins",
+      "./data/extensions:/home/node/app/public/scripts/extensions"
+    ],
+    "environment": {
+      "NODE_ENV": "production"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "Reaches host Ollama or llama.cpp via http://host.docker.internal:11434 or :11436."
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 8000,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "SillyTavern Web Interface",
+        "internalPort": 8000
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10,
+      "endpoint": "http://127.0.0.1:{{port}}/"
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

@@ -2,10 +2,32 @@
   "schemaVersion": "ADK_APP_V1",
   "repository": "https://github.com/barrersoftware/appdeck-adk",
   "publisher": "Barrer Software",
-  "count": 66,
-  "dockerSupportedCount": 65,
-  "jitDockerfileCount": 47,
+  "count": 85,
+  "dockerSupportedCount": 84,
+  "jitDockerfileCount": 50,
   "manifests": [
+    {
+      "id": "anythingllm",
+      "manifestId": "barrersoftware.appdeck.anythingllm",
+      "name": "AnythingLLM RAG Workspace",
+      "version": "1.7",
+      "category": "AI & Inference",
+      "icon": "📚",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "mintplexlabs/anythingllm:latest",
+      "path": "manifests/ai-and-inference/anythingllm.adkapp",
+      "tags": [
+        "popular",
+        "ai",
+        "rag",
+        "documents",
+        "llm",
+        "docker"
+      ]
+    },
     {
       "id": "comfyui-server",
       "manifestId": "barrersoftware.appdeck.comfyui-server",
@@ -24,6 +46,50 @@
         "diffusion",
         "comfyui",
         "image",
+        "gpu"
+      ]
+    },
+    {
+      "id": "koboldcpp-server",
+      "manifestId": "barrersoftware.appdeck.koboldcpp-server",
+      "name": "KoboldCpp Unified Inference",
+      "version": "1.80",
+      "category": "AI & Inference",
+      "icon": "🐉",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "koboldai/koboldcpp:latest",
+      "path": "manifests/ai-and-inference/koboldcpp-server.adkapp",
+      "tags": [
+        "ai",
+        "llm",
+        "gguf",
+        "koboldcpp",
+        "gpu",
+        "docker"
+      ]
+    },
+    {
+      "id": "llama-cpp-server",
+      "manifestId": "barrersoftware.appdeck.llama-cpp-server",
+      "name": "llama.cpp Inference Server",
+      "version": "1.0",
+      "category": "AI & Inference",
+      "icon": "🦙",
+      "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "ghcr.io/ggml-org/llama.cpp:server",
+      "path": "manifests/ai-and-inference/llama-cpp-server.adkapp",
+      "tags": [
+        "popular",
+        "ai",
+        "llm",
+        "gguf",
+        "openai",
         "gpu"
       ]
     },
@@ -70,25 +136,25 @@
       ]
     },
     {
-      "id": "llama-cpp-server",
-      "manifestId": "barrersoftware.appdeck.llama-cpp-server",
-      "name": "llama.cpp Inference Server",
-      "version": "1.0",
+      "id": "sillytavern",
+      "manifestId": "barrersoftware.appdeck.sillytavern",
+      "name": "SillyTavern LLM Frontend",
+      "version": "1.12",
       "category": "AI & Inference",
-      "icon": "🦙",
-      "runtime": "NativeProcess",
+      "icon": "🍻",
+      "runtime": "DockerContainer",
       "dockerSupported": true,
       "hasDockerfile": false,
       "portainerReady": true,
-      "dockerImage": "ghcr.io/ggml-org/llama.cpp:server",
-      "path": "manifests/ai-and-inference/llama-cpp-server.adkapp",
+      "dockerImage": "ghcr.io/sillytavern/sillytavern:latest",
+      "path": "manifests/ai-and-inference/sillytavern.adkapp",
       "tags": [
         "popular",
         "ai",
         "llm",
-        "gguf",
-        "openai",
-        "gpu"
+        "chat",
+        "sillytavern",
+        "docker"
       ]
     },
     {
@@ -255,6 +321,49 @@
       ]
     },
     {
+      "id": "mongodb-container",
+      "manifestId": "barrersoftware.appdeck.mongodb-container",
+      "name": "MongoDB 8 Document Database",
+      "version": "8",
+      "category": "Database",
+      "icon": "🍃",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "mongo:8",
+      "path": "manifests/databases/mongodb-container.adkapp",
+      "tags": [
+        "database",
+        "nosql",
+        "mongodb",
+        "document",
+        "docker"
+      ]
+    },
+    {
+      "id": "pocketbase-server",
+      "manifestId": "barrersoftware.appdeck.pocketbase-server",
+      "name": "PocketBase Embedded Backend",
+      "version": "0.25",
+      "category": "Database",
+      "icon": "🗄️",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "ghcr.io/muchobien/pocketbase:latest",
+      "path": "manifests/databases/pocketbase-server.adkapp",
+      "tags": [
+        "database",
+        "sqlite",
+        "backend",
+        "api",
+        "pocketbase",
+        "docker"
+      ]
+    },
+    {
       "id": "postgres-container",
       "manifestId": "barrersoftware.appdeck.postgres-container",
       "name": "PostgreSQL 16 Database",
@@ -296,6 +405,29 @@
       ]
     },
     {
+      "id": "rustfs-s3",
+      "manifestId": "barrersoftware.appdeck.rustfs-s3",
+      "name": "RustFS S3 Object Storage",
+      "version": "1.0",
+      "category": "Database",
+      "icon": "🪣",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "rustfs/rustfs:latest",
+      "path": "manifests/databases/rustfs-s3.adkapp",
+      "tags": [
+        "popular",
+        "s3",
+        "storage",
+        "object-storage",
+        "backup",
+        "rustfs",
+        "docker"
+      ]
+    },
+    {
       "id": "seven-days-to-die",
       "manifestId": "barrersoftware.appdeck.seven-days-to-die",
       "name": "7 Days to Die Dedicated",
@@ -312,6 +444,28 @@
         "game",
         "steamcmd",
         "7dtd",
+        "survival"
+      ]
+    },
+    {
+      "id": "abiotic-factor-dedicated",
+      "manifestId": "barrersoftware.appdeck.abiotic-factor-dedicated",
+      "name": "Abiotic Factor Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🧪",
+      "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/abiotic-factor-dedicated:latest",
+      "path": "manifests/game-servers/abiotic-factor-dedicated.adkapp",
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "abiotic-factor",
+        "coop",
         "survival"
       ]
     },
@@ -358,28 +512,6 @@
       ]
     },
     {
-      "id": "abiotic-factor-dedicated",
-      "manifestId": "barrersoftware.appdeck.abiotic-factor-dedicated",
-      "name": "Abiotic Factor Dedicated Server",
-      "version": "1.0.0",
-      "category": "Game Server",
-      "icon": "🧪",
-      "runtime": "NativeProcess",
-      "dockerSupported": true,
-      "hasDockerfile": true,
-      "portainerReady": true,
-      "dockerImage": "appdeck-local/abiotic-factor-dedicated:latest",
-      "path": "manifests/game-servers/abiotic-factor-dedicated.adkapp",
-      "tags": [
-        "popular",
-        "game",
-        "steamcmd",
-        "abiotic-factor",
-        "coop",
-        "survival"
-      ]
-    },
-    {
       "id": "arma3-dedicated",
       "manifestId": "barrersoftware.appdeck.arma3-dedicated",
       "name": "Arma 3 Dedicated Server",
@@ -421,6 +553,27 @@
         "arma-reforger",
         "milsim",
         "crossplay"
+      ]
+    },
+    {
+      "id": "acc-dedicated",
+      "manifestId": "barrersoftware.appdeck.acc-dedicated",
+      "name": "Assetto Corsa Competizione",
+      "version": "1.10",
+      "category": "Game Server",
+      "icon": "🏁",
+      "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/acc-dedicated:latest",
+      "path": "manifests/game-servers/acc-dedicated.adkapp",
+      "tags": [
+        "game",
+        "steamcmd",
+        "racing",
+        "simracing",
+        "acc"
       ]
     },
     {
@@ -855,6 +1008,27 @@
       ]
     },
     {
+      "id": "mindustry-dedicated",
+      "manifestId": "barrersoftware.appdeck.mindustry-dedicated",
+      "name": "Mindustry Dedicated Server",
+      "version": "146",
+      "category": "Game Server",
+      "icon": "🏭",
+      "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/mindustry-dedicated:latest",
+      "path": "manifests/game-servers/mindustry-dedicated.adkapp",
+      "tags": [
+        "game",
+        "mindustry",
+        "java",
+        "factory",
+        "coop"
+      ]
+    },
+    {
       "id": "necesse-dedicated",
       "manifestId": "barrersoftware.appdeck.necesse-dedicated",
       "name": "Necesse Dedicated Server",
@@ -959,26 +1133,6 @@
       ]
     },
     {
-      "id": "scum-dedicated",
-      "manifestId": "barrersoftware.appdeck.scum-dedicated",
-      "name": "SCUM Dedicated Server",
-      "version": "1.0.0",
-      "category": "Game Server",
-      "icon": "🏝️",
-      "runtime": "NativeProcess",
-      "dockerSupported": true,
-      "hasDockerfile": true,
-      "portainerReady": true,
-      "dockerImage": "appdeck-local/scum-dedicated:latest",
-      "path": "manifests/game-servers/scum-dedicated.adkapp",
-      "tags": [
-        "game",
-        "steamcmd",
-        "scum",
-        "survival"
-      ]
-    },
-    {
       "id": "satisfactory-dedicated",
       "manifestId": "barrersoftware.appdeck.satisfactory-dedicated",
       "name": "Satisfactory Dedicated Server",
@@ -996,6 +1150,26 @@
         "game",
         "steamcmd",
         "satisfactory"
+      ]
+    },
+    {
+      "id": "scum-dedicated",
+      "manifestId": "barrersoftware.appdeck.scum-dedicated",
+      "name": "SCUM Dedicated Server",
+      "version": "1.0.0",
+      "category": "Game Server",
+      "icon": "🏝️",
+      "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/scum-dedicated:latest",
+      "path": "manifests/game-servers/scum-dedicated.adkapp",
+      "tags": [
+        "game",
+        "steamcmd",
+        "scum",
+        "survival"
       ]
     },
     {
@@ -1172,6 +1346,28 @@
       ]
     },
     {
+      "id": "tmodloader-dedicated",
+      "manifestId": "barrersoftware.appdeck.tmodloader-dedicated",
+      "name": "tModLoader Dedicated (Terraria)",
+      "version": "1.4.4",
+      "category": "Game Server",
+      "icon": "🧪",
+      "runtime": "NativeProcess",
+      "dockerSupported": true,
+      "hasDockerfile": true,
+      "portainerReady": true,
+      "dockerImage": "appdeck-local/tmodloader-dedicated:latest",
+      "path": "manifests/game-servers/tmodloader-dedicated.adkapp",
+      "tags": [
+        "popular",
+        "game",
+        "steamcmd",
+        "terraria",
+        "tmodloader",
+        "modded"
+      ]
+    },
+    {
       "id": "unturned-dedicated",
       "manifestId": "barrersoftware.appdeck.unturned-dedicated",
       "name": "Unturned Dedicated Server",
@@ -1255,6 +1451,49 @@
       ]
     },
     {
+      "id": "adguard-home",
+      "manifestId": "barrersoftware.appdeck.adguard-home",
+      "name": "AdGuard Home DNS Filter",
+      "version": "0.107",
+      "category": "Self-Hosted",
+      "icon": "🛡️",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "adguard/adguardhome:latest",
+      "path": "manifests/self-hosted/adguard-home.adkapp",
+      "tags": [
+        "popular",
+        "dns",
+        "adblock",
+        "privacy",
+        "network",
+        "docker"
+      ]
+    },
+    {
+      "id": "audiobookshelf",
+      "manifestId": "barrersoftware.appdeck.audiobookshelf",
+      "name": "Audiobookshelf Media Server",
+      "version": "2.19",
+      "category": "Self-Hosted",
+      "icon": "🎧",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "ghcr.io/advplyr/audiobookshelf:latest",
+      "path": "manifests/self-hosted/audiobookshelf.adkapp",
+      "tags": [
+        "popular",
+        "audiobooks",
+        "podcasts",
+        "media",
+        "docker"
+      ]
+    },
+    {
       "id": "filebrowser-web",
       "manifestId": "barrersoftware.appdeck.filebrowser-web",
       "name": "FileBrowser Cloud Drive",
@@ -1275,6 +1514,27 @@
       ]
     },
     {
+      "id": "freshrss",
+      "manifestId": "barrersoftware.appdeck.freshrss",
+      "name": "FreshRSS Feed Reader",
+      "version": "1.25",
+      "category": "Self-Hosted",
+      "icon": "📰",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "freshrss/freshrss:latest",
+      "path": "manifests/self-hosted/freshrss.adkapp",
+      "tags": [
+        "rss",
+        "feeds",
+        "news",
+        "reader",
+        "docker"
+      ]
+    },
+    {
       "id": "gitea-server",
       "manifestId": "barrersoftware.appdeck.gitea-server",
       "name": "Gitea Private Git Server",
@@ -1291,6 +1551,28 @@
         "git",
         "devops",
         "gitea",
+        "docker"
+      ]
+    },
+    {
+      "id": "home-assistant",
+      "manifestId": "barrersoftware.appdeck.home-assistant",
+      "name": "Home Assistant Smart Home",
+      "version": "2026",
+      "category": "Self-Hosted",
+      "icon": "🏠",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "ghcr.io/home-assistant/home-assistant:stable",
+      "path": "manifests/self-hosted/home-assistant.adkapp",
+      "tags": [
+        "popular",
+        "smart-home",
+        "iot",
+        "automation",
+        "home-assistant",
         "docker"
       ]
     },
@@ -1316,6 +1598,92 @@
       ]
     },
     {
+      "id": "mumble-server",
+      "manifestId": "barrersoftware.appdeck.mumble-server",
+      "name": "Mumble Voice Server (Murmur)",
+      "version": "1.5",
+      "category": "Self-Hosted",
+      "icon": "🎙️",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "mumblevoip/mumble-server:latest",
+      "path": "manifests/self-hosted/mumble-server.adkapp",
+      "tags": [
+        "voice",
+        "voip",
+        "gaming",
+        "mumble",
+        "murmur",
+        "docker"
+      ]
+    },
+    {
+      "id": "n8n-automation",
+      "manifestId": "barrersoftware.appdeck.n8n-automation",
+      "name": "n8n Workflow Automation",
+      "version": "1.0",
+      "category": "Self-Hosted",
+      "icon": "🔗",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "n8nio/n8n:latest",
+      "path": "manifests/self-hosted/n8n-automation.adkapp",
+      "tags": [
+        "automation",
+        "workflows",
+        "n8n",
+        "docker"
+      ]
+    },
+    {
+      "id": "navidrome-music",
+      "manifestId": "barrersoftware.appdeck.navidrome-music",
+      "name": "Navidrome Music Server",
+      "version": "0.55",
+      "category": "Self-Hosted",
+      "icon": "🎵",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "deluan/navidrome:latest",
+      "path": "manifests/self-hosted/navidrome-music.adkapp",
+      "tags": [
+        "popular",
+        "music",
+        "media",
+        "streaming",
+        "subsonic",
+        "docker"
+      ]
+    },
+    {
+      "id": "nextcloud-server",
+      "manifestId": "barrersoftware.appdeck.nextcloud-server",
+      "name": "Nextcloud Private Cloud",
+      "version": "30",
+      "category": "Self-Hosted",
+      "icon": "☁️",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "nextcloud:stable",
+      "path": "manifests/self-hosted/nextcloud-server.adkapp",
+      "tags": [
+        "popular",
+        "cloud",
+        "files",
+        "nextcloud",
+        "productivity",
+        "docker"
+      ]
+    },
+    {
       "id": "nginx-static-site",
       "manifestId": "barrersoftware.appdeck.nginx-static-site",
       "name": "Nginx Static Website",
@@ -1332,6 +1700,50 @@
         "web",
         "nginx",
         "website",
+        "docker"
+      ]
+    },
+    {
+      "id": "stirling-pdf",
+      "manifestId": "barrersoftware.appdeck.stirling-pdf",
+      "name": "Stirling-PDF Toolkit",
+      "version": "1.0",
+      "category": "Self-Hosted",
+      "icon": "📄",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "stirlingtools/stirling-pdf:latest",
+      "path": "manifests/self-hosted/stirling-pdf.adkapp",
+      "tags": [
+        "popular",
+        "pdf",
+        "ocr",
+        "documents",
+        "productivity",
+        "docker"
+      ]
+    },
+    {
+      "id": "syncthing",
+      "manifestId": "barrersoftware.appdeck.syncthing",
+      "name": "Syncthing P2P File Sync",
+      "version": "1.29",
+      "category": "Self-Hosted",
+      "icon": "🔄",
+      "runtime": "DockerContainer",
+      "dockerSupported": true,
+      "hasDockerfile": false,
+      "portainerReady": true,
+      "dockerImage": "syncthing/syncthing:latest",
+      "path": "manifests/self-hosted/syncthing.adkapp",
+      "tags": [
+        "popular",
+        "sync",
+        "backup",
+        "p2p",
+        "privacy",
         "docker"
       ]
     },
@@ -1356,22 +1768,24 @@
       ]
     },
     {
-      "id": "n8n-automation",
-      "manifestId": "barrersoftware.appdeck.n8n-automation",
-      "name": "n8n Workflow Automation",
-      "version": "1.0",
+      "id": "vaultwarden-server",
+      "manifestId": "barrersoftware.appdeck.vaultwarden-server",
+      "name": "Vaultwarden Password Vault",
+      "version": "1.32",
       "category": "Self-Hosted",
-      "icon": "🔗",
+      "icon": "🔐",
       "runtime": "DockerContainer",
       "dockerSupported": true,
       "hasDockerfile": false,
       "portainerReady": true,
-      "dockerImage": "n8nio/n8n:latest",
-      "path": "manifests/self-hosted/n8n-automation.adkapp",
+      "dockerImage": "vaultwarden/server:latest",
+      "path": "manifests/self-hosted/vaultwarden-server.adkapp",
       "tags": [
-        "automation",
-        "workflows",
-        "n8n",
+        "popular",
+        "passwords",
+        "security",
+        "bitwarden",
+        "vaultwarden",
         "docker"
       ]
     },

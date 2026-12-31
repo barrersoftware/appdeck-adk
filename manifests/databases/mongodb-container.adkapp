@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.mongodb-container",
+  "metadata": {
+    "id": "mongodb-container",
+    "name": "MongoDB 8 Document Database",
+    "version": "8",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Database",
+    "icon": "🍃",
+    "description": "Official MongoDB 8 NoSQL document database with root auth initialization, persistent /data/db volume, and TCP health checks.",
+    "tags": [
+      "database",
+      "nosql",
+      "mongodb",
+      "document",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 4,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:27017 -e MONGO_INITDB_ROOT_USERNAME=\"{{var.MONGO_USER}}\" -e MONGO_INITDB_ROOT_PASSWORD=\"{{var.MONGO_PASSWORD}}\" -v \"{{data_dir}}/db:/data/db\" mongo:8",
+    "workingDirectory": "",
+    "dockerImage": "mongo:8",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "mongo:8",
+    "imageOptions": [
+      "mongo:8",
+      "mongo:7"
+    ],
+    "volumes": [
+      "./data/db:/data/db"
+    ],
+    "environment": {
+      "MONGO_INITDB_ROOT_USERNAME": "{{var.MONGO_USER}}",
+      "MONGO_INITDB_ROOT_PASSWORD": "{{var.MONGO_PASSWORD}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "MONGO_INITDB_ROOT_* variables run only on first startup when ./data/db is empty."
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "mongo",
+        "hostPort": 27017,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "MongoDB Wire Protocol Port",
+        "internalPort": 27017
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": false,
+    "healthCheck": {
+      "kind": "TcpPort",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5,
+      "endpoint": "127.0.0.1:{{port}}"
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "MONGO_USER",
+      "label": "Root Username",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "admin",
+      "required": true,
+      "options": [],
+      "group": "Database"
+    },
+    {
+      "key": "MONGO_PASSWORD",
+      "label": "Root Password",
+      "description": "",
+      "kind": "Secret",
+      "defaultValue": "change-me-now",
+      "required": true,
+      "options": [],
+      "group": "Secrets"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

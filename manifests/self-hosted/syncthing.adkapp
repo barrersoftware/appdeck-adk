@@ -1,0 +1,146 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.syncthing",
+  "metadata": {
+    "id": "syncthing",
+    "name": "Syncthing P2P File Sync",
+    "version": "1.29",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Self-Hosted",
+    "icon": "🔄",
+    "description": "Decentralized, end-to-end encrypted peer-to-peer continuous file synchronization across Windows, Linux, Android, and macOS.",
+    "tags": [
+      "popular",
+      "sync",
+      "backup",
+      "p2p",
+      "privacy",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 256,
+    "recommendedRamMb": 1024,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:8384 -p {{port.sync}}:22000/tcp -p {{port.sync}}:22000/udp -p {{port.discovery}}:21027/udp -e PUID=\"{{var.PUID}}\" -e PGID=\"{{var.PGID}}\" -v \"{{data_dir}}/config:/var/syncthing/config\" -v \"{{data_dir}}/data:/var/syncthing/data\" syncthing/syncthing:latest",
+    "workingDirectory": "",
+    "dockerImage": "syncthing/syncthing:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "syncthing/syncthing:latest",
+    "volumes": [
+      "./data/config:/var/syncthing/config",
+      "./data/data:/var/syncthing/data"
+    ],
+    "environment": {
+      "PUID": "{{var.PUID}}",
+      "PGID": "{{var.PGID}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 8384,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "Syncthing Web GUI",
+        "internalPort": 8384
+      },
+      {
+        "name": "sync",
+        "hostPort": 22000,
+        "protocol": "both",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Device Sync Protocol (TCP/UDP)",
+        "internalPort": 22000
+      },
+      {
+        "name": "discovery",
+        "hostPort": 21027,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Local LAN Discovery",
+        "internalPort": 21027
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10,
+      "endpoint": "http://127.0.0.1:{{port}}/"
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "PUID",
+      "label": "Container User ID (PUID)",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "1000",
+      "required": false,
+      "options": [],
+      "group": "Permissions"
+    },
+    {
+      "key": "PGID",
+      "label": "Container Group ID (PGID)",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "1000",
+      "required": false,
+      "options": [],
+      "group": "Permissions"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

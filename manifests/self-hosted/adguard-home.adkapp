@@ -1,0 +1,121 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.adguard-home",
+  "metadata": {
+    "id": "adguard-home",
+    "name": "AdGuard Home DNS Filter",
+    "version": "0.107",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Self-Hosted",
+    "icon": "🛡️",
+    "description": "Network-wide DNS ad, tracker, and malware blocker with DoH/DoT, per-client rules, and live query dashboards.",
+    "tags": [
+      "popular",
+      "dns",
+      "adblock",
+      "privacy",
+      "network",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 128,
+    "recommendedRamMb": 512,
+    "minDiskGb": 1,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:80 -p {{port.setup}}:3000 -p {{port.dns}}:53/tcp -p {{port.dns}}:53/udp -v \"{{data_dir}}/work:/opt/adguardhome/work\" -v \"{{data_dir}}/conf:/opt/adguardhome/conf\" adguard/adguardhome:latest",
+    "workingDirectory": "",
+    "dockerImage": "adguard/adguardhome:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "adguard/adguardhome:latest",
+    "volumes": [
+      "./data/work:/opt/adguardhome/work",
+      "./data/conf:/opt/adguardhome/conf"
+    ],
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "Open port 3003 for the first-time setup wizard, then manage the dashboard on port 3080. On Linux, stop systemd-resolved stub listener if port 53 is bound."
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 3080,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "AdGuard Home Dashboard (after setup)",
+        "internalPort": 80
+      },
+      {
+        "name": "setup",
+        "hostPort": 3003,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Initial Setup Wizard Port",
+        "internalPort": 3000
+      },
+      {
+        "name": "dns",
+        "hostPort": 53,
+        "protocol": "both",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "DNS Resolver (TCP/UDP)",
+        "internalPort": 53
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": false,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 5
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "maxPlayers": 0
+  },
+  "variables": [],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

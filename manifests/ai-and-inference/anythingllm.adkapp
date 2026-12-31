@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.anythingllm",
+  "metadata": {
+    "id": "anythingllm",
+    "name": "AnythingLLM RAG Workspace",
+    "version": "1.7",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "AI & Inference",
+    "icon": "📚",
+    "description": "All-in-one private RAG workspace for chatting with documents, PDFs, and local Ollama or llama.cpp models with multi-user spaces.",
+    "tags": [
+      "popular",
+      "ai",
+      "rag",
+      "documents",
+      "llm",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 2048,
+    "recommendedRamMb": 8192,
+    "minDiskGb": 8,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:3001 -e STORAGE_DIR=/app/server/storage --add-host=host.docker.internal:host-gateway -v \"{{data_dir}}/storage:/app/server/storage\" mintplexlabs/anythingllm:latest",
+    "workingDirectory": "",
+    "dockerImage": "mintplexlabs/anythingllm:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "mintplexlabs/anythingllm:latest",
+    "volumes": [
+      "./data/storage:/app/server/storage"
+    ],
+    "environment": {
+      "STORAGE_DIR": "/app/server/storage"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "Runs without SYS_ADMIN capability by default for least privilege. Add --cap-add=SYS_ADMIN only if enabling sandboxed headless Chromium URL scraping."
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 3004,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "AnythingLLM Workspace UI",
+        "internalPort": 3001
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10,
+      "endpoint": "http://127.0.0.1:{{port}}/"
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

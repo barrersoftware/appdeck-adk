@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.pocketbase-server",
+  "metadata": {
+    "id": "pocketbase-server",
+    "name": "PocketBase Embedded Backend",
+    "version": "0.25",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Database",
+    "icon": "🗄️",
+    "description": "Single-binary Go backend combining embedded SQLite, realtime subscriptions, auth, file storage, and an Admin Dashboard.",
+    "tags": [
+      "database",
+      "sqlite",
+      "backend",
+      "api",
+      "pocketbase",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 128,
+    "recommendedRamMb": 512,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:8090 -v \"{{data_dir}}/pb_data:/pb_data\" ghcr.io/muchobien/pocketbase:latest",
+    "workingDirectory": "",
+    "dockerImage": "ghcr.io/muchobien/pocketbase:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "ghcr.io/muchobien/pocketbase:latest",
+    "imageOptions": [
+      "ghcr.io/muchobien/pocketbase:latest",
+      "pocketbase/pocketbase:latest"
+    ],
+    "volumes": [
+      "./data/pb_data:/pb_data"
+    ],
+    "networkMode": "bridge",
+    "portainerReady": true
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 8090,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/_/",
+        "description": "PocketBase Admin UI & REST API",
+        "internalPort": 8090
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10,
+      "endpoint": "http://127.0.0.1:{{port}}/api/health"
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

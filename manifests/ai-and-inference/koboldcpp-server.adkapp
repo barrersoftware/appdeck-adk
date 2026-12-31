@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.koboldcpp-server",
+  "metadata": {
+    "id": "koboldcpp-server",
+    "name": "KoboldCpp Unified Inference",
+    "version": "1.80",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "AI & Inference",
+    "icon": "🐉",
+    "description": "Single-package GGUF text, image, and audio inference server with KoboldAI Lite UI and OpenAI/Ollama-compatible endpoints.",
+    "tags": [
+      "ai",
+      "llm",
+      "gguf",
+      "koboldcpp",
+      "gpu",
+      "docker"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": true,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 4096,
+    "recommendedRamMb": 16384,
+    "minDiskGb": 12,
+    "requiredRuntimes": [
+      "docker"
+    ]
+  },
+  "runtime": {
+    "kind": "DockerContainer",
+    "executableWindows": "docker",
+    "executableLinux": "docker",
+    "arguments": "run --rm --name appdeck-{{instance_id}} -p {{port}}:5001 -e KCPP_DONT_TUNNEL=true -e KCPP_ARGS=\"{{var.KCPP_ARGS}}\" -v \"{{data_dir}}/models:/models\" koboldai/koboldcpp:latest",
+    "workingDirectory": "",
+    "dockerImage": "koboldai/koboldcpp:latest",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "Always",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": true,
+    "image": "koboldai/koboldcpp:latest",
+    "volumes": [
+      "./data/models:/models"
+    ],
+    "environment": {
+      "KCPP_DONT_TUNNEL": "true",
+      "KCPP_ARGS": "{{var.KCPP_ARGS}}"
+    },
+    "networkMode": "bridge",
+    "gpuPassthrough": true,
+    "portainerReady": true,
+    "notes": "Sets KCPP_DONT_TUNNEL=true by default to disable public Cloudflare tunnels. Enable GPU passthrough in Docker mode for CUDA acceleration."
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "webui",
+        "hostPort": 5001,
+        "protocol": "tcp",
+        "isWebUi": true,
+        "webPath": "/",
+        "description": "KoboldAI Lite UI & API",
+        "internalPort": 5001
+      }
+    ],
+    "reverseProxyRecommended": true,
+    "reverseProxyWebSocket": true,
+    "healthCheck": {
+      "kind": "HttpGet",
+      "intervalSeconds": 20,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10,
+      "endpoint": "http://127.0.0.1:{{port}}/api/v1/model"
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "http-health",
+    "maxPlayers": 0
+  },
+  "variables": [
+    {
+      "key": "KCPP_ARGS",
+      "label": "KoboldCpp Launch Arguments",
+      "description": "Example: --model /models/model.gguf --contextsize 8192",
+      "kind": "String",
+      "defaultValue": "",
+      "required": false,
+      "options": [],
+      "group": "Inference"
+    }
+  ],
+  "install": [],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": false,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

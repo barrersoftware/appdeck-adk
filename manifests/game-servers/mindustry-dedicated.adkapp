@@ -1,0 +1,156 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.mindustry-dedicated",
+  "metadata": {
+    "id": "mindustry-dedicated",
+    "name": "Mindustry Dedicated Server",
+    "version": "146",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🏭",
+    "description": "Lightweight cross-platform Mindustry factory tower-defense headless server powered by official GitHub releases and Java 17.",
+    "tags": [
+      "game",
+      "mindustry",
+      "java",
+      "factory",
+      "coop"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "javaMinVersion": 17,
+    "requiresDocker": false,
+    "requiresSteamCmd": false,
+    "requiresGpu": false,
+    "minRamMb": 512,
+    "recommendedRamMb": 2048,
+    "minDiskGb": 2,
+    "requiredRuntimes": [
+      "java"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "java",
+    "executableLinux": "java",
+    "arguments": "-Xmx{{var.MAX_RAM_MB}}m -jar server-release.jar host \"{{var.DEFAULT_MAP}}\" {{var.GAMEMODE}}",
+    "workingDirectory": "",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/mindustry-dedicated:latest",
+    "dockerfile": "FROM eclipse-temurin:17-jre\nRUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \\\n && rm -rf /var/lib/apt/lists/* \\\n && useradd -m -u 1000 appdeck \\\n && mkdir -p /data && chown -R appdeck:appdeck /data\nUSER appdeck\nWORKDIR /data\nRUN curl -fsSL -o /data/server-release.jar https://github.com/Anuken/Mindustry/releases/latest/download/server-release.jar\nEXPOSE 6567/tcp 6567/udp\nENTRYPOINT [\"/bin/sh\", \"-lc\", \"exec java -Xmx${MAX_RAM_MB:-1024}m -jar /data/server-release.jar host \\\"${DEFAULT_MAP:-Ancient Caldera}\\\" ${GAMEMODE:-survival}\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "MAX_RAM_MB": "{{var.MAX_RAM_MB}}",
+      "DEFAULT_MAP": "{{var.DEFAULT_MAP}}",
+      "GAMEMODE": "{{var.GAMEMODE}}"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "JIT Eclipse Temurin 17 JRE Dockerfile downloading the latest official Mindustry server-release.jar from GitHub."
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game",
+        "hostPort": 6567,
+        "protocol": "both",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "Mindustry Game & Server Discovery Port (TCP/UDP)",
+        "internalPort": 6567
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": false,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "queryProtocol": "none",
+    "readyRegex": "Opened a server on port",
+    "maxPlayers": 32
+  },
+  "variables": [
+    {
+      "key": "MAX_RAM_MB",
+      "label": "Max JVM Heap (MB)",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "1024",
+      "required": false,
+      "options": [],
+      "group": "Performance"
+    },
+    {
+      "key": "DEFAULT_MAP",
+      "label": "Starting Map",
+      "description": "",
+      "kind": "String",
+      "defaultValue": "Ancient Caldera",
+      "required": false,
+      "options": [],
+      "group": "World"
+    },
+    {
+      "key": "GAMEMODE",
+      "label": "Game Mode",
+      "description": "",
+      "kind": "Select",
+      "defaultValue": "survival",
+      "required": false,
+      "options": [
+        "survival",
+        "sandbox",
+        "attack",
+        "pvp"
+      ],
+      "group": "World"
+    }
+  ],
+  "install": [
+    {
+      "id": "mindustry-release",
+      "name": "Download Latest Mindustry Server JAR from GitHub",
+      "sourceKind": "GitHubRelease",
+      "source": "Anuken/Mindustry",
+      "windowsPattern": "^server-release\\.jar$",
+      "linuxPattern": "^server-release\\.jar$",
+      "targetPath": ".",
+      "extractArchive": false,
+      "overwriteExisting": true
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}

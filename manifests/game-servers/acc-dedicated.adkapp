@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schemas/adkapp-v1.schema.json",
+  "schemaVersion": "ADK_APP_V1",
+  "manifestId": "barrersoftware.appdeck.acc-dedicated",
+  "metadata": {
+    "id": "acc-dedicated",
+    "name": "Assetto Corsa Competizione",
+    "version": "1.10",
+    "publisher": "Barrer Software",
+    "author": "Barrer Software",
+    "category": "Game Server",
+    "icon": "🏁",
+    "description": "Assetto Corsa Competizione GT3/GT4 dedicated server via SteamCMD (AppID 1430110) with Windows & Linux Wine64 support.",
+    "tags": [
+      "game",
+      "steamcmd",
+      "racing",
+      "simracing",
+      "acc"
+    ],
+    "homepage": "https://barrersoftware.com",
+    "minAppDeckVersion": "1.0.0",
+    "official": true,
+    "importedFrom": "AppDeckNative"
+  },
+  "requirements": {
+    "supportedOs": [
+      "windows",
+      "linux"
+    ],
+    "requiresDocker": false,
+    "requiresSteamCmd": true,
+    "requiresGpu": false,
+    "minRamMb": 2048,
+    "recommendedRamMb": 4096,
+    "minDiskGb": 6,
+    "requiredRuntimes": [
+      "steamcmd"
+    ]
+  },
+  "runtime": {
+    "kind": "NativeProcess",
+    "executableWindows": "1430110\\server\\accServer.exe",
+    "executableLinux": "wine",
+    "arguments": "",
+    "workingDirectory": "1430110/server",
+    "dockerImageOptions": [],
+    "environment": {},
+    "restartPolicy": "OnFailure",
+    "stopTimeoutSeconds": 15
+  },
+  "docker": {
+    "supported": true,
+    "preferDocker": false,
+    "image": "appdeck-local/acc-dedicated:latest",
+    "dockerfile": "FROM debian:bookworm-slim\nENV DEBIAN_FRONTEND=noninteractive\nRUN dpkg --add-architecture i386 \\\n && apt-get update && apt-get install -y --no-install-recommends \\\n    ca-certificates curl tar lib32gcc-s1 lib32stdc++6 wine wine64 xvfb procps \\\n && rm -rf /var/lib/apt/lists/* \\\n && useradd -m -u 1000 appdeck \\\n && mkdir -p /opt/steamcmd /data && chown -R appdeck:appdeck /opt/steamcmd /data\nUSER appdeck\nRUN curl -fsSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz \\\n | tar -xz -C /opt/steamcmd\nWORKDIR /data/1430110/server\nENV STEAM_APP_ID=1430110 WINEPREFIX=/data/.wine\nENTRYPOINT [\"/bin/bash\", \"-lc\", \"/opt/steamcmd/steamcmd.sh +@sSteamCmdForcePlatformType windows +force_install_dir /data/1430110 +login anonymous +app_update 1430110 validate +quit && cd /data/1430110/server && exec xvfb-run -a wine64 /data/1430110/server/accServer.exe\"]\n",
+    "volumes": [
+      "./data:/data"
+    ],
+    "environment": {
+      "TZ": "UTC"
+    },
+    "networkMode": "bridge",
+    "portainerReady": true,
+    "notes": "JIT SteamCMD + Wine64 Dockerfile (AppID 1430110). Some Steam setups require logging in with a Steam account owning ACC instead of anonymous login."
+  },
+  "network": {
+    "ports": [
+      {
+        "name": "game-udp",
+        "hostPort": 9231,
+        "protocol": "udp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "ACC Game & LAN Discovery Port (UDP)"
+      },
+      {
+        "name": "lobby-tcp",
+        "hostPort": 9232,
+        "protocol": "tcp",
+        "isWebUi": false,
+        "webPath": "/",
+        "description": "ACC Lobby Registration & Handshake Port (TCP)"
+      }
+    ],
+    "reverseProxyRecommended": false,
+    "reverseProxyWebSocket": false,
+    "healthCheck": {
+      "kind": "ProcessAlive",
+      "intervalSeconds": 15,
+      "timeoutSeconds": 5,
+      "initialDelaySeconds": 10
+    }
+  },
+  "telemetry": {
+    "steamAppId": "1430110",
+    "queryProtocol": "none",
+    "maxPlayers": 30
+  },
+  "variables": [],
+  "install": [
+    {
+      "id": "acc-steam",
+      "name": "Install / Update Assetto Corsa Competizione Server via SteamCMD",
+      "sourceKind": "SteamCmd",
+      "source": "1430110",
+      "targetPath": "1430110",
+      "extractArchive": false,
+      "overwriteExisting": true,
+      "steamPlatformOverride": "windows"
+    }
+  ],
+  "configPatches": [],
+  "backup": {
+    "stopBeforeBackup": true,
+    "excludePatterns": [
+      "logs/*",
+      "crash-reports/*",
+      "cache/*",
+      "*.tmp"
+    ]
+  }
+}
